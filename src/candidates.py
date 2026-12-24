@@ -148,6 +148,8 @@ def main():
                auc_at_least_5K=dict(computed=round(roc_auc_score(t.tc >= 5, t.tc_computed), 2),
                                     model=round(roc_auc_score(t.tc >= 5, t.ml), 2)))
 
+    out["computed_5K_by_source"] = {k: count(g) for k, g in t[t.tc_computed >= 5].groupby("source")}
+
     best["tc_model"] = np.expm1(ExtraTreesRegressor(**CPU).fit(X, y).predict(F))
     mp = pd.concat([pd.read_csv(RAW / "computed" / f"mp20_{p}.csv") for p in ("train", "val", "test")])
     mp["reduced"] = [reduced(parse(f)) for f in mp.pretty_formula]

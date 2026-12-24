@@ -175,11 +175,14 @@ How far to trust it, from compounds that have both a calculation and a measureme
 | ... and model Tc of 3 K or more | 17 | 16 | 13 |
 | ... and model Tc below 3 K | 152 | 115 | 58 |
 
+By source, 101 of 119 (Cerqueira et al.) and 30 of 50 (Choudhary and Garrity) superconduct, and 51 and 20 reach 5 K.
+
 These rates are optimistic for the list, because SuperCon mostly records compounds that do superconduct, and crystal structures were not compared, only compositions. Seventeen compounds is also a small sample.
 
 - **Tier A** (23): both indicators agree. **Tier B** (62): only the calculation. **Tier C** (15): the same elements in almost the same proportions were already measured, so these are not really untested. For tier C the calculation gives a median of 9.1 K, but only 2 of the 15 neighbours were measured at 5 K or more. That is a warning for the whole list.
 - `dft_unreliable = 1` marks 8 oxides and fluorides, such as LiTiO2 and SrCuO3, whose calculated metal may in reality be a magnet or an insulator. Skip them unless you know the compound.
 - `nearest_record` gives the closest measured composition with the same elements. Many entries are ordered cells that stand for an alloy, and some may never have been made: Materials Project includes hypothetical structures. Check that a compound exists before planning work on it.
+- The calculations ignore effects that lower Tc in some families: large vibrations of light atoms in hydrides (TaH2, VH, TiH) and spin fluctuations in vanadium-rich metals. Cerqueira et al. name both.
 - LiMoN2 is a known proposal by Cerqueira et al., not a new one.
 - Magnetic elements, f-elements with open shells, beryllium and radioactive elements were left out.
 
@@ -196,6 +199,8 @@ The coupling between electrons and lattice vibrations was computed again, more f
 | Measured | 2.4 K | no record found |
 
 **The control failed as an absolute prediction: the method gives about twice the measured Tc.** So the 5 K for LiGa2Ru should not be believed as it stands. If the error is the same in both compounds, which is an assumption, LiGa2Ru becomes superconducting near 2 K, well below the published 7.2 K. No unstable vibration was found in either compound at the 8 wave vectors computed, so the cubic Heusler structure is at least locally stable. Other structures of LiGa2Ru were not compared.
+
+**The grid of phonon wave vectors matters as much as the compound.** Repeating the last step with only the 2×2×2 part of the grid changes the result at μ* = 0.10 from 5.7 K to 1.8 K for LiGa2Rh and from 5.2 K to 4.9 K for LiGa2Ru. So 2×2×2 is not enough here, and 4×4×4 was not checked against a finer grid. This affects the candidate list: the values with `source = Choudhary2022` (19 of 100) come from a screening that used grids starting at 2×2×2, which Cerqueira et al. also call too coarse. Prefer the entries from Cerqueira et al., who used denser grids. A calculation of TiNbRu2 was started and stopped before it gave a result, because it would have taken about 12 hours to repeat an already published value with a method that failed its control.
 
 Method: Quantum ESPRESSO 7.5, PBE, norm-conserving PseudoDojo potentials, 76 Ry, Heusler cell relaxed to a = 6.014 Å (LiGa2Rh, 6.000 Å measured) and 6.023 Å (LiGa2Ru), k-grid 8×8×8 with 16×16×16 for the coupling, q-grid 4×4×4, no spin-orbit coupling. Values are for 0.020 Ry broadening; `results/simulation.json` has the range over 0.010 to 0.035 Ry. Inputs, dynamical matrices and spectral functions are in `simulation/`.
 
@@ -249,4 +254,4 @@ SuperCon にほとんど入っていない2019年以降のニッケル酸化物�
 
 `data/candidates.csv` は、公開済みの計算で Tc が 5 K 以上とされ、SuperCon と SuperCon2 に記録がない100物質の一覧です。超伝導が確認された物質ではなく、高温超伝導の候補でもありません。測定済みの物質で確かめると、計算で 5 K 以上とされた169物質のうち、実際に 5 K 以上だったのは71物質でした。15物質は、ほぼ同じ組成がすでに測定されていたため、区分 C に分けています。
 
-候補のうち LiGa2Ru は、電子と格子振動の結びつきを自分たちでも計算しました。ただし、答え合わせに使った LiGa2Rh(実測 2.4 K)の計算値は 4.6〜5.7 K で、実測の約2倍になりました。同じずれがあると仮定して補正すると、LiGa2Ru の Tc は約 2 K です。公開済みの計算値 7.2 K より、かなり低い見込みです。
+候補のうち LiGa2Ru は、電子と格子振動の結びつきを自分たちでも計算しました。ただし、答え合わせに使った LiGa2Rh(実測 2.4 K)の計算値は 4.6〜5.7 K で、実測の約2倍になりました。同じずれがあると仮定して補正すると、LiGa2Ru の Tc は約 2 K です。公開済みの計算値 7.2 K より、かなり低い見込みです。 計算値は、格子振動をどれだけ細かく調べるかでも大きく変わりました(LiGa2Rh で 1.8 K と 5.7 K)。粗い計算に基づく19物質(`source = Choudhary2022`)は、特に慎重に扱ってください。

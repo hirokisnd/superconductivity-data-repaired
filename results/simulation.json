@@ -14,6 +14,7 @@
     5.1,
     6.5
    ],
+   "tc_mu_0_10_coarse_2x2x2_grid": 1.8,
    "tc_scaled_to_control": 2.4,
    "tc_scaled_to_control_range": [
     2.4,
@@ -29,6 +30,7 @@
     4.8,
     5.3
    ],
+   "tc_mu_0_10_coarse_2x2x2_grid": 4.9,
    "tc_scaled_to_control": 2.0,
    "tc_scaled_to_control_range": [
     1.7,

@@ -1,6 +1,7 @@
 """Tc from the Eliashberg functions in simulation/, with the Allen-Dynes formula.
 
 LiGa2Rh, a measured superconductor, is the control for the unmeasured LiGa2Ru.
+The q222 folders repeat the last step with only the 2x2x2 part of the phonon grid.
 Writes results/simulation.json.
 """
 import json
@@ -54,6 +55,7 @@ def main():
         out[n] = dict(coupling=round(lam, 2), omega_log_K=round(wl),
                       tc_mu_0_10=round(allen_dynes(lam, wl, w2, 0.10), 1), tc_mu_0_13=round(allen_dynes(lam, wl, w2, 0.13), 1),
                       tc_mu_0_10_range=[round(f([allen_dynes(*m[i], 0.10) for i in SMEARINGS]), 1) for f in (min, max)],
+                      tc_mu_0_10_coarse_2x2x2_grid=round(allen_dynes(*moments(f"{n}/q222", REFERENCE), 0.10), 1),
                       tc_scaled_to_control=round(cal[REFERENCE - 2], 1),
                       tc_scaled_to_control_range=[round(min(cal), 1), round(max(cal), 1)])
     out = dict(control=dict(compound=CONTROL, tc_measured=CONTROL_TC, coupling_scale=round(scale[REFERENCE], 2)), compounds=out)

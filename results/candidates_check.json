@@ -27,6 +27,18 @@
   "computed": 0.76,
   "model": 0.73
  },
+ "computed_5K_by_source": {
+  "Cerqueira2023": {
+   "compounds": 119,
+   "superconduct": 101,
+   "at_least_5K": 51
+  },
+  "Choudhary2022": {
+   "compounds": 50,
+   "superconduct": 30,
+   "at_least_5K": 20
+  }
+ },
  "nearly_measured": {
   "compounds": 15,
   "median_computed": 9.1,

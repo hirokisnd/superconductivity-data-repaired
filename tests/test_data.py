@@ -158,4 +158,6 @@ def test_simulation():
         printed = [x for x in (ROOT / "simulation" / name / "lambda").read_text().splitlines() if "Broadening" in x][3]
         assert abs(lam - float(printed.split()[3])) < 0.01
         assert abs(allen_dynes(lam, wlog, w2, 0.10) - r["tc_mu_0_10"]) < 0.06
+        coarse = allen_dynes(*moments(name + "/q222", 4), 0.10)
+        assert abs(coarse - r["tc_mu_0_10_coarse_2x2x2_grid"]) < 0.06
     assert abs(s["compounds"]["LiGa2Rh"]["tc_scaled_to_control"] - CONTROL_TC) < 0.05
