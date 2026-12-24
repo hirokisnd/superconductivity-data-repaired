@@ -1,0 +1,47 @@
+doi,effect,dataset,row_id,formula,tc_k
+10.1103/PhysRevLett.102.197002,result_withdrawn,3dsc_icsd,Eu1,Eu1,1.375
+10.1103/PhysRevB.82.134520,result_withdrawn,3dsc_mp,Rh2Sn1Y1,Rh2Sn1Y1,4.1
+10.1103/PhysRevB.82.134520,result_withdrawn,3dsc_mp,Lu1Rh2Sn1,Lu1Rh2Sn1,2.9
+10.1103/PhysRevB.82.134520,result_withdrawn,3dsc_mp,Rh2Sc1Sn1,Rh2Sc1Sn1,2.0
+10.1103/PhysRevLett.102.197002,result_withdrawn,3dsc_mp,Eu1,Eu1,1.375
+10.1038/35101577,result_withdrawn,stanev_2018,11169,C70,7.0
+10.1103/PhysRevB.82.134520,result_withdrawn,stanev_2018,4227,Y1Rh2Sn1,4.1
+10.1103/PhysRevB.82.134520,result_withdrawn,stanev_2018,6591,Lu1Rh2Sn1,2.9
+10.1103/PhysRevB.82.134520,result_withdrawn,stanev_2018,14048,Sc1Rh2Sn1,2.0
+10.1103/PhysRevLett.102.197002,result_withdrawn,stanev_2018,14766,Eu1,1.375
+10.1126/science.254.5033.826,result_withdrawn,stanev_2018,5697,Rb2.7Tl2.2C60,23.2
+10.1126/science.254.5033.826,result_withdrawn,stanev_2018,6206,K3Tl4.5C60,0.0
+10.1038/35046008,result_withdrawn,supercon,109360,C60,52
+10.1038/35046008,result_withdrawn,supercon,109361,C60,41.5
+10.1038/35101577,result_withdrawn,supercon,109754,C70,7
+10.1038/s41586-020-2801-z,result_withdrawn,supercon,158986,C1S1,287.7
+10.1038/s41586-023-05742-0,result_withdrawn,supercon,159092,Lu1H,294
+10.1103/PhysRevB.82.134520,result_withdrawn,supercon,152406,Y1Rh2Sn1,4.1
+10.1103/PhysRevB.82.134520,result_withdrawn,supercon,152407,Lu1Rh2Sn1,2.9
+10.1103/PhysRevB.82.134520,result_withdrawn,supercon,152408,Sc1Rh2Sn1,2
+10.1103/PhysRevLett.102.197002,result_withdrawn,supercon,151429,Eu1,2.75
+10.1126/science.1064773,result_withdrawn,supercon,109756,H1Br3C61,115
+10.1126/science.1064773,result_withdrawn,supercon,109757,H1Cl3C61,80
+10.1126/science.1064773,result_withdrawn,supercon,109758,C60,50
+10.1126/science.254.5033.826,result_withdrawn,supercon,150296,Rb2.7Tl2.2C60,23.2
+10.1126/science.254.5033.826,result_withdrawn,supercon,150297,K3Tl4.5C60,
+10.1143/JPSJ.73.1651,result_withdrawn,supercon,34475,K1Os2O6,9.8
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef1,x = 0.04,12.5 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef2,x = 0.04,16 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef3,0.14,16.3 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef4,0.07,22.5 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef5,x = 0.04,16 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef6,0.11,22.5 K
+10.1103/PhysRevB.79.212506,publication_issue,supercon2_raw,61ba99db8452d931a5c50ef7,LaFeAs(O 1−x F x ),26 K
+10.1038/35046008,result_withdrawn,uci,14027,C60,52.0
+10.1038/35046008,result_withdrawn,uci,14028,C60,41.5
+10.1038/35101577,result_withdrawn,uci,14217,C70,7.0
+10.1103/PhysRevB.82.134520,result_withdrawn,uci,18645,Y1Rh2Sn1,4.1
+10.1103/PhysRevB.82.134520,result_withdrawn,uci,18646,Lu1Rh2Sn1,2.9
+10.1103/PhysRevB.82.134520,result_withdrawn,uci,18647,Sc1Rh2Sn1,2.0
+10.1103/PhysRevLett.102.197002,result_withdrawn,uci,17941,Eu1,2.75
+10.1126/science.1064773,result_withdrawn,uci,14218,H1Br3C61,115.0
+10.1126/science.1064773,result_withdrawn,uci,14219,H1Cl3C61,80.0
+10.1126/science.1064773,result_withdrawn,uci,14220,C60,50.0
+10.1126/science.254.5033.826,result_withdrawn,uci,17155,Rb2.7Tl2.2C60,23.2
+10.1143/JPSJ.73.1651,result_withdrawn,uci,9821,K1Os2O6,9.8

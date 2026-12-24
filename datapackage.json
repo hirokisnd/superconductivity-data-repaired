@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -710,6 +710,218 @@
             "name": "nearest_tested_to",
             "type": "number",
             "description": "Lowest temperature at which nearest_record was tested without a transition, K"
+          }
+        ]
+      }
+    },
+    {
+      "name": "retracted_papers",
+      "path": "data/retracted_papers.csv",
+      "format": "csv",
+      "description": "Retracted papers on superconductors.",
+      "schema": {
+        "primaryKey": "doi",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "DOI of the paper"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title"
+          },
+          {
+            "name": "journal",
+            "type": "string",
+            "description": "Journal"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Publication year"
+          },
+          {
+            "name": "material",
+            "type": "string",
+            "description": "Material"
+          },
+          {
+            "name": "claimed_tc_k",
+            "type": "number",
+            "description": "Highest claimed Tc if the title or SuperCon states it, K"
+          },
+          {
+            "name": "effect",
+            "type": "string",
+            "description": "What the notice is about",
+            "constraints": {
+              "enum": [
+                "result_withdrawn",
+                "publication_issue"
+              ]
+            }
+          },
+          {
+            "name": "retraction_date",
+            "type": "date",
+            "description": "Date of the notice"
+          },
+          {
+            "name": "notice_doi",
+            "type": "string",
+            "description": "DOI of the notice"
+          },
+          {
+            "name": "retraction_watch_id",
+            "type": "integer",
+            "description": "Record ID in the Retraction Watch data"
+          },
+          {
+            "name": "supercon_records",
+            "type": "integer",
+            "description": "SuperCon records from this paper"
+          },
+          {
+            "name": "other_supercon_records_same_formula",
+            "type": "integer",
+            "description": "SuperCon records with a positive Tc for the same formula from papers not retracted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "retracted_rows",
+      "path": "data/retracted_rows.csv",
+      "format": "csv",
+      "description": "Rows of public tables that come from the papers in retracted_papers.",
+      "schema": {
+        "primaryKey": [
+          "doi",
+          "dataset",
+          "row_id"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "Retracted paper"
+          },
+          {
+            "name": "effect",
+            "type": "string",
+            "description": "As in retracted_papers",
+            "constraints": {
+              "enum": [
+                "result_withdrawn",
+                "publication_issue"
+              ]
+            }
+          },
+          {
+            "name": "dataset",
+            "type": "string",
+            "description": "Table",
+            "constraints": {
+              "enum": [
+                "supercon",
+                "uci",
+                "stanev_2018",
+                "3dsc_mp",
+                "3dsc_icsd",
+                "supercon2_raw",
+                "supercon2_cleaned"
+              ]
+            }
+          },
+          {
+            "name": "row_id",
+            "type": "string",
+            "description": "num (supercon), row (uci), 0-based data row (stanev_2018), formula_sc (3dsc), id (supercon2)"
+          },
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Formula in that table"
+          },
+          {
+            "name": "tc_k",
+            "type": "string",
+            "description": "Tc in that table, as written"
+          }
+        ]
+      }
+    },
+    {
+      "name": "not_reproduced",
+      "path": "data/not_reproduced.csv",
+      "format": "csv",
+      "description": "Published retests that did not find a reported superconductivity.",
+      "schema": {
+        "primaryKey": "retest_arxiv",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "material",
+            "type": "string",
+            "description": "Material"
+          },
+          {
+            "name": "claimed_tc_k",
+            "type": "number",
+            "description": "Claimed Tc, K"
+          },
+          {
+            "name": "claim_source",
+            "type": "string",
+            "description": "Where the claim is"
+          },
+          {
+            "name": "retest_arxiv",
+            "type": "string",
+            "description": "arXiv number of the retest"
+          },
+          {
+            "name": "finding",
+            "type": "string",
+            "description": "Kind of finding",
+            "constraints": {
+              "enum": [
+                "attributed_to_impurity",
+                "depends_on_conditions",
+                "not_observed",
+                "compound_not_obtained"
+              ]
+            }
+          },
+          {
+            "name": "lowest_temperature_k",
+            "type": "number",
+            "description": "Lowest temperature stated for the retest, K; empty is not transcribed"
+          },
+          {
+            "name": "pressure_gpa",
+            "type": "string",
+            "description": "Pressure range of the retest, GPa; empty is not transcribed"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "description": "Finding in our words"
+          },
+          {
+            "name": "supercon_nums",
+            "type": "string",
+            "description": "SuperCon records with the claimed superconductivity, separated by semicolons"
           }
         ]
       }

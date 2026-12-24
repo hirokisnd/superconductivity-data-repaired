@@ -1,0 +1,10 @@
+material,claimed_tc_k,claim_source,retest_arxiv,finding,lowest_temperature_k,pressure_gpa,summary,supercon_nums
+ScInAu2,3.02,SuperCon 131088 (1976),2012.06501,attributed_to_impurity,1.8,,"Annealed, nearly single-phase samples do not superconduct; elemental indium is the likely source.",131088
+NbB,8.25,SuperCon 100407 (1952),1708.08570,attributed_to_impurity,,,"The transition near 9 K comes from thin threads of a niobium-rich phase, not from NbB.",100407
+InN,3.38,SuperCon 101462 and later records,0802.2126,attributed_to_impurity,,,"Only films with traces of oxygen impurity superconduct. Later papers in SuperCon still report a transition, so this is disputed.",101462;151370;151371;153505;153506;153507;153508;154047
+CaFe2As2,12.0,SuperCon 150852 (2008),0811.2554,depends_on_conditions,,,No bulk superconductivity when helium keeps the pressure even; the earlier result is ascribed to uneven pressure.,150852;151510;151672
+Eu(Fe1-xCox)2As2,21.0,SuperCon 151966 (2009),1802.03721,depends_on_conditions,,,Crystals grown from transition-metal-arsenide flux show no superconductivity for x up to 0.24.,151966;152597;152789
+N-doped Lu-H,294.0,10.1038/s41586-023-05742-0 (retracted),2303.08759,not_observed,10,1 to 6,"Samples with the reported structure stay metallic, without zero resistance or diamagnetic shielding.",159092
+Pb10-xCux(PO4)6O (LK-99),400.0,arXiv:2307.12008,2308.06256,not_observed,2,0,Pure single crystals are transparent insulators; earlier anomalies are ascribed to impurities such as Cu2S.,
+Pb10-xCux(PO4)6O (LK-99),400.0,arXiv:2307.12008,2308.03544,not_observed,280,0,Polycrystalline sample made by the reported route is highly resistive and does not levitate.,
+LaSc2H24,298.0,arXiv:2510.01273,2605.29985,compound_not_obtained,245,250 to 280,Seven synthesis attempts from a La-Sc alloy did not give the compound; no trace of superconductivity at 245 to 300 K. Not a refutation.,

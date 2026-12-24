@@ -15,6 +15,8 @@ Facts for use:
 - Nickel oxide superconductors 2019-2026: data/nickelates.csv. Temperatures in K, pressure in GPa, 0 = ambient. Read the arxiv column as text. tc_onset_k definitions differ between papers.
 - Candidates: data/candidates.csv. tc_computed is a published calculation, not a measurement. Prefer tier A with dft_unreliable = 0 and source = Cerqueira2023: the other source used coarse phonon grids. Tier C is already nearly measured: see nearest_record. No entry is confirmed, and existence of the compound must be checked.
 - Simulation: results/simulation.json. The control LiGa2Rh came out at about twice its measured Tc, so use tc_scaled_to_control for LiGa2Ru (about 2 K, an estimate), not tc_mu_0_10.
+- Retracted sources: drop the rows in data/retracted_rows.csv with effect = result_withdrawn. row_id is `row` for uci, the 0-based data row for stanev_2018, `num` for supercon, formula_sc for 3dsc_*. Exception: KOs2O6 is supported by other papers.
+- data/not_reproduced.csv: published retests that disagree with a claim. Incomplete, and not proof that a claim is wrong.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -30,5 +32,6 @@ Facts for use:
 - [data/candidates.csv](data/candidates.csv): 100 unmeasured compounds with a calculated Tc of 5 K or more
 - [results/candidates_check.json](results/candidates_check.json): how often such calculations were right on measured compounds
 - [results/simulation.json](results/simulation.json): electron-phonon results; raw output in simulation/
+- [data/retracted_papers.csv](data/retracted_papers.csv), [data/retracted_rows.csv](data/retracted_rows.csv), [data/not_reproduced.csv](data/not_reproduced.csv)
 - [results/impact.csv](results/impact.csv): effect on model error, per run
 - [README.md](README.md): evidence, method and limits

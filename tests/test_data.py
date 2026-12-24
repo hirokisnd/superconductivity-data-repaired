@@ -161,3 +161,15 @@ def test_simulation():
         coarse = allen_dynes(*moments(name + "/q222", 4), 0.10)
         assert abs(coarse - r["tc_mu_0_10_coarse_2x2x2_grid"]) < 0.06
     assert abs(s["compounds"]["LiGa2Rh"]["tc_scaled_to_control"] - CONTROL_TC) < 0.05
+
+
+def test_retractions():
+    p = pd.read_csv(ROOT / "data" / "retracted_papers.csv", keep_default_na=False)
+    r = pd.read_csv(ROOT / "data" / "retracted_rows.csv", keep_default_na=False, dtype=str)
+    assert p.doi.is_unique and set(r.doi) <= set(p.doi) and not r.duplicated(["doi", "dataset", "row_id"]).any()
+    u = r[r.dataset == "uci"]
+    d = D.set_index("row").loc[u.row_id.astype(int)]
+    assert (d.material.to_numpy() == u.formula.to_numpy()).all()
+    assert np.allclose(d.critical_temp.to_numpy(), u.tc_k.astype(float))
+    n = p.set_index("doi").supercon_records
+    assert r[r.dataset == "supercon"].groupby("doi").size().to_dict() == n[n > 0].to_dict()

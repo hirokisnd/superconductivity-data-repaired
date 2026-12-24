@@ -48,6 +48,9 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/nickelates.csv` | 97 measurements on nickel oxides from 64 papers, 2019 to 2026, which SuperCon does not cover |
 | `data/candidates.csv` | 100 compounds that published calculations expect to superconduct at 5 K or above and that these databases have no record of |
 | `simulation/`, `results/simulation.json` | Electron-phonon calculation for LiGa2Ru and for the control LiGa2Rh |
+| `data/retracted_papers.csv` | 28 retracted papers on superconductors, with the notice and what it withdraws |
+| `data/retracted_rows.csv` | The rows of SuperCon, UCI, Stanev 2018, 3DSC and SuperCon2 that come from those papers |
+| `data/not_reproduced.csv` | 9 published retests that did not find the reported superconductivity |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -163,6 +166,27 @@ SuperCon has 8 records dated after 2020 and none for La3Ni2O7, reported at about
 - `evidence` separates a resistance drop from zero resistance and from diamagnetism. A drop alone is weaker evidence.
 - The table is a selection. It leaves out papers that are not on arXiv, values shown only in figures, and most of the pressure points within a paper.
 
+## Values from retracted papers
+
+Public tables still hold values from papers that were withdrawn. `data/retracted_rows.csv` lists them. Matching used the Retraction Watch data published by Crossref (version of 2026-12-23).
+
+| Table | Rows from withdrawn results | Examples |
+|---|---|---|
+| NIMS SuperCon | 15 | Lu-H-N at 294 K, C-S-H at 287.7 K, C60 with CHBr3 at 115 K |
+| UCI 464 | 12 | C60 with CHBr3 at 115 K, C60 at 52 K, YRh2Sn at 4.1 K |
+| Stanev 2018 | 7 | C70 at 7 K, LuRh2Sn at 2.9 K |
+| 3DSC | 4 (MP), 1 (ICSD) | ScRh2Sn at 2 K, Eu |
+
+SuperCon marks six of its rows with a caution in the comment field, but the tables made from it dropped the comment.
+
+- `effect = result_withdrawn`: the notice withdraws the result or its data. Remove these rows, with one exception: KOs2O6 is a superconductor according to 13 other SuperCon records, so only the withdrawn paper's value is in doubt (`other_supercon_records_same_formula`).
+- `effect = publication_issue`: duplicated or copied text. The notice category says nothing about the measurement.
+- Being on this list says nothing about the authors. Read the notice (`notice_doi`) for the reason.
+- For tables that cite no papers, rows were matched by composition, and only where no other SuperCon record gives a positive Tc for it. Tc of Eu in those tables, 1.375 K, is the average of the withdrawn 2.75 K and a zero.
+- The search used words in titles, so some retracted papers are surely missing. Expressions of concern without a retraction are left out.
+
+`data/not_reproduced.csv` is a small, incomplete list of published retests that disagree with an earlier claim, such as ScInAu2, NbB and LK-99. `finding` separates "traced to an impurity" from "not seen" and "the compound could not be made". A failed retest does not prove that the first report was wrong. [roomtsc.com](https://roomtsc.com/wiki/claims/) keeps a list of room-temperature claims.
+
 ## Compounds worth testing
 
 `data/candidates.csv` lists 100 compounds without a record in SuperCon or SuperCon2 for which a published electron-phonon calculation gives Tc of 5 K or more. **None is a confirmed superconductor, and none is a high-temperature one.** The calculated values are not ours: they come from Cerqueira et al. and Choudhary and Garrity (credits below). What this table adds is the check of which compounds were already measured, how often such calculations turned out right, and a second opinion from a composition model trained on the repaired data.
@@ -226,6 +250,7 @@ python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python src/tdsc.py
 python src/candidates.py    # about 2 minutes
 python src/simulation.py    # Tc from the files in simulation/
+python src/retractions.py    # needs retraction_watch.csv in raw/
 python src/check_nickelates.py    # downloads 64 papers, needs pdftotext
 python -m pytest tests    # needs only the published files
 ```
@@ -234,7 +259,7 @@ The copies used here came from public GitHub mirrors of the two datasets, becaus
 
 ## Licence and credit
 
-Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. The calculated Tc values derive from Cerqueira, T. F. T., Sanna, A. and Marques, M. A. L. (2023), [arXiv:2307.10728](https://arxiv.org/abs/2307.10728), CC BY 4.0, and from Choudhary, K. and Garrity, K. (2022), [arXiv:2205.00060](https://arxiv.org/abs/2205.00060), JARVIS-DFT. Stability and band gaps come from the Materials Project, CC BY 4.0. The simulation uses [PseudoDojo](https://www.pseudo-dojo.org) inputs, CC BY 4.0, turned into potentials with ONCVPSP, and [Quantum ESPRESSO](https://www.quantum-espresso.org). Code: MIT.
+Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. The calculated Tc values derive from Cerqueira, T. F. T., Sanna, A. and Marques, M. A. L. (2023), [arXiv:2307.10728](https://arxiv.org/abs/2307.10728), CC BY 4.0, and from Choudhary, K. and Garrity, K. (2022), [arXiv:2205.00060](https://arxiv.org/abs/2205.00060), JARVIS-DFT. Stability and band gaps come from the Materials Project, CC BY 4.0. The simulation uses [PseudoDojo](https://www.pseudo-dojo.org) inputs, CC BY 4.0, turned into potentials with ONCVPSP, and [Quantum ESPRESSO](https://www.quantum-espresso.org). Retraction data: [Retraction Watch via Crossref](https://gitlab.com/crossref/retraction-watch-data). Code: MIT.
 
 The analysis was written and run by Claude (Anthropic) at the request of the repository owner. No domain expert has reviewed it. Corrections are welcome as issues.
 
@@ -255,3 +280,5 @@ SuperCon にほとんど入っていない2019年以降のニッケル酸化物�
 `data/candidates.csv` は、公開済みの計算で Tc が 5 K 以上とされ、SuperCon と SuperCon2 に記録がない100物質の一覧です。超伝導が確認された物質ではなく、高温超伝導の候補でもありません。測定済みの物質で確かめると、計算で 5 K 以上とされた169物質のうち、実際に 5 K 以上だったのは71物質でした。15物質は、ほぼ同じ組成がすでに測定されていたため、区分 C に分けています。
 
 候補のうち LiGa2Ru は、電子と格子振動の結びつきを自分たちでも計算しました。ただし、答え合わせに使った LiGa2Rh(実測 2.4 K)の計算値は 4.6〜5.7 K で、実測の約2倍になりました。同じずれがあると仮定して補正すると、LiGa2Ru の Tc は約 2 K です。公開済みの計算値 7.2 K より、かなり低い見込みです。 計算値は、格子振動をどれだけ細かく調べるかでも大きく変わりました(LiGa2Rh で 1.8 K と 5.7 K)。粗い計算に基づく19物質(`source = Choudhary2022`)は、特に慎重に扱ってください。
+
+撤回された論文の値が、公開データに残っていることも確かめました。該当する行は SuperCon に15件、UCI に12件、Stanev 2018 に7件、3DSC に5件あり、`data/retracted_rows.csv` にまとめています。C-S-H の 287.7 K や、C60 の 52 K などです。
