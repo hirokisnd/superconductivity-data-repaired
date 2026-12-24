@@ -114,3 +114,24 @@ def test_supercon_corrections():
     assert not c.duplicated(["num", "field"]).any()
     assert (c.current != c.proposed).all() and (c.evidence != "").all()
     assert (c[c.basis == "paper"].source != "").all()
+
+
+def test_nickelates():
+    n = pd.read_csv(ROOT / "data" / "nickelates.csv", keep_default_na=False, dtype=str)
+    assert n.id.is_unique and len(n) == 97 and n.arxiv.nunique() == 64
+    assert n.arxiv.str.fullmatch(r"\d{4}\.\d{5}").all()
+    num = n[["tc_onset_k", "tc_zero_k", "tc_other_k", "pressure_gpa"]].apply(pd.to_numeric)
+    tc = num.iloc[:, :3]
+    assert (tc.notna().any(axis=1) == (n.result == "superconducting")).all()
+    assert tc.max().max() < 100 and num.pressure_gpa.max() <= 210
+    both = num.dropna(subset=["tc_onset_k", "tc_zero_k"])
+    assert (both.tc_onset_k > both.tc_zero_k).all()
+    assert n[num.tc_zero_k.notna()].evidence.str.startswith("zero_resistance").all()
+
+
+def test_3dsc_audit():
+    a = pd.read_csv(ROOT / "data" / "3dsc_audit.csv", keep_default_na=False)
+    assert not a.duplicated(["subset", "formula_sc", "tc"]).any()
+    up = a.finding == "superconducts_only_under_pressure"
+    assert (a[up].tc > 0).all() and (a[up].supercon_nums != "").all()
+    assert (a[~up & (a.finding != "")].tc == 0).all()

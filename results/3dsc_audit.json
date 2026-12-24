@@ -1,0 +1,38 @@
+{
+ "MP": {
+  "rows": 5773,
+  "compositions": 5759,
+  "traced": 5719,
+  "zeros": 1776,
+  "findings": {
+   "supported": 1457,
+   "no_result_recorded": 277,
+   "superconducts_only_under_pressure": 19,
+   "tc_reported_maybe_under_pressure": 19,
+   "contradicted_tc_reported": 13,
+   "no_matching_record": 4,
+   "not_traced": 4,
+   "contradicted_superconducting_property": 2
+  },
+  "formula_rules": {}
+ },
+ "ICSD": {
+  "rows": 86490,
+  "compositions": 9150,
+  "traced": 9052,
+  "zeros": 2438,
+  "findings": {
+   "supported": 1747,
+   "no_result_recorded": 622,
+   "tc_reported_maybe_under_pressure": 26,
+   "contradicted_tc_reported": 21,
+   "superconducts_only_under_pressure": 19,
+   "not_traced": 10,
+   "contradicted_superconducting_property": 8,
+   "no_matching_record": 4
+  },
+  "formula_rules": {
+   "charge_impossible": 1
+  }
+ }
+}

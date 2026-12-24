@@ -44,6 +44,8 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
 | `data/supercon2_audit.csv` | Every row of the cleaned SuperCon2 table: rules triggered, parent compound, repeats |
 | `data/supercon_corrections.csv` | 52 proposed corrections for the NIMS SuperCon datasheet itself |
+| `data/3dsc_audit.csv` | Compositions in 3DSC with an unsupported Tc = 0, or a Tc that exists only under pressure |
+| `data/nickelates.csv` | 97 measurements on nickel oxides from 64 papers, 2019 to 2026, which SuperCon does not cover |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -134,6 +136,31 @@ The rules are signs of a problem, not proof. The papers were not opened, so chec
 
 These have not been confirmed by NIMS.
 
+## 3DSC, the dataset with crystal structures
+
+[3DSC](https://github.com/aimat-lab/3DSC) (Sommer et al. 2023) pairs the compositions of the 2018 table with crystal structures, so it inherits the table's zeros. Its own filters removed almost all of the formula defects: only one is left.
+
+| | 3DSC_MP | 3DSC_ICSD |
+|---|---|---|
+| Compositions | 5,759 | 9,150 |
+| With Tc = 0 | 1,776 | 2,438 |
+| of these, no record supports the zero | 296 (17%) | 655 (27%) |
+| Tc > 0 that was reached only under pressure | 19 | 19 |
+
+The last row matters because the structures are normally those at ambient pressure. BI3 is listed with 1.86 K, but SuperCon says it superconducts only above 23 GPa. The count is a minimum: it includes only records whose comment says "pressure-induced".
+
+`data/3dsc_audit.csv` has one row per composition and joins on `formula_sc`. `tc_reported_maybe_under_pressure` marks zeros that may be right at ambient pressure, and these are not counted as unsupported. The [doubt about the zeros](https://github.com/aimat-lab/3DSC/issues/3) had been raised in that project before.
+
+## Nickel oxides, 2019 to 2026
+
+SuperCon has 8 records dated after 2020 and none for La3Ni2O7, reported at about 80 K in 2023. `data/nickelates.csv` adds 97 measurements from 64 arXiv papers: formula, structure type, sample form, substrate, pressure, onset and zero-resistance Tc, and the kind of evidence. Six rows are samples in which superconductivity was looked for and not found.
+
+- Every row gives the arXiv number and version. `src/check_nickelates.py` downloads each paper and looks for the numbers. In 85 of the 91 rows with a Tc, the numbers lie within 300 characters of each other. The other six were read again: four are stated further apart in the text, and two come from the abstract.
+- Formula, sample form, substrate and evidence were read by an AI (Claude) and are not covered by that check. Claude read the passages that state a Tc, not every paper in full.
+- Definitions of "onset" differ between papers, by 14 K in one case. Compare `tc_zero_k` where it exists.
+- `evidence` separates a resistance drop from zero resistance and from diamagnetism. A drop alone is weaker evidence.
+- The table is a selection. It leaves out papers that are not on arXiv, values shown only in figures, and most of the pressure points within a paper.
+
 ## Limits
 
 - This does not propose a new superconductor. It improves the data used to look for one.
@@ -143,7 +170,7 @@ These have not been confirmed by NIMS.
 
 ## Reproduce
 
-Put six files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`. From the SuperCon2 repository take `supercon2_v22.12.03.csv` and the cleaned table, saved as `supercon2_cleanup.csv`.
+Put eight files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`. From the SuperCon2 repository take `supercon2_v22.12.03.csv` and the cleaned table, saved as `supercon2_cleanup.csv`. From the 3DSC repository take `3DSC_MP.csv` and `3DSC_ICSD_only_IDs.csv`, saved as `3dsc_mp.csv` and `3dsc_icsd.csv`.
 
 ```sh
 pip install -r requirements.txt
@@ -151,6 +178,8 @@ python src/link.py && python src/audit.py && python src/repair.py
 python src/impact.py      # about 6 minutes on 4 cores
 python src/supercon2.py && python src/supercon_corrections.py
 python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
+python src/tdsc.py
+python src/check_nickelates.py    # downloads 64 papers, needs pdftotext
 python -m pytest tests    # needs only the published files
 ```
 
@@ -158,7 +187,7 @@ The copies used here came from public GitHub mirrors of the two datasets, becaus
 
 ## Licence and credit
 
-Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). Code: MIT.
+Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. Code: MIT.
 
 The analysis was written and run by Claude (Anthropic) at the request of the repository owner. No domain expert has reviewed it. Corrections are welcome as issues.
 
@@ -171,3 +200,7 @@ The analysis was written and run by Claude (Anthropic) at the request of the rep
 別の表(Stanev ほか 2018年)も点検しました。「Tc = 0」とされた3,966件のうち1,122件は、超伝導にならないことを示す記録が見つかりませんでした。Nb3Al のように超伝導体として知られる材料も含まれます。
 
 論文から自動抽出された SuperCon2(整理済みの18,943件)では、3,574件に問題の印を付けました。最も多いのは、`Bi2212` のような略称やラベルを元素として読んだもので、1,617件あります。
+
+結晶構造付きのデータ 3DSC にも、同じ問題が引き継がれています。Tc = 0 の組成のうち、根拠となる記録がないものは、公開版の3DSC_MPで1,776件中296件、3DSC_ICSDで2,438件中655件です。
+
+SuperCon にほとんど入っていない2019年以降のニッケル酸化物は、論文64本から97件の測定を集め、`data/nickelates.csv` に出典付きでまとめました。

@@ -11,6 +11,8 @@ Facts for use:
 - For splits by publication date, use `year` in data/provenance.csv.
 - Stanev 2018 table: as non-superconductors, use only rows whose zero_basis in data/stanev_audit.csv is tested_not_found or comment_says_not_superconducting.
 - SuperCon2 (cleaned, 18943 rows): use rows where rules is empty and repeats_row is empty in data/supercon2_audit.csv. rules holds several values separated by semicolons. parent_formula is the undoped parent, not the sample.
+- 3DSC: join data/3dsc_audit.csv on formula_sc (and subset). Drop findings no_result_recorded, no_matching_record, contradicted_* and superconducts_only_under_pressure.
+- Nickel oxide superconductors 2019-2026: data/nickelates.csv. Temperatures in K, pressure in GPa, 0 = ambient. Read the arxiv column as text. tc_onset_k definitions differ between papers.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -21,5 +23,7 @@ Facts for use:
 - [data/stanev_audit.csv](data/stanev_audit.csv): one line per row of the Stanev 2018 table
 - [data/supercon2_audit.csv](data/supercon2_audit.csv): one line per row of the cleaned SuperCon2 table
 - [data/supercon_corrections.csv](data/supercon_corrections.csv): proposed corrections to NIMS SuperCon Ver.240322, not confirmed by NIMS
+- [data/3dsc_audit.csv](data/3dsc_audit.csv): one line per affected 3DSC composition
+- [data/nickelates.csv](data/nickelates.csv): 97 measurements from 64 papers
 - [results/impact.csv](results/impact.csv): effect on model error, per run
 - [README.md](README.md): evidence, method and limits
