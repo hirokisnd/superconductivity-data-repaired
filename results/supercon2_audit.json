@@ -1,0 +1,20 @@
+{
+ "rows": 18943,
+ "flagged": 3574,
+ "rules": {
+  "shorthand_read_as_elements": 1617,
+  "tc_above_known_range": 893,
+  "symbol_is_not_an_element": 643,
+  "hydride_without_pressure": 252,
+  "acronym_read_as_elements": 103,
+  "tc_is_zero": 43,
+  "tc_is_only_a_bound": 39,
+  "tc_is_not_a_temperature": 5
+ },
+ "shorthand_with_parent": 1536,
+ "single_element_rows": 2861,
+ "single_element_rows_from_shorthand": 1552,
+ "repeats": 2855,
+ "curated_records_checked": 25029,
+ "curated_records_over_ceiling": 25
+}

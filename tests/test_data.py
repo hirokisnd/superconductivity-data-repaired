@@ -83,3 +83,27 @@ def test_column_descriptions_match_files():
             for c in r["schema"]["fields"]:
                 if "enum" in c.get("constraints", {}):
                     assert set(f[c["name"]]) <= set(c["constraints"]["enum"])
+
+
+def test_supercon2_audit():
+    a = pd.read_csv(ROOT / "data" / "supercon2_audit.csv", keep_default_na=False, low_memory=False)
+    assert (a.row == np.arange(18943)).all() and a.id.is_unique
+    assert ((a.shorthand != "") == a.rules.str.contains("shorthand_read_as_elements")).all()
+    rep = a[a.repeats_row != ""]
+    first = a.loc[rep.repeats_row.astype(int)]
+    assert (rep.repeats_row.astype(int) < rep.row).all()
+    assert (rep.Tc.to_numpy() == first.Tc.to_numpy()).all()
+
+
+def test_shorthand_meanings():
+    from supercon2 import CEILING, above_range, expand
+    assert expand("Bi", "2212") == "Bi2Sr2CaCu2O8"
+    assert expand("Bi", "2201") == "Bi2Sr2CuO6"
+    assert expand("Hg", "1223") == "HgBa2Ca2Cu3O8"
+    assert expand("Tl", "2223") == "Tl2Ba2Ca2Cu3O10"
+    assert expand("Y", "123") == "YBa2Cu3O7"
+    assert expand("Bi", "1234") == ""
+    # real records must stay inside the ceilings
+    for f, tc in {"HgBa2Ca2Cu3O8": 134, "MgB2": 39, "SmFeAsO": 55, "Nb3Ge": 23, "FeSe": 100}.items():
+        assert not above_range(parse(f), tc, False)
+    assert above_range(parse("LaFeAsO"), 150, False) and CEILING["iron"] < 150

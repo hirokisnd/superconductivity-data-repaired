@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -20,6 +20,10 @@
     {
       "title": "Stanev, V. et al. (2018). Machine learning modeling of superconducting critical temperature",
       "path": "https://github.com/vstanev1/Supercon"
+    },
+    {
+      "title": "Foppiano, L. et al. (2023). SuperCon2",
+      "path": "https://doi.org/10.1080/27660400.2022.2153633"
     }
   ],
   "resources": [
@@ -267,6 +271,83 @@
             "name": "refnos",
             "type": "string",
             "description": "Their reference numbers, space separated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "supercon2_audit",
+      "path": "data/supercon2_audit.csv",
+      "format": "csv",
+      "description": "One line per row of supercon2_v23.04.28_cleanup.csv (18943), in its order.",
+      "schema": {
+        "primaryKey": "row",
+        "fields": [
+          {
+            "name": "row",
+            "type": "integer",
+            "description": "0-based data row"
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "description": "SuperCon2 record id"
+          },
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Formula in the cleaned table"
+          },
+          {
+            "name": "Tc",
+            "type": "number",
+            "description": "Unchanged",
+            "unit": "K"
+          },
+          {
+            "name": "rules",
+            "type": "string",
+            "description": "Problems found, separated by semicolons; empty if none. Values: shorthand_read_as_elements, acronym_read_as_elements, symbol_is_not_an_element, tc_above_known_range, hydride_without_pressure, tc_is_zero, tc_is_only_a_bound, tc_is_not_a_temperature"
+          },
+          {
+            "name": "shorthand",
+            "type": "string",
+            "description": "Structure code or label that was misread"
+          },
+          {
+            "name": "parent_formula",
+            "type": "string",
+            "description": "Usual meaning of the code, as the undoped parent compound; empty if unclear"
+          },
+          {
+            "name": "repeats_row",
+            "type": "integer",
+            "description": "Earlier row with the same paper, formula, Tc and pressure; empty if none"
+          },
+          {
+            "name": "formula_as_extracted",
+            "type": "string",
+            "description": "Formula in supercon2_v22.12.03.csv"
+          },
+          {
+            "name": "tc_as_extracted",
+            "type": "string",
+            "description": "Tc text in supercon2_v22.12.03.csv"
+          },
+          {
+            "name": "pressure_as_extracted",
+            "type": "string",
+            "description": "Pressure text in supercon2_v22.12.03.csv"
+          },
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "Paper"
+          },
+          {
+            "name": "year",
+            "type": "string",
+            "description": "Publication year"
           }
         ]
       }

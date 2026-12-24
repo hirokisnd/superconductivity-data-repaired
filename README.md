@@ -14,6 +14,8 @@ This repository flags those rows and 104 others, offers repaired formulas and fe
 
 It also audits a second common table, [Stanev et al. (2018)](#second-table-stanev-et-al-2018), where 1,122 of the 3,966 materials listed with Tc = 0 have no record showing that they fail to superconduct.
 
+A third table, [SuperCon2](#third-table-supercon2), was extracted from papers by software. There, 1,617 rows have a shorthand name or label such as `Bi2212` read as chemical elements.
+
 日本語の要約は[下](#日本語)にあります。
 
 ## Use it
@@ -40,6 +42,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/provenance.csv` | UCI row to SuperCon record number, reference, year and original formula |
 | `data/element_properties.csv` | The element values behind the UCI features |
 | `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
+| `data/supercon2_audit.csv` | Every row of the cleaned SuperCon2 table: rules triggered, parent compound, repeats |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -99,6 +102,27 @@ The table also has 89 formulas ending in `OY`, where Y means "unknown amount" bu
 
 That zeros were averaged into some Tc values, and that Nb3Al, V3Si and NbN are among the zeros, was reported earlier in [3DSC issue 3](https://github.com/aimat-lab/3DSC/issues/3).
 
+## Third table: SuperCon2
+
+[SuperCon2](https://github.com/lfoppiano/supercon) holds materials and Tc values that software extracted from arXiv papers. This audit covers its cleaned version, `supercon2_v23.04.28_cleanup.csv` (18,943 rows). `rules` lists every problem found in a row:
+
+| Rule | Rows | Meaning |
+|---|---|---|
+| `shorthand_read_as_elements` | 1,617 | A structure code or sample label read as a formula. `Bi2212` means Bi2Sr2CaCu2O8, but the table has the element Bi |
+| `acronym_read_as_elements` | 103 | `FeSCs` (iron-based superconductors) became Fe, S and Cs |
+| `symbol_is_not_an_element` | 643 | Such as `RFeAsO`, where R stands for any rare earth |
+| `tc_above_known_range` | 893 | Tc is higher than any well-established value for this kind of formula. Usually another temperature (magnetic order, pseudogap), a prediction, or a wrong formula |
+| `hydride_without_pressure` | 252 | Tc over 40 K in a hydrogen compound with no pressure given |
+| `tc_is_zero`, `tc_is_only_a_bound`, `tc_is_not_a_temperature` | 87 | Such as "down to 1.8 K" stored as Tc = 1.8 |
+
+In total 3,574 rows (19%) have at least one. A further 2,128 only repeat an earlier row from the same paper (`repeats_row`).
+
+**More than half of the rows listed as pure elements are not elements.** Of 2,861 such rows, 1,552 come from a shorthand, mostly for copper oxides. For example, 747 rows for `Bi2212` have a median Tc of 86 K. `parent_formula` gives the usual meaning for 1,536 rows. It is the undoped parent compound, not the exact sample.
+
+The Tc ceilings (in `src/supercon2.py`) were tested on 25,029 hand-curated SuperCon records. Only 25 exceed them (0.1%), against 4.7% here. Those 25 are listed in `results/supercon_over_ceiling.csv`, and several look like errors in SuperCon itself, such as CsEuFe4As4 at 287 K.
+
+The rules are signs of a problem, not proof. The papers were not opened, so check a row flagged only by `tc_above_known_range` or `hydride_without_pressure` before discarding it.
+
 ## Limits
 
 - This does not propose a new superconductor. It improves the data used to look for one.
@@ -108,12 +132,13 @@ That zeros were averaged into some Tc values, and that Nb3Al, V3Si and NbN are a
 
 ## Reproduce
 
-Put four files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`.
+Put six files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`. From the SuperCon2 repository take `supercon2_v22.12.03.csv` and the cleaned table, saved as `supercon2_cleanup.csv`.
 
 ```sh
 pip install -r requirements.txt
 python src/link.py && python src/audit.py && python src/repair.py
 python src/impact.py      # about 6 minutes on 4 cores
+python src/supercon2.py
 python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python -m pytest tests    # needs only the published files
 ```
@@ -122,7 +147,7 @@ The copies used here came from public GitHub mirrors of the two datasets, becaus
 
 ## Licence and credit
 
-Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. Code: MIT.
+Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). Code: MIT.
 
 The analysis was written and run by Claude (Anthropic) at the request of the repository owner. No domain expert has reviewed it. Corrections are welcome as issues.
 
@@ -133,3 +158,5 @@ The analysis was written and run by Claude (Anthropic) at the request of the rep
 このリポジトリでは、該当行の一覧、修正した化学式と特徴量、元の記録への対応表を公開しています。補った酸素量は推定値で、測定値ではありません。
 
 別の表(Stanev ほか 2018年)も点検しました。「Tc = 0」とされた3,966件のうち1,122件は、超伝導にならないことを示す記録が見つかりませんでした。Nb3Al のように超伝導体として知られる材料も含まれます。
+
+論文から自動抽出された SuperCon2(整理済みの18,943件)では、3,574件に問題の印を付けました。最も多いのは、`Bi2212` のような略称やラベルを元素として読んだもので、1,617件あります。
