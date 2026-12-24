@@ -1,0 +1,42 @@
+{
+ "measured_compounds": {
+  "compounds": 436,
+  "superconduct": 251,
+  "at_least_5K": 99
+ },
+ "computed_5K": {
+  "compounds": 169,
+  "superconduct": 131,
+  "at_least_5K": 71
+ },
+ "computed_5K_and_model_3K": {
+  "compounds": 17,
+  "superconduct": 16,
+  "at_least_5K": 13
+ },
+ "computed_5K_and_model_below_3K": {
+  "compounds": 152,
+  "superconduct": 115,
+  "at_least_5K": 58
+ },
+ "spearman": {
+  "computed": 0.45,
+  "model": 0.41
+ },
+ "auc_at_least_5K": {
+  "computed": 0.76,
+  "model": 0.73
+ },
+ "nearly_measured": {
+  "compounds": 15,
+  "median_computed": 9.1,
+  "nearest_record_at_least_5K": 2,
+  "nearest_record_at_least_1K": 7
+ },
+ "candidates": {
+  "B": 62,
+  "A": 23,
+  "C": 15,
+  "dft_unreliable": 8
+ }
+}

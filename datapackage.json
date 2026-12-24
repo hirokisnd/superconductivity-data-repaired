@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -607,6 +607,109 @@
             "name": "title",
             "type": "string",
             "description": "Title of the paper"
+          }
+        ]
+      }
+    },
+    {
+      "name": "candidates",
+      "path": "data/candidates.csv",
+      "format": "csv",
+      "description": "Compounds without a measurement in SuperCon or SuperCon2 whose published calculated Tc is 5 K or more. None is confirmed.",
+      "schema": {
+        "primaryKey": "formula",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Composition"
+          },
+          {
+            "name": "tier",
+            "type": "string",
+            "description": "A: calculation and model agree; B: calculation only; C: almost the same composition was already measured",
+            "constraints": {
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          },
+          {
+            "name": "tc_computed",
+            "type": "number",
+            "description": "Published electron-phonon Tc, K"
+          },
+          {
+            "name": "tc_model",
+            "type": "number",
+            "description": "Tc from a composition model trained on the repaired data, K"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Origin of tc_computed",
+            "constraints": {
+              "enum": [
+                "Cerqueira2023",
+                "Choudhary2022"
+              ]
+            }
+          },
+          {
+            "name": "atoms",
+            "type": "integer",
+            "description": "Atoms in the calculated cell"
+          },
+          {
+            "name": "mp_id",
+            "type": "string",
+            "description": "Materials Project entry of lowest energy with this composition; its structure may differ from the calculated one"
+          },
+          {
+            "name": "e_above_hull",
+            "type": "number",
+            "description": "Energy above the convex hull of that entry, eV per atom"
+          },
+          {
+            "name": "dft_unreliable",
+            "type": "integer",
+            "description": "1: the calculation may miss magnetism or an insulating state",
+            "constraints": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "same_elements_records",
+            "type": "integer",
+            "description": "Training rows with the same set of elements"
+          },
+          {
+            "name": "nearest_record",
+            "type": "string",
+            "description": "Closest measured composition with the same elements in SuperCon"
+          },
+          {
+            "name": "nearest_distance",
+            "type": "number",
+            "description": "Share of atoms that differ between the two compositions, 0 to 1"
+          },
+          {
+            "name": "nearest_tc",
+            "type": "number",
+            "description": "Tc of nearest_record, K"
+          },
+          {
+            "name": "nearest_tested_to",
+            "type": "number",
+            "description": "Lowest temperature at which nearest_record was tested without a transition, K"
           }
         ]
       }

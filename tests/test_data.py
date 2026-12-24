@@ -135,3 +135,15 @@ def test_3dsc_audit():
     up = a.finding == "superconducts_only_under_pressure"
     assert (a[up].tc > 0).all() and (a[up].supercon_nums != "").all()
     assert (a[~up & (a.finding != "")].tc == 0).all()
+
+
+def test_candidates():
+    c = pd.read_csv(ROOT / "data" / "candidates.csv", keep_default_na=False)
+    s = json.loads((ROOT / "results" / "candidates_check.json").read_text())
+    assert c.formula.is_unique and (c.tc_computed >= 5).all() and (c.e_above_hull <= 0.03).all()
+    near = pd.to_numeric(c.nearest_distance)
+    assert ((near <= 0.05) == (c.tier == "C")).all()
+    assert (c[c.tier == "A"].tc_model >= 2.995).all() and (c[c.tier == "B"].tc_model <= 3.005).all()
+    assert all(s["candidates"][k] == (c.tier == k).sum() for k in "ABC")
+    known = {frozenset(parse(f).items()) for f in D.material}
+    assert not [f for f in c.formula if frozenset(parse(f).items()) in known]

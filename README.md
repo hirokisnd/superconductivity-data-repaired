@@ -46,6 +46,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/supercon_corrections.csv` | 52 proposed corrections for the NIMS SuperCon datasheet itself |
 | `data/3dsc_audit.csv` | Compositions in 3DSC with an unsupported Tc = 0, or a Tc that exists only under pressure |
 | `data/nickelates.csv` | 97 measurements on nickel oxides from 64 papers, 2019 to 2026, which SuperCon does not cover |
+| `data/candidates.csv` | 100 compounds that published calculations expect to superconduct at 5 K or above and that these databases have no record of |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -161,16 +162,38 @@ SuperCon has 8 records dated after 2020 and none for La3Ni2O7, reported at about
 - `evidence` separates a resistance drop from zero resistance and from diamagnetism. A drop alone is weaker evidence.
 - The table is a selection. It leaves out papers that are not on arXiv, values shown only in figures, and most of the pressure points within a paper.
 
+## Compounds worth testing
+
+`data/candidates.csv` lists 100 compounds without a record in SuperCon or SuperCon2 for which a published electron-phonon calculation gives Tc of 5 K or more. **None is a confirmed superconductor, and none is a high-temperature one.** The calculated values are not ours: they come from Cerqueira et al. and Choudhary and Garrity (credits below). What this table adds is the check of which compounds were already measured, how often such calculations turned out right, and a second opinion from a composition model trained on the repaired data.
+
+How far to trust it, from compounds that have both a calculation and a measurement (`results/candidates_check.json`; the model never saw these element combinations):
+
+| Selection | Compounds | Superconduct | Measured Tc of 5 K or more |
+|---|---|---|---|
+| Calculated Tc of 5 K or more | 169 | 131 | 71 |
+| ... and model Tc of 3 K or more | 17 | 16 | 13 |
+| ... and model Tc below 3 K | 152 | 115 | 58 |
+
+These rates are optimistic for the list, because SuperCon mostly records compounds that do superconduct, and crystal structures were not compared, only compositions. Seventeen compounds is also a small sample.
+
+- **Tier A** (23): both indicators agree. **Tier B** (62): only the calculation. **Tier C** (15): the same elements in almost the same proportions were already measured, so these are not really untested. For tier C the calculation gives a median of 9.1 K, but only 2 of the 15 neighbours were measured at 5 K or more. That is a warning for the whole list.
+- `dft_unreliable = 1` marks 8 oxides and fluorides, such as LiTiO2 and SrCuO3, whose calculated metal may in reality be a magnet or an insulator. Skip them unless you know the compound.
+- `nearest_record` gives the closest measured composition with the same elements. Many entries are ordered cells that stand for an alloy, and some may never have been made: Materials Project includes hypothetical structures. Check that a compound exists before planning work on it.
+- LiMoN2 is a known proposal by Cerqueira et al., not a new one.
+- Magnetic elements, f-elements with open shells, beryllium and radioactive elements were left out.
+
 ## Limits
 
-- This does not propose a new superconductor. It improves the data used to look for one.
+- Apart from the list of candidates, this does not propose superconductors. It improves the data used to look for them.
 - The defects were found by rules and record matching. Papers were not read one by one, and other errors surely remain.
 - 170 record links are ambiguous between near-identical entries (`link = by_order_ambiguous`).
 - UCI's paper says oxygen such as `O7-X` was replaced by an approximation. Those rows are not flagged here.
 
 ## Reproduce
 
-Put eight files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`. From the SuperCon2 repository take `supercon2_v22.12.03.csv` and the cleaned table, saved as `supercon2_cleanup.csv`. From the 3DSC repository take `3DSC_MP.csv` and `3DSC_ICSD_only_IDs.csv`, saved as `3dsc_mp.csv` and `3dsc_icsd.csv`.
+Put these files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`. From the SuperCon2 repository take `supercon2_v22.12.03.csv` and the cleaned table, saved as `supercon2_cleanup.csv`. From the 3DSC repository take `3DSC_MP.csv` and `3DSC_ICSD_only_IDs.csv`, saved as `3dsc_mp.csv` and `3dsc_icsd.csv`.
+
+The candidates need seven more files in `raw/computed/`, listed in `raw.sha256`: the train and test parquet files of the Hugging Face datasets `knc6/supercon_tc_alex` (saved as `alex-*.pq`) and `knc6/supercon_tc_jarvis_dft` (saved as `jarvis_dft-*.pq`), and `mp_20` from the CDVAE repository (saved as `mp20_*.csv`).
 
 ```sh
 pip install -r requirements.txt
@@ -179,6 +202,7 @@ python src/impact.py      # about 6 minutes on 4 cores
 python src/supercon2.py && python src/supercon_corrections.py
 python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python src/tdsc.py
+python src/candidates.py    # about 2 minutes
 python src/check_nickelates.py    # downloads 64 papers, needs pdftotext
 python -m pytest tests    # needs only the published files
 ```
@@ -187,7 +211,7 @@ The copies used here came from public GitHub mirrors of the two datasets, becaus
 
 ## Licence and credit
 
-Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. Code: MIT.
+Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. The calculated Tc values derive from Cerqueira, T. F. T., Sanna, A. and Marques, M. A. L. (2023), [arXiv:2307.10728](https://arxiv.org/abs/2307.10728), CC BY 4.0, and from Choudhary, K. and Garrity, K. (2022), [arXiv:2205.00060](https://arxiv.org/abs/2205.00060), JARVIS-DFT. Stability and band gaps come from the Materials Project, CC BY 4.0. Code: MIT.
 
 The analysis was written and run by Claude (Anthropic) at the request of the repository owner. No domain expert has reviewed it. Corrections are welcome as issues.
 
@@ -204,3 +228,5 @@ The analysis was written and run by Claude (Anthropic) at the request of the rep
 結晶構造付きのデータ 3DSC にも、同じ問題が引き継がれています。Tc = 0 の組成のうち、根拠となる記録がないものは、公開版の3DSC_MPで1,776件中296件、3DSC_ICSDで2,438件中655件です。
 
 SuperCon にほとんど入っていない2019年以降のニッケル酸化物は、論文64本から97件の測定を集め、`data/nickelates.csv` に出典付きでまとめました。
+
+`data/candidates.csv` は、公開済みの計算で Tc が 5 K 以上とされ、SuperCon と SuperCon2 に記録がない100物質の一覧です。超伝導が確認された物質ではなく、高温超伝導の候補でもありません。測定済みの物質で確かめると、計算で 5 K 以上とされた169物質のうち、実際に 5 K 以上だったのは71物質でした。15物質は、ほぼ同じ組成がすでに測定されていたため、区分 C に分けています。
