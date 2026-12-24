@@ -107,3 +107,10 @@ def test_shorthand_meanings():
     for f, tc in {"HgBa2Ca2Cu3O8": 134, "MgB2": 39, "SmFeAsO": 55, "Nb3Ge": 23, "FeSe": 100}.items():
         assert not above_range(parse(f), tc, False)
     assert above_range(parse("LaFeAsO"), 150, False) and CEILING["iron"] < 150
+
+
+def test_supercon_corrections():
+    c = pd.read_csv(ROOT / "data" / "supercon_corrections.csv", keep_default_na=False, dtype=str)
+    assert not c.duplicated(["num", "field"]).any()
+    assert (c.current != c.proposed).all() and (c.evidence != "").all()
+    assert (c[c.basis == "paper"].source != "").all()

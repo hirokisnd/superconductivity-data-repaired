@@ -43,6 +43,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/element_properties.csv` | The element values behind the UCI features |
 | `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
 | `data/supercon2_audit.csv` | Every row of the cleaned SuperCon2 table: rules triggered, parent compound, repeats |
+| `data/supercon_corrections.csv` | 49 proposed corrections for the NIMS SuperCon datasheet itself |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -123,6 +124,16 @@ The Tc ceilings (in `src/supercon2.py`) were tested on 25,029 hand-curated Super
 
 The rules are signs of a problem, not proof. The papers were not opened, so check a row flagged only by `tc_above_known_range` or `hydride_without_pressure` before discarding it.
 
+## Corrections to SuperCon itself
+
+`data/supercon_corrections.csv` lists 49 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). They were read by hand, and `basis` says how strong each one is:
+
+- `paper` (2): the value was checked in the paper. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
+- `decimal_point_inferred` (4): the value contradicts the paper's abstract or the record's other fields, and moving the decimal point fixes it. CsEuFe4As4 is listed with Tc 287 K and an onset of 33.5 K.
+- `record_itself` (43): the formula contradicts the record's own name or title. For example, the name says `Cu2 O6` and the formula says `Ca2O6`.
+
+These have not been confirmed by NIMS.
+
 ## Limits
 
 - This does not propose a new superconductor. It improves the data used to look for one.
@@ -138,7 +149,7 @@ Put six files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.cs
 pip install -r requirements.txt
 python src/link.py && python src/audit.py && python src/repair.py
 python src/impact.py      # about 6 minutes on 4 cores
-python src/supercon2.py
+python src/supercon2.py && python src/supercon_corrections.py
 python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python -m pytest tests    # needs only the published files
 ```

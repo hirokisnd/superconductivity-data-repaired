@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -348,6 +348,77 @@
             "name": "year",
             "type": "string",
             "description": "Publication year"
+          }
+        ]
+      }
+    },
+    {
+      "name": "supercon_corrections",
+      "path": "data/supercon_corrections.csv",
+      "format": "csv",
+      "description": "Proposed corrections to the NIMS SuperCon datasheet Ver.240322, one per field. Not confirmed by NIMS.",
+      "schema": {
+        "primaryKey": [
+          "num",
+          "field"
+        ],
+        "fields": [
+          {
+            "name": "num",
+            "type": "string",
+            "description": "SuperCon data number"
+          },
+          {
+            "name": "field",
+            "type": "string",
+            "description": "Column in the datasheet"
+          },
+          {
+            "name": "current",
+            "type": "string",
+            "description": "Value now"
+          },
+          {
+            "name": "proposed",
+            "type": "string",
+            "description": "Value proposed"
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "Strength of the evidence",
+            "constraints": {
+              "enum": [
+                "paper",
+                "decimal_point_inferred",
+                "record_itself"
+              ]
+            }
+          },
+          {
+            "name": "evidence",
+            "type": "string",
+            "description": "Why"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Link, if a paper was consulted"
+          },
+          {
+            "name": "refno",
+            "type": "string",
+            "description": "SuperCon reference number"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "The record's name field"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title of the reference"
           }
         ]
       }

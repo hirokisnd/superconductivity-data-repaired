@@ -20,5 +20,6 @@ Facts for use:
 - [data/provenance.csv](data/provenance.csv): link to NIMS SuperCon records
 - [data/stanev_audit.csv](data/stanev_audit.csv): one line per row of the Stanev 2018 table
 - [data/supercon2_audit.csv](data/supercon2_audit.csv): one line per row of the cleaned SuperCon2 table
+- [data/supercon_corrections.csv](data/supercon_corrections.csv): proposed corrections to NIMS SuperCon Ver.240322, not confirmed by NIMS
 - [results/impact.csv](results/impact.csv): effect on model error, per run
 - [README.md](README.md): evidence, method and limits
