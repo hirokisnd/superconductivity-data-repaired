@@ -1,0 +1,33 @@
+{
+  "rows": 63,
+  "papers": 49,
+  "rows_with_numbers": 63,
+  "within_window": 60,
+  "window_characters": 300,
+  "read_again": [
+    {
+      "id": "hyd023",
+      "values": [
+        "244",
+        "196"
+      ],
+      "spread": 495
+    },
+    {
+      "id": "hyd037",
+      "values": [
+        "98",
+        "100"
+      ],
+      "spread": 731
+    },
+    {
+      "id": "hyd055",
+      "values": [
+        "72",
+        "200"
+      ],
+      "spread": 351
+    }
+  ]
+}

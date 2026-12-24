@@ -50,7 +50,9 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `simulation/`, `results/simulation.json` | Electron-phonon calculation for LiGa2Ru and for the control LiGa2Rh |
 | `data/retracted_papers.csv` | 28 retracted papers on superconductors, with the notice and what it withdraws |
 | `data/retracted_rows.csv` | The rows of SuperCon, UCI, Stanev 2018, 3DSC and SuperCon2 that come from those papers |
-| `data/not_reproduced.csv` | 9 published retests that did not find the reported superconductivity |
+| `data/not_reproduced.csv` | 11 published retests that did not find the reported superconductivity |
+| `data/hydrides.csv` | 63 measurements of superconducting hydrogen compounds from 49 papers, mostly at 90 to 320 GPa |
+| `data/time_split.csv`, `results/time_split.json` | Year of each UCI row and of its element combination, for "train on the past, test on the future" |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -160,7 +162,7 @@ The last row matters because the structures are normally those at ambient pressu
 
 SuperCon has 8 records dated after 2020 and none for La3Ni2O7, reported at about 80 K in 2023. `data/nickelates.csv` adds 97 measurements from 64 arXiv papers: formula, structure type, sample form, substrate, pressure, onset and zero-resistance Tc, and the kind of evidence. Six rows are samples in which superconductivity was looked for and not found.
 
-- Every row gives the arXiv number and version. `src/check_nickelates.py` downloads each paper and looks for the numbers. In 85 of the 91 rows with a Tc, the numbers lie within 300 characters of each other. The other six were read again: four are stated further apart in the text, and two come from the abstract.
+- Every row gives the arXiv number and version. `src/check_literature.py` downloads each paper and looks for the numbers. In 85 of the 91 rows with a Tc, the numbers lie within 300 characters of each other. The other six were read again: four are stated further apart in the text, and two come from the abstract.
 - Formula, sample form, substrate and evidence were read by an AI (Claude) and are not covered by that check. Claude read the passages that state a Tc, not every paper in full.
 - Definitions of "onset" differ between papers, by 14 K in one case. Compare `tc_zero_k` where it exists.
 - `evidence` separates a resistance drop from zero resistance and from diamagnetism. A drop alone is weaker evidence.
@@ -186,6 +188,41 @@ SuperCon marks six of its rows with a caution in the comment field, but the tabl
 - The search used words in titles, so some retracted papers are surely missing. Expressions of concern without a retraction are left out.
 
 `data/not_reproduced.csv` is a small, incomplete list of published retests that disagree with an earlier claim, such as ScInAu2, NbB and LK-99. `finding` separates "traced to an impurity" from "not seen" and "the compound could not be made". A failed retest does not prove that the first report was wrong. [roomtsc.com](https://roomtsc.com/wiki/claims/) keeps a list of room-temperature claims.
+
+## Hydrogen compounds under pressure
+
+Hydrides hold the highest Tc values on record, but only at pressures near those inside the Earth. SuperCon covers few of them after 2015. `data/hydrides.csv` lists 63 measurements from 49 arXiv papers with Tc, pressure and, above all, how the superconductivity was shown.
+
+- `resistance` is `zero` (25 rows), `near_zero` (8), `residual` (3), `drop` (24) or `not_used` (3), as the authors describe it. A drop alone is weaker evidence.
+- `field_shift`, `isotope_shift` and `magnetic_signal` are 1 where the same paper reports that kind of evidence. 0 means that we did not find it in the text, not that a test failed.
+- The numbers were compared with the text of each paper by `src/check_literature.py`: in 60 of 63 rows they lie within 300 characters of each other, and the other three were read again. The evidence columns were read by an AI (Claude) from the relevant passages and are not covered by that check.
+- Claims from retracted papers (C-S-H, N-doped Lu-H, one Y-H paper) are left out, and so is a later C-S-H report at 260 K (arXiv 2302.08622) from the same line of claims; see the section above. The 298 K value for LaSc2H24 is recent, and a later attempt did not obtain the compound (`data/not_reproduced.csv`).
+- The table is a selection: papers not on arXiv are missing, such as those on LaBeH8 and BiH4, and most papers give more pressure points than are listed.
+- Large tables of *calculated* hydrides already exist, such as [Zenodo 11502305](https://zenodo.org/records/11502305) and [14800413](https://zenodo.org/records/14800413). This one holds measurements only.
+
+## Can past data predict later discoveries?
+
+Models for Tc are usually scored on a random part of the data, where near-copies of each test material are in the training set. `src/time_split.py` trains on rows published up to a year and tests on the five years after it.
+
+Mean error in K (always answering the median of the training data in brackets):
+
+| Tested on | Random split | Later papers, known elements | Later papers, new element combinations |
+|---|---|---|---|
+| 1981 to 1985 | 1.1 (4.0) | 1.7 (5.8) | 2.5 (3.2) |
+| 1986 to 1990 | 3.4 (19.7) | 23.8 (25.3) | 57.2 (57.6) |
+| 1991 to 1995 | 4.4 (27.1) | 12.4 (47.9) | 17.7 (47.6) |
+| 1996 to 2000 | 5.5 (30.0) | 11.6 (41.7) | 12.3 (35.0) |
+| 2001 to 2005 | 5.0 (30.1) | 8.9 (27.9) | 12.7 (21.6) |
+| 2006 to 2010 | 5.2 (28.8) | 6.5 (27.5) | 11.5 (17.2) |
+| 2011 to 2015 | 4.8 (27.4) | 4.8 (14.5) | 9.3 (15.8) |
+
+- **Errors on later papers are about 1.6 to 3.4 times those of a random split** in the periods after 1990, and larger again for new element combinations. The test sets differ in content, so compare each number with its bracket too.
+- **It did not foresee the new families.** Trained on data before each discovery, it gives La1.85Ba0.15CuO4 4 K (measured about 30 K), MgB2 6 K (39 K), LaFeAsO0.9F0.1 12 K (26 K) and FeSe 3 K (8 K). For copper oxides the test period 1986 to 1990 is no better than answering the median.
+- **It is good at ranking within known families.** Among new element combinations in 2006 to 2010, its top tenth held 26 of the best 30. Nearly all of that is copper oxides: without them it found 4 of 26, against 2.6 by chance. For 2001 to 2005 it found 0 of 14.
+
+To build your own split, train on `year <= T` and test on `year > T`; a row is a new element combination if `system_first_year > T`. That column uses all of SuperCon, including records that UCI left out.
+
+Limits: the year is that of the SuperCon record matched to the row, and SuperCon has some wrong years. Five rows that cannot be right as dated were removed, such as copper oxides from "1974", whose record cites an unrelated paper. A comparison of journal volume numbers, possible only for the larger journals, suggests that under 1% of the remaining rows are off by three years or more. Rows from withdrawn papers were removed. One model type was tested.
 
 ## Compounds worth testing
 
@@ -251,7 +288,8 @@ python src/tdsc.py
 python src/candidates.py    # about 2 minutes
 python src/simulation.py    # Tc from the files in simulation/
 python src/retractions.py    # needs retraction_watch.csv in raw/
-python src/check_nickelates.py    # downloads 64 papers, needs pdftotext
+python src/check_literature.py    # downloads 113 papers, needs pdftotext
+python src/time_split.py    # about 2 minutes
 python -m pytest tests    # needs only the published files
 ```
 
@@ -282,3 +320,7 @@ SuperCon にほとんど入っていない2019年以降のニッケル酸化物�
 候補のうち LiGa2Ru は、電子と格子振動の結びつきを自分たちでも計算しました。ただし、答え合わせに使った LiGa2Rh(実測 2.4 K)の計算値は 4.6〜5.7 K で、実測の約2倍になりました。同じずれがあると仮定して補正すると、LiGa2Ru の Tc は約 2 K です。公開済みの計算値 7.2 K より、かなり低い見込みです。 計算値は、格子振動をどれだけ細かく調べるかでも大きく変わりました(LiGa2Rh で 1.8 K と 5.7 K)。粗い計算に基づく19物質(`source = Choudhary2022`)は、特に慎重に扱ってください。
 
 撤回された論文の値が、公開データに残っていることも確かめました。該当する行は SuperCon に15件、UCI に12件、Stanev 2018 に7件、3DSC に5件あり、`data/retracted_rows.csv` にまとめています。C-S-H の 287.7 K や、C60 の 52 K などです。
+
+水素を多く含む高圧の超伝導体は、論文49本から63件の測定を集め、`data/hydrides.csv` にまとめました。Tc と圧力のほかに、電気抵抗がゼロになったか、磁場や同位体、磁気の測定でも確かめられたかを分けて記録しています。撤回された論文の値は入れていません。
+
+「過去のデータで後の発見を当てられるか」も試しました。ある年までのデータで学習し、その後の5年間の材料を予測すると、1990年以降の誤差は、ふつうの無作為な分け方の約1.6〜3.4倍になりました。銅酸化物、MgB2、鉄系の登場は、どれも事前には予測できていません。一方、すでに知られた系統の中での順位づけは得意でした。年ごとの分け方は `data/time_split.csv` にあります。

@@ -1,0 +1,64 @@
+id,system,formula,tc_k,pressure_gpa,resistance,field_shift,isotope_shift,magnetic_signal,note,arxiv,arxiv_version,doi,title
+hyd001,H-S,H3S,203,155,zero,1,1,1,"Tc from magnetization; the pressure is that of the magnetization and highest-Tc runs, read from the figures",1506.08190,1,10.1038/nature14964,Conventional superconductivity at 203 K at high pressures
+hyd002,H-S,H3S,183,149,not_used,0,0,1,Alternating-current magnetic susceptibility,1610.02630,1,10.1093/nsr/nwz061,Direct Meissner Effect Observation of Superconductivity in Compressed H2S
+hyd003,H-S,H3S,201,155,drop,1,0,0,,1901.11208,1,10.1038/s41467-019-10552-y,Superconducting Phase-Diagram of H3S under High Magnetic Fields
+hyd004,H-S,H3S,174,160,drop,1,0,0,,1901.11208,1,10.1038/s41467-019-10552-y,Superconducting Phase-Diagram of H3S under High Magnetic Fields
+hyd005,H-S,H3S,197,153,residual,1,0,0,"About 20% of the resistance remains, ascribed to unreacted sulfur and the boron nitride around the sample",2209.13299,1,10.1103/PhysRevB.105.L220502,Clean-limit superconductivity in Im-3m H3S synthesized from sulfur and hydrogen donor ammonia borane
+hyd006,H-P,PHx (from PH3),103,207,zero,0,0,0,Composition of the superconducting phase not determined,1508.06224,1,,Superconductivity above 100 K in PH3 at high pressures
+hyd007,H-La,LaHx,209,170,drop,0,0,0,,1808.07039,1,,Superconductivity at 215 K in lanthanum hydride at high pressures
+hyd008,H-La,LaHx,215,150,drop,0,0,0,,1808.07039,1,,Superconductivity at 215 K in lanthanum hydride at high pressures
+hyd009,H-La,LaH10,260,190,drop,0,0,0,Resistance fell more than a thousandfold; hints up to 280 K are not listed,1808.07695,3,10.1103/PhysRevLett.122.027001,Evidence for superconductivity above 260 K in lanthanum superhydride at megabar pressures
+hyd010,H-La,LaH10,250,170,zero,1,1,0,,1812.01561,1,10.1038/s41586-019-1201-8,Superconductivity at 250 K in lanthanum hydride under high pressures
+hyd011,H-La,LaH10,247,176,zero,1,0,0,,2608.18865,2,,Synthesis and stability of high-$T_c$ LaH$_{10\pm\delta}$ films at high pressures
+hyd012,H-La,LaH9.6,216,150,zero,1,0,1,"216 K is the zero-resistance temperature, not the onset; screening seen with diamond colour centres",2510.21877,1,10.1073/pnas.2536915123,Imaging magnetic flux trapping in lanthanum hydride using diamond quantum sensors
+hyd013,H-La,LaH12,267,165,not_used,1,0,1,Seen in radio-frequency transmission and hydrogen magnetic resonance,2412.11727,2,10.1002/advs.202520701,Transmission of radio-frequency waves and nuclear magnetic resonance in lanthanum superhydrides
+hyd014,H-La,La4H23,105,118,residual,1,0,0,,2307.13067,3,10.1093/nsr/nwae149,Large negative magnetoresistance and pseudogap phase in superconducting A15-type La$_4$H$_{23}$
+hyd015,H-La,La4H23,90,95,zero,1,0,0,,2308.02977,1,10.1103/PhysRevB.109.L020503,High-temperature superconductivity in A15-type La4H23 below 100 GPa
+hyd016,H-Ce-La,"(La,Ce)H9-10",176,100,drop,1,0,0,,2203.14353,2,10.1038/s41467-023-38254-6,Enhancement of the superconducting critical temperature realized in the La-Ce-H system at moderate pressures
+hyd017,H-Ce-La,"(La,Ce)H9",178,172,drop,1,0,0,Zero resistance was reached in two other cells of the same paper,2204.04623,1,10.1038/s41467-022-33743-6,Efficient route to achieve superconductivity improvement via substitutional La-Ce alloy superhydride at high pressure
+hyd018,H-Ce-La,"(La,Ce)H9",173,110,zero,1,0,0,,2204.04623,1,10.1038/s41467-022-33743-6,Efficient route to achieve superconductivity improvement via substitutional La-Ce alloy superhydride at high pressure
+hyd019,H-Ce-La,La0.5Ce0.5H10,175,155,zero,0,0,0,,2208.05199,1,,Synthesis of Superconducting Phase of La$_{0.5}$Ce$_{0.5}$H$_{10}$ at High Pressures
+hyd020,H-Ce-La,"(La,Ce)H10+x",179,148,not_used,0,0,1,"Interference device made from the hydride; 179 K is its working temperature, not Tc",2404.09199,3,10.59717/j.xinn-mater.2024.100115,"Observation of the Josephson effect in superhydrides: DC SQUID based on (La,Ce)H$_{10+x}$ with operating temperature of 179 K"
+hyd021,H-La-Y,"(La,Y)H10",253,183,zero,1,0,0,Resistance fell to 0.1 milliohm,2012.04787,1,10.1016/j.mattod.2021.03.025,Superconductivity at 253 K in lanthanum-yttrium ternary hydrides
+hyd022,H-La-Y,(La0.9Y0.1)H10,244,153,drop,0,0,0,Two transitions; apparent zero resistance after correcting for an instrument effect,2507.18831,1,10.1038/s41467-025-66262-1,"X-ray Diffraction and Electrical Transport Imaging of Superconducting Superhydride (La,Y)H10"
+hyd023,H-La-Sc,"(La,Sc)H12",244,196,near_zero,1,0,0,About 1 to 2 microohm remains,2408.07477,2,10.1002/adfm.202504748,"Ternary superhydrides under pressure of Anderson's theorem: Near-record superconductivity in (La,Sc)H$_{12}$"
+hyd024,H-La-Sc,LaSc2H24,298,260,zero,1,0,0,A later attempt (arXiv 2605.29985) did not obtain this compound; see not_reproduced.csv,2510.01273,2,,Room-Temperature Superconductivity at 298 K in Ternary La-Sc-H System at High-pressure Conditions
+hyd025,H-Y,YH6,224,166,zero,1,1,0,,1908.01534,2,10.1002/adma.202006832,Anomalous high-temperature superconductivity in YH$_6$
+hyd026,H-Y,YH9,243,201,zero,1,1,0,,1909.10482,1,,Superconductivity up to 243 K in yttrium hydrides under high pressure
+hyd027,H-Y,YH6,227,237,zero,1,1,0,,1909.10482,1,,Superconductivity up to 243 K in yttrium hydrides under high pressure
+hyd028,H-Y,YH4,82,167,drop,1,0,0,,2207.03918,1,10.1088/1674-1056/ac872e,Synthesis and Superconductivity in yttrium superhydrides under high pressure
+hyd029,H-Y,YH6,218,165,drop,1,0,0,,2207.03918,1,10.1088/1674-1056/ac872e,Synthesis and Superconductivity in yttrium superhydrides under high pressure
+hyd030,H-Y,YH7,29,162,drop,1,0,0,,2207.03918,1,10.1088/1674-1056/ac872e,Synthesis and Superconductivity in yttrium superhydrides under high pressure
+hyd031,H-Y,YH9,230,300,drop,1,0,0,,2207.03918,1,10.1088/1674-1056/ac872e,Synthesis and Superconductivity in yttrium superhydrides under high pressure
+hyd032,H-Y,YH6,218,195,near_zero,1,0,1,Radio-frequency susceptibility measured in the same paper,2608.11428,2,,"Yttrium Superhydrides Revisited: Advanced Experimental and Theoretical Studies of YH$_6$, YH$_9$ and YH$_{10}$"
+hyd033,H-Ce-Y,"(Y,Ce)H9",140,120,drop,1,0,0,"Zero resistance was reached in other samples of the same paper, between 97 and 140 K overall",2208.05191,1,,Synthesis and Superconductivity in Yttrium-Cerium Hydrides at Moderate Pressures
+hyd034,H-Ce,CeH10,115,95,drop,1,1,0,,2101.01315,2,10.1103/PhysRevLett.127.117001,High-Temperature Superconductivity in Cerium Superhydrides
+hyd035,H-Ce,CeH9,57,88,zero,1,1,0,Zero reached at 49 K on cooling,2101.01315,2,10.1103/PhysRevLett.127.117001,High-Temperature Superconductivity in Cerium Superhydrides
+hyd036,H-Ce,CeH9,100,130,drop,1,1,0,,2101.01315,2,10.1103/PhysRevLett.127.117001,High-Temperature Superconductivity in Cerium Superhydrides
+hyd037,H-Ce,CeH9,98,100,zero,0,0,0,Superconducting gap measured by tunnelling,2401.12682,1,,Probing superconducting gap in CeH$_9$ under pressure
+hyd038,H-Ce,CeH9,91,137,near_zero,1,0,1,Meissner effect mapped with diamond colour centres,2306.03122,1,10.1038/s41586-024-07026-7,Imaging the Meissner effect and flux trapping in a hydride superconductor at megabar pressures using a nanoscale quantum sensor
+hyd039,H-Ce,CeH9,92,118,drop,1,0,1,,2306.03122,1,10.1038/s41586-024-07026-7,Imaging the Meissner effect and flux trapping in a hydride superconductor at megabar pressures using a nanoscale quantum sensor
+hyd040,H-Th,ThH10,161,174,zero,1,0,0,,1902.10206,4,10.1016/j.mattod.2019.10.005,Superconductivity at 161 K in Thorium Hydride $ThH_{10}$: Synthesis and Properties
+hyd041,H-Th,ThH9,146,170,zero,1,0,0,,1902.10206,4,10.1016/j.mattod.2019.10.005,Superconductivity at 161 K in Thorium Hydride $ThH_{10}$: Synthesis and Properties
+hyd042,H-Nd,NdH9,4.5,110,drop,0,0,0,The authors call it a possible transition,1908.08304,3,10.1021/jacs.9b10439,High-Pressure Synthesis of Magnetic Neodymium Polyhydrides
+hyd043,H-Ba,BaH12,20,140,drop,0,0,0,Mixture of phases,2004.12294,1,10.1038/s41467-020-20103-5,High-Pressure Synthesis of Barium Superhydrides: Pseudocubic BaH12
+hyd044,H-Ca,CaH6,215,172,zero,1,0,0,,2103.16282,3,,High-Tc superconductivity in clathrate calcium hydride CaH6
+hyd045,H-Ca,CaHx,210,160,near_zero,1,0,0,,2103.16917,3,10.1038/s41467-022-30454-w,Superconductivity above 200 K Observed in Superhydrides of Calcium
+hyd046,H-Ca-Mg,"(Ca,Mg)Hx from CaMg2",168,310,drop,1,0,0,Zero resistance was reached at 230 and 246 GPa,2312.06090,1,,Superconductivity above 180 K in Ca-Mg Ternary Superhydrides at Megabar Pressures
+hyd047,H-Ca-Mg,"(Ca,Mg)Hx from CaMg",182,324,drop,1,0,0,,2312.06090,1,,Superconductivity above 180 K in Ca-Mg Ternary Superhydrides at Megabar Pressures
+hyd048,H-Zr,ZrHx,71,220,near_zero,1,0,0,,2112.14439,3,10.1016/j.scib.2022.03.001,Superconductivity in Zirconium Polyhydrides with Tc above 70 K
+hyd049,H-Hf,HfHx,83,243,zero,1,0,0,Zero at 78 K,2208.05816,2,,Superconductivity above 80 K in polyhydrides of hafnium
+hyd050,H-Ta,TaHx,30,197,near_zero,1,0,0,,2212.13739,3,10.1088/0256-307X/40/5/057404,Superconductivity Observed in Tantalum Polyhydride at High Pressure
+hyd051,H-Nb,NbHx,42,187,zero,1,0,0,"Two steps, at 42 and 34 K",2408.05726,3,10.1016/j.mtphys.2023.101298,Superconductivity Discovered in Niobium Polyhydride at High Pressures
+hyd052,H-Lu,LuHx,71,218,zero,1,0,0,No nitrogen; unrelated to the retracted N-doped Lu-H claim,2303.05117,3,10.1007/s11433-023-2101-9,Superconductivity above 70 K observed in lutetium polyhydrides
+hyd053,H-Sb,SbHx,116,184,zero,1,0,0,,2310.04033,3,10.1093/nsr/nwad241,Superconductivity with Tc 116K discovered in antimony polyhydrides
+hyd054,H-Te,TeHx,91,263,near_zero,1,0,0,Zero resistance was reached below 15 K in a sample at 229 GPa,2608.30139,2,,Superconductivity of Tellurium Polyhydride with Tc above 90K
+hyd055,H-Sn,SnHx,72,200,drop,1,0,0,,2101.02846,1,,Superconductivity at ~70 K in Tin Hydride SnHx under High Pressure
+hyd056,H-Sn,SnH4,72,180,near_zero,1,0,0,Resistance fell a thousandfold,2303.06339,2,10.1002/advs.202303622,Non-Fermi-Liquid Behavior of Superconducting SnH$_4$
+hyd057,H-Bi,BiH2,70,159,residual,1,0,0,,2505.12062,5,,Superconducting gap in covalent bismuth dihydride BiH$_2$ under extreme conditions
+hyd058,H-Bi,BiH2,62,163,zero,1,0,0,Zero near 53 K,2510.21338,1,10.1103/kjnw-n6ds,High Pressure Superconducting transition in Dihydride BiH$_2$ with Bismuth Open-Channel Framework
+hyd059,H-Mg-Rh,Mg2RhH6,29,53,zero,1,0,0,,2608.15745,3,10.1021/jacs.6c08889,Superconducting Hydride Mg2RhH6 Experimentally Achieved at Lower Pressure
+hyd060,H-Mg-Rh,Mg2RhH6,24,30,drop,1,0,0,,2608.15745,3,10.1021/jacs.6c08889,Superconducting Hydride Mg2RhH6 Experimentally Achieved at Lower Pressure
+hyd061,Ba-H-Si,Ba-Si-H,9,142,zero,1,0,0,,2603.14051,1,,Superhydrides on the way to ambient pressure: weak localization and persistent X-ray photoconductivity in BaSiH$_{8}$
+hyd062,H-Pt,PtHx,6.7,32,drop,1,0,1,,1810.08191,1,10.1103/PhysRevB.99.144511,Superconductivity of platinum hydride
+hyd063,H-Pt,PtHx,4.8,36,drop,1,0,1,,1810.08191,1,10.1103/PhysRevB.99.144511,Superconductivity of platinum hydride

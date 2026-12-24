@@ -1,8 +1,8 @@
-"""Check every number in data/nickelates.csv against the text of its arXiv preprint.
+"""Check every number in data/nickelates.csv and data/hydrides.csv against the text of its arXiv preprint.
 
 A row passes when its Tc values and pressure all occur within WINDOW characters of
 each other in the text or the abstract. Downloads the PDFs from the public arXiv
-bucket; needs pdftotext. Writes results/nickelates_check.json.
+bucket; needs pdftotext. Writes results/nickelates_check.json and results/hydrides_check.json.
 """
 import json
 import re
@@ -43,13 +43,13 @@ def spread(t, values):
     return best
 
 
-def main():
-    d = pd.read_csv(ROOT / "data" / "nickelates.csv", dtype=str, keep_default_na=False)
+def check(name, tc):
+    d = pd.read_csv(ROOT / "data" / f"{name}.csv", dtype=str, keep_default_na=False)
     cache, far, checked = {}, [], 0
     for r in d.itertuples():
-        values = [v for v in (r.tc_onset_k, r.tc_zero_k, r.tc_other_k) if v]
+        values = [getattr(r, c) for c in tc if getattr(r, c)]
         values += [r.pressure_gpa] if r.pressure_gpa not in ("", "0") else []
-        if not any((r.tc_onset_k, r.tc_zero_k, r.tc_other_k)):
+        if not any(getattr(r, c) for c in tc):
             continue
         checked += 1
         t = cache.setdefault(r.arxiv, None) or text(r.arxiv, r.arxiv_version)
@@ -59,9 +59,10 @@ def main():
             far.append({"id": r.id, "values": values, "spread": s})
     out = {"rows": len(d), "papers": d.arxiv.nunique(), "rows_with_numbers": checked,
            "within_window": checked - len(far), "window_characters": WINDOW, "read_again": far}
-    (ROOT / "results" / "nickelates_check.json").write_text(json.dumps(out, indent=2) + "\n")
+    (ROOT / "results" / f"{name}_check.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    check("nickelates", ["tc_onset_k", "tc_zero_k", "tc_other_k"])
+    check("hydrides", ["tc_k"])

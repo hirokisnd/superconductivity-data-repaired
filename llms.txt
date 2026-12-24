@@ -17,6 +17,8 @@ Facts for use:
 - Simulation: results/simulation.json. The control LiGa2Rh came out at about twice its measured Tc, so use tc_scaled_to_control for LiGa2Ru (about 2 K, an estimate), not tc_mu_0_10.
 - Retracted sources: drop the rows in data/retracted_rows.csv with effect = result_withdrawn. row_id is `row` for uci, the 0-based data row for stanev_2018, `num` for supercon, formula_sc for 3dsc_*. Exception: KOs2O6 is supported by other papers.
 - data/not_reproduced.csv: published retests that disagree with a claim. Incomplete, and not proof that a claim is wrong.
+- Hydrides under pressure: data/hydrides.csv, 63 measured values (tc_k in K, pressure_gpa in GPa). Prefer rows with resistance = zero and field_shift = 1. A 0 in an evidence column means not found in the text, not that the test failed. Read the arxiv column as text.
+- Time split: join data/time_split.csv on `row`. Train on year <= T, test on year > T; system_first_year > T marks element combinations that are new after T. Results for an extra-trees model: results/time_split.json. Random splits understate the error on later papers.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -29,6 +31,8 @@ Facts for use:
 - [data/supercon_corrections.csv](data/supercon_corrections.csv): proposed corrections to NIMS SuperCon Ver.240322, not confirmed by NIMS
 - [data/3dsc_audit.csv](data/3dsc_audit.csv): one line per affected 3DSC composition
 - [data/nickelates.csv](data/nickelates.csv): 97 measurements from 64 papers
+- [data/hydrides.csv](data/hydrides.csv): 63 measurements from 49 papers
+- [data/time_split.csv](data/time_split.csv): year and first year of the element combination for 20931 UCI rows
 - [data/candidates.csv](data/candidates.csv): 100 unmeasured compounds with a calculated Tc of 5 K or more
 - [results/candidates_check.json](results/candidates_check.json): how often such calculations were right on measured compounds
 - [results/simulation.json](results/simulation.json): electron-phonon results; raw output in simulation/

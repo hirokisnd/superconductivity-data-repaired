@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -922,6 +922,151 @@
             "name": "supercon_nums",
             "type": "string",
             "description": "SuperCon records with the claimed superconductivity, separated by semicolons"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hydrides",
+      "path": "data/hydrides.csv",
+      "format": "csv",
+      "description": "Measured superconductivity of hydrogen compounds under pressure, from arXiv papers.",
+      "schema": {
+        "primaryKey": "id",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Row identifier"
+          },
+          {
+            "name": "system",
+            "type": "string",
+            "description": "Elements, sorted, joined by hyphens"
+          },
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Formula as given in the paper; x is an unknown amount"
+          },
+          {
+            "name": "tc_k",
+            "type": "number",
+            "description": "Highest or stated Tc, K; usually the onset, see note"
+          },
+          {
+            "name": "pressure_gpa",
+            "type": "number",
+            "description": "Pressure of that Tc, GPa"
+          },
+          {
+            "name": "resistance",
+            "type": "string",
+            "description": "What the resistance did, as described by the authors",
+            "constraints": {
+              "enum": [
+                "zero",
+                "near_zero",
+                "residual",
+                "drop",
+                "not_used"
+              ]
+            }
+          },
+          {
+            "name": "field_shift",
+            "type": "integer",
+            "description": "1 if a magnetic field lowers Tc or suppresses the transition in the same paper; 0 is not found in the text",
+            "constraints": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "isotope_shift",
+            "type": "integer",
+            "description": "1 if deuterium shifts Tc in the same paper; 0 is not found in the text",
+            "constraints": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "magnetic_signal",
+            "type": "integer",
+            "description": "1 if a magnetic or radio-frequency response is reported in the same paper; 0 is not found in the text",
+            "constraints": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Remarks"
+          },
+          {
+            "name": "arxiv",
+            "type": "string",
+            "description": "arXiv number"
+          },
+          {
+            "name": "arxiv_version",
+            "type": "integer",
+            "description": "Version that was read"
+          },
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "Journal DOI, when arXiv gives it"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title"
+          }
+        ]
+      }
+    },
+    {
+      "name": "time_split",
+      "path": "data/time_split.csv",
+      "format": "csv",
+      "description": "Dates for splitting the repaired UCI data by time.",
+      "schema": {
+        "primaryKey": "row",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "row",
+            "type": "integer",
+            "description": "0-based data row in UCI train.csv"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the matched SuperCon record"
+          },
+          {
+            "name": "system",
+            "type": "string",
+            "description": "Elements, sorted, joined by hyphens"
+          },
+          {
+            "name": "system_first_year",
+            "type": "integer",
+            "description": "First year in which any SuperCon record has exactly these elements"
           }
         ]
       }

@@ -1,0 +1,387 @@
+{
+ "rows": 20931,
+ "span_years": 5,
+ "cutoffs": [
+  {
+   "train_to": 1980,
+   "test_years": "1981-1985",
+   "train_rows": 4437,
+   "random_split": {
+    "n": 498,
+    "mae": 1.15,
+    "mae_constant": 4.01,
+    "r2": 0.88,
+    "spearman": 0.9
+   },
+   "later_all": {
+    "n": 498,
+    "mae": 2.11,
+    "mae_constant": 4.44,
+    "r2": 0.77,
+    "spearman": 0.67
+   },
+   "later_known_elements": {
+    "n": 231,
+    "mae": 1.72,
+    "mae_constant": 5.85,
+    "r2": 0.86,
+    "spearman": 0.85
+   },
+   "later_new_elements": {
+    "n": 267,
+    "mae": 2.46,
+    "mae_constant": 3.22,
+    "r2": 0.53,
+    "spearman": 0.43
+   },
+   "new_systems": {
+    "systems": 123,
+    "picked": 12,
+    "best_tenth_found": 8,
+    "expected_by_chance": 1.2,
+    "median_tc_picked": 14.5,
+    "median_tc_all": 3.3
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 123,
+    "picked": 12,
+    "best_tenth_found": 8,
+    "expected_by_chance": 1.2,
+    "median_tc_picked": 14.5,
+    "median_tc_all": 3.3
+   }
+  },
+  {
+   "train_to": 1985,
+   "test_years": "1986-1990",
+   "train_rows": 5056,
+   "random_split": {
+    "n": 2095,
+    "mae": 3.43,
+    "mae_constant": 19.66,
+    "r2": 0.95,
+    "spearman": 0.93
+   },
+   "later_all": {
+    "n": 2095,
+    "mae": 55.69,
+    "mae_constant": 56.1,
+    "r2": -3.05,
+    "spearman": 0.2
+   },
+   "later_known_elements": {
+    "n": 95,
+    "mae": 23.79,
+    "mae_constant": 25.33,
+    "r2": -0.61,
+    "spearman": 0.38
+   },
+   "later_new_elements": {
+    "n": 2000,
+    "mae": 57.2,
+    "mae_constant": 57.56,
+    "r2": -3.37,
+    "spearman": 0.21
+   },
+   "new_systems": {
+    "systems": 214,
+    "picked": 21,
+    "best_tenth_found": 4,
+    "expected_by_chance": 2.1,
+    "median_tc_picked": 38.8,
+    "median_tc_all": 66.5
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 30,
+    "picked": 3,
+    "best_tenth_found": 1,
+    "expected_by_chance": 0.3,
+    "median_tc_picked": 3.6,
+    "median_tc_all": 3.5
+   }
+  },
+  {
+   "train_to": 1990,
+   "test_years": "1991-1995",
+   "train_rows": 7223,
+   "random_split": {
+    "n": 3006,
+    "mae": 4.38,
+    "mae_constant": 27.07,
+    "r2": 0.95,
+    "spearman": 0.96
+   },
+   "later_all": {
+    "n": 3009,
+    "mae": 15.04,
+    "mae_constant": 47.74,
+    "r2": 0.61,
+    "spearman": 0.79
+   },
+   "later_known_elements": {
+    "n": 1510,
+    "mae": 12.39,
+    "mae_constant": 47.86,
+    "r2": 0.67,
+    "spearman": 0.81
+   },
+   "later_new_elements": {
+    "n": 1499,
+    "mae": 17.7,
+    "mae_constant": 47.62,
+    "r2": 0.58,
+    "spearman": 0.79
+   },
+   "new_systems": {
+    "systems": 420,
+    "picked": 42,
+    "best_tenth_found": 13,
+    "expected_by_chance": 4.2,
+    "median_tc_picked": 94.0,
+    "median_tc_all": 54.5
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 80,
+    "picked": 8,
+    "best_tenth_found": 2,
+    "expected_by_chance": 0.8,
+    "median_tc_picked": 14.0,
+    "median_tc_all": 9.1
+   }
+  },
+  {
+   "train_to": 1995,
+   "test_years": "1996-2000",
+   "train_rows": 10922,
+   "random_split": {
+    "n": 2893,
+    "mae": 5.52,
+    "mae_constant": 29.96,
+    "r2": 0.92,
+    "spearman": 0.96
+   },
+   "later_all": {
+    "n": 2894,
+    "mae": 11.87,
+    "mae_constant": 39.18,
+    "r2": 0.75,
+    "spearman": 0.86
+   },
+   "later_known_elements": {
+    "n": 1818,
+    "mae": 11.62,
+    "mae_constant": 41.67,
+    "r2": 0.73,
+    "spearman": 0.84
+   },
+   "later_new_elements": {
+    "n": 1076,
+    "mae": 12.29,
+    "mae_constant": 34.99,
+    "r2": 0.77,
+    "spearman": 0.88
+   },
+   "new_systems": {
+    "systems": 321,
+    "picked": 32,
+    "best_tenth_found": 20,
+    "expected_by_chance": 3.2,
+    "median_tc_picked": 107.1,
+    "median_tc_all": 27.5
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 128,
+    "picked": 13,
+    "best_tenth_found": 7,
+    "expected_by_chance": 1.3,
+    "median_tc_picked": 17.0,
+    "median_tc_all": 5.0
+   }
+  },
+  {
+   "train_to": 2000,
+   "test_years": "2001-2005",
+   "train_rows": 14673,
+   "random_split": {
+    "n": 1864,
+    "mae": 4.98,
+    "mae_constant": 30.15,
+    "r2": 0.94,
+    "spearman": 0.97
+   },
+   "later_all": {
+    "n": 1864,
+    "mae": 10.96,
+    "mae_constant": 24.49,
+    "r2": 0.74,
+    "spearman": 0.8
+   },
+   "later_known_elements": {
+    "n": 851,
+    "mae": 8.88,
+    "mae_constant": 27.89,
+    "r2": 0.81,
+    "spearman": 0.91
+   },
+   "later_new_elements": {
+    "n": 1013,
+    "mae": 12.7,
+    "mae_constant": 21.65,
+    "r2": 0.64,
+    "spearman": 0.67
+   },
+   "new_systems": {
+    "systems": 250,
+    "picked": 25,
+    "best_tenth_found": 20,
+    "expected_by_chance": 2.5,
+    "median_tc_picked": 96.0,
+    "median_tc_all": 18.0
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 144,
+    "picked": 14,
+    "best_tenth_found": 0,
+    "expected_by_chance": 1.4,
+    "median_tc_picked": 5.3,
+    "median_tc_all": 6.0
+   }
+  },
+  {
+   "train_to": 2005,
+   "test_years": "2006-2010",
+   "train_rows": 16930,
+   "random_split": {
+    "n": 1599,
+    "mae": 5.15,
+    "mae_constant": 28.83,
+    "r2": 0.94,
+    "spearman": 0.97
+   },
+   "later_all": {
+    "n": 1604,
+    "mae": 10.05,
+    "mae_constant": 20.2,
+    "r2": 0.73,
+    "spearman": 0.74
+   },
+   "later_known_elements": {
+    "n": 467,
+    "mae": 6.51,
+    "mae_constant": 27.47,
+    "r2": 0.91,
+    "spearman": 0.95
+   },
+   "later_new_elements": {
+    "n": 1137,
+    "mae": 11.51,
+    "mae_constant": 17.22,
+    "r2": 0.57,
+    "spearman": 0.6
+   },
+   "new_systems": {
+    "systems": 304,
+    "picked": 30,
+    "best_tenth_found": 26,
+    "expected_by_chance": 3.0,
+    "median_tc_picked": 105.5,
+    "median_tc_all": 15.5
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 265,
+    "picked": 26,
+    "best_tenth_found": 4,
+    "expected_by_chance": 2.6,
+    "median_tc_picked": 29.5,
+    "median_tc_all": 11.1
+   }
+  },
+  {
+   "train_to": 2010,
+   "test_years": "2011-2015",
+   "train_rows": 18879,
+   "random_split": {
+    "n": 1540,
+    "mae": 4.75,
+    "mae_constant": 27.38,
+    "r2": 0.94,
+    "spearman": 0.95
+   },
+   "later_all": {
+    "n": 1540,
+    "mae": 7.79,
+    "mae_constant": 15.36,
+    "r2": 0.55,
+    "spearman": 0.57
+   },
+   "later_known_elements": {
+    "n": 528,
+    "mae": 4.82,
+    "mae_constant": 14.52,
+    "r2": 0.82,
+    "spearman": 0.83
+   },
+   "later_new_elements": {
+    "n": 1012,
+    "mae": 9.34,
+    "mae_constant": 15.8,
+    "r2": 0.42,
+    "spearman": 0.42
+   },
+   "new_systems": {
+    "systems": 318,
+    "picked": 32,
+    "best_tenth_found": 18,
+    "expected_by_chance": 3.2,
+    "median_tc_picked": 46.0,
+    "median_tc_all": 6.8
+   },
+   "new_systems_without_copper_oxides": {
+    "systems": 298,
+    "picked": 30,
+    "best_tenth_found": 6,
+    "expected_by_chance": 3.0,
+    "median_tc_picked": 24.6,
+    "median_tc_all": 6.2
+   }
+  }
+ ],
+ "families": [
+  {
+   "family": "copper oxides",
+   "train_before": 1986,
+   "formula": "La1.85Ba0.15CuO4",
+   "tc_measured": 30,
+   "tc_predicted": 4.1,
+   "highest_tc_in_training": 22.1,
+   "predicted_above_percent_of_later_rows": 9
+  },
+  {
+   "family": "MgB2",
+   "train_before": 2001,
+   "formula": "MgB2",
+   "tc_measured": 39,
+   "tc_predicted": 5.5,
+   "highest_tc_in_training": 143.0,
+   "predicted_above_percent_of_later_rows": 16
+  },
+  {
+   "family": "iron arsenides",
+   "train_before": 2008,
+   "formula": "LaFeAsO0.9F0.1",
+   "tc_measured": 26,
+   "tc_predicted": 11.9,
+   "highest_tc_in_training": 143.0,
+   "predicted_above_percent_of_later_rows": 69
+  },
+  {
+   "family": "iron selenides",
+   "train_before": 2008,
+   "formula": "FeSe",
+   "tc_measured": 8,
+   "tc_predicted": 3.2,
+   "highest_tc_in_training": 143.0,
+   "predicted_above_percent_of_later_rows": 14
+  }
+ ]
+}

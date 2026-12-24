@@ -173,3 +173,26 @@ def test_retractions():
     assert np.allclose(d.critical_temp.to_numpy(), u.tc_k.astype(float))
     n = p.set_index("doi").supercon_records
     assert r[r.dataset == "supercon"].groupby("doi").size().to_dict() == n[n > 0].to_dict()
+
+
+def test_hydrides():
+    h = pd.read_csv(ROOT / "data" / "hydrides.csv", dtype=str, keep_default_na=False)
+    assert h.id.is_unique and len(h) == 63 and h.arxiv.nunique() == 49
+    assert h.tc_k.astype(float).between(1, 300).all() and h.pressure_gpa.astype(float).between(10, 400).all()
+    assert h[["field_shift", "isotope_shift", "magnetic_signal"]].isin(["0", "1"]).all().all()
+    # every row has some evidence, and rows without a resistance measurement have a magnetic one
+    assert (h[h.resistance == "not_used"].magnetic_signal == "1").all()
+    retracted = pd.read_csv(ROOT / "data" / "retracted_papers.csv", dtype=str, keep_default_na=False)
+    assert not set(h[h.doi != ""].doi.str.lower()) & set(retracted.doi.str.lower())
+
+
+def test_time_split():
+    t = pd.read_csv(ROOT / "data" / "time_split.csv")
+    assert t.row.is_unique and (t.system_first_year <= t.year).all()
+    assert set(t.row) <= set(D[D.action != "drop"].row)
+    assert (t.year.to_numpy() == pd.to_numeric(P.year[t.row]).to_numpy()).all()
+    r = json.loads((ROOT / "results" / "time_split.json").read_text())
+    assert r["rows"] == len(t)
+    for c in r["cutoffs"]:
+        assert c["train_rows"] == (t.year <= c["train_to"]).sum()
+        assert c["random_split"]["mae"] < c["later_all"]["mae"]
