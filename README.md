@@ -1,4 +1,4 @@
-# Repaired formulas for the UCI superconductivity dataset
+# Repaired superconductivity data
 
 The [UCI superconductivity dataset](https://doi.org/10.24432/C53P47) (21,263 materials with their critical temperature, Tc) is a common training set for models that predict Tc. **In 1,921 of its rows the oxygen content is wrong.** The source database wrote it as an unknown, such as `YBa2Cu3Oz`. The letter was lost and the row became `YBa2Cu3O`, which is read as one oxygen atom instead of about seven.
 
@@ -11,6 +11,8 @@ The rows affected are mostly the copper oxides, the family with the highest Tc a
 | Tc of 77 K or more | 3,952 | 967 (24%) |
 
 This repository flags those rows and 104 others, offers repaired formulas and features, and links UCI rows to their original records.
+
+It also audits a second common table, [Stanev et al. (2018)](#second-table-stanev-et-al-2018), where 1,122 of the 3,966 materials listed with Tc = 0 have no record showing that they fail to superconduct.
 
 日本語の要約は[下](#日本語)にあります。
 
@@ -37,6 +39,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/train_repaired.csv.gz` | The 81 features, recomputed for 21,034 rows |
 | `data/provenance.csv` | UCI row to SuperCon record number, reference, year and original formula |
 | `data/element_properties.csv` | The element values behind the UCI features |
+| `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -75,6 +78,27 @@ Mean absolute error in K, on the same defect-free test rows each time. Average o
 
 The repair helps when a model must predict element combinations it has not seen, which is the case that matters in a search. For close variants of known materials it makes almost no difference. In the Tc ≥ 77 K test, boosting improved in two of three runs and was 0.9% worse in the third. Per-run numbers, and a control that removes the same number of sound rows, are in `results/impact.csv`.
 
+## Second table: Stanev et al. (2018)
+
+The [2018 table](https://github.com/vstanev1/Supercon) (16,414 rows) is used to teach models which materials do not superconduct. It gives Tc = 0 to 3,966 of them. SuperCon separates "looked for and not found down to temperature T" from "no Tc given", but the table stores 0 for both. Each zero was traced back:
+
+| `zero_basis` | Rows | Meaning |
+|---|---|---|
+| `tested_not_found` | 2,729 | Tested; the lowest temperature reached is in `tested_down_to_K` |
+| `comment_says_not_superconducting` | 115 | Stated in a comment |
+| `no_result_recorded` | 962 | A record exists but gives no result either way |
+| `no_matching_record` | 39 | No usable record found |
+| `contradicted_tc_reported` | 80 | SuperCon has a Tc for this formula, such as Nb3Al, V3Si and NbN |
+| `contradicted_superconducting_property` | 41 | A critical field or gap is recorded, mostly Nb-Ti type alloys |
+
+The last four groups, 1,122 rows, should not be used as proof that a material does not superconduct. Some reported Tc values were measured under pressure or on films, so they are not always a property of the plain material. `pressure_mentioned` marks 32 of those 80 rows. Of the tested rows, 259 were only tested above 4.25 K.
+
+On well-supported rows with unseen element combinations, removing the 1,122 rows from training raised the ROC AUC of an Extra Trees classifier from 0.811 to 0.821, in all five runs. It finds more superconductors (94% against 91%) but recognises fewer non-superconductors (42% against 49%) at the default threshold, because it has fewer negative examples.
+
+The table also has 89 formulas ending in `OY`, where Y means "unknown amount" but a parser reads yttrium. They are marked in `formula_rule`.
+
+That zeros were averaged into some Tc values, and that Nb3Al, V3Si and NbN are among the zeros, was reported earlier in [3DSC issue 3](https://github.com/aimat-lab/3DSC/issues/3).
+
 ## Limits
 
 - This does not propose a new superconductor. It improves the data used to look for one.
@@ -84,12 +108,13 @@ The repair helps when a model must predict element combinations it has not seen,
 
 ## Reproduce
 
-Put three files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`.
+Put four files in `raw/` and check them with `sha256sum -c raw.sha256`: `train.csv` and `unique_m.csv` from UCI, and the "oxide and metallic" table of SuperCon Ver.240322 saved as `supercon_v240322.txt`, and `Supercon_data.csv` from the Stanev repository saved as `stanev_2018.csv`.
 
 ```sh
 pip install -r requirements.txt
 python src/link.py && python src/audit.py && python src/repair.py
 python src/impact.py      # about 6 minutes on 4 cores
+python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python -m pytest tests    # needs only the published files
 ```
 
@@ -106,3 +131,5 @@ The analysis was written and run by Claude (Anthropic) at the request of the rep
 超伝導になる温度(Tc)の予測によく使われる UCI のデータセットで、21,263件中1,921件の酸素量が誤っていました。元のデータベースでは `YBa2Cu3Oz` のように「酸素量は不明」と書かれていたものが、文字が落ちて「酸素1個」と読まれています。Tc が 77 K 以上の材料では約4件に1件が該当します。
 
 このリポジトリでは、該当行の一覧、修正した化学式と特徴量、元の記録への対応表を公開しています。補った酸素量は推定値で、測定値ではありません。
+
+別の表(Stanev ほか 2018年)も点検しました。「Tc = 0」とされた3,966件のうち1,122件は、超伝導にならないことを示す記録が見つかりませんでした。Nb3Al のように超伝導体として知られる材料も含まれます。

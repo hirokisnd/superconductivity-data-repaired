@@ -1,0 +1,18 @@
+{
+ "rows": 16414,
+ "zeros": 3966,
+ "zero_basis": {
+  "tested_not_found": 2729,
+  "no_result_recorded": 962,
+  "comment_says_not_superconducting": 115,
+  "contradicted_tc_reported": 80,
+  "contradicted_superconducting_property": 41,
+  "no_matching_record": 39
+ },
+ "tested_only_above_4_2_K": 259,
+ "formula_rule": {
+  "oxygen_unknown_written_as_Y": 89,
+  "charge_impossible": 78,
+  "oxygen_amount_missing": 12
+ }
+}

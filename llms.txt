@@ -1,6 +1,6 @@
-# Repaired formulas for the UCI superconductivity dataset
+# Repaired superconductivity data
 
-> UCI dataset 464 (Hamidieh 2018, 21263 rows) has 1921 rows where unknown oxygen (YBa2Cu3Oz) was read as one atom (YBa2Cu3O). This repository flags and repairs them.
+> UCI dataset 464 (Hamidieh 2018, 21263 rows) has 1921 rows where unknown oxygen (YBa2Cu3Oz) was read as one atom (YBa2Cu3O). This repository flags and repairs them. It also audits the Stanev et al. 2018 table (16414 rows), where 1122 of 3966 Tc = 0 labels are unsupported.
 
 Facts for use:
 - Join key everywhere: `row`, the 0-based data row in UCI train.csv and unique_m.csv.
@@ -9,6 +9,7 @@ Facts for use:
 - Do not score models on defective rows: their input formulas are wrong.
 - Filled oxygen is an estimate. `repair_basis` = exact_cations is stronger than similar_cations.
 - For splits by publication date, use `year` in data/provenance.csv.
+- Stanev 2018 table: as non-superconductors, use only rows whose zero_basis in data/stanev_audit.csv is tested_not_found or comment_says_not_superconducting.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -16,5 +17,6 @@ Facts for use:
 - [data/repaired.csv](data/repaired.csv): one line per UCI row
 - [data/flags.jsonl](data/flags.jsonl): only defective rows
 - [data/provenance.csv](data/provenance.csv): link to NIMS SuperCon records
+- [data/stanev_audit.csv](data/stanev_audit.csv): one line per row of the Stanev 2018 table
 - [results/impact.csv](results/impact.csv): effect on model error, per run
 - [README.md](README.md): evidence, method and limits

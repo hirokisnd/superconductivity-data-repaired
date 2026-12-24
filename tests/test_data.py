@@ -62,3 +62,24 @@ def test_feature_table_matches_repaired_formulas():
 def test_jsonl_holds_the_flagged_rows():
     rows = [json.loads(x) for x in open(ROOT / "data" / "flags.jsonl")]
     assert [r["row"] for r in rows] == D[D.rule != ""].row.tolist()
+
+
+def test_stanev_audit():
+    s = pd.read_csv(ROOT / "data" / "stanev_audit.csv", keep_default_na=False)
+    assert (s.row == np.arange(16414)).all()
+    assert ((s.Tc == 0) == (s.zero_basis != "")).all()
+    assert (s[s.zero_basis == "tested_not_found"].tested_down_to_K != "").all()
+    assert (s[s.zero_basis == "contradicted_tc_reported"].reported_tc_max_K.astype(float) > 0).all()
+    known = s[s.name.isin(["Nb3Al1", "V3Si1", "Nb1N1", "Nb3Ge1"])]
+    assert len(known) == 4 and known.zero_basis.str.startswith("contradicted").all()
+
+
+def test_column_descriptions_match_files():
+    pkg = json.load(open(ROOT / "datapackage.json"))
+    for r in pkg["resources"]:
+        if "schema" in r:
+            f = pd.read_csv(ROOT / r["path"], keep_default_na=False, low_memory=False)
+            assert list(f.columns) == [c["name"] for c in r["schema"]["fields"]]
+            for c in r["schema"]["fields"]:
+                if "enum" in c.get("constraints", {}):
+                    assert set(f[c["name"]]) <= set(c["constraints"]["enum"])
