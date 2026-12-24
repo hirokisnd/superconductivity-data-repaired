@@ -1,0 +1,39 @@
+{
+ "control": {
+  "compound": "LiGa2Rh",
+  "tc_measured": 2.4,
+  "coupling_scale": 0.81
+ },
+ "compounds": {
+  "LiGa2Rh": {
+   "coupling": 0.78,
+   "omega_log_K": 123,
+   "tc_mu_0_10": 5.7,
+   "tc_mu_0_13": 4.6,
+   "tc_mu_0_10_range": [
+    5.1,
+    6.5
+   ],
+   "tc_scaled_to_control": 2.4,
+   "tc_scaled_to_control_range": [
+    2.4,
+    2.4
+   ]
+  },
+  "LiGa2Ru": {
+   "coupling": 0.74,
+   "omega_log_K": 123,
+   "tc_mu_0_10": 5.2,
+   "tc_mu_0_13": 4.0,
+   "tc_mu_0_10_range": [
+    4.8,
+    5.3
+   ],
+   "tc_scaled_to_control": 2.0,
+   "tc_scaled_to_control_range": [
+    1.7,
+    2.2
+   ]
+  }
+ }
+}

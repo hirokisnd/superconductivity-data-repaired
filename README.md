@@ -47,6 +47,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/3dsc_audit.csv` | Compositions in 3DSC with an unsupported Tc = 0, or a Tc that exists only under pressure |
 | `data/nickelates.csv` | 97 measurements on nickel oxides from 64 papers, 2019 to 2026, which SuperCon does not cover |
 | `data/candidates.csv` | 100 compounds that published calculations expect to superconduct at 5 K or above and that these databases have no record of |
+| `simulation/`, `results/simulation.json` | Electron-phonon calculation for LiGa2Ru and for the control LiGa2Rh |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -182,6 +183,22 @@ These rates are optimistic for the list, because SuperCon mostly records compoun
 - LiMoN2 is a known proposal by Cerqueira et al., not a new one.
 - Magnetic elements, f-elements with open shells, beryllium and radioactive elements were left out.
 
+## Own simulation of one candidate
+
+The coupling between electrons and lattice vibrations was computed again, more finely than in a quick screening, for LiGa2Ru (tier B; JARVIS gives 7.2 K). LiGa2Rh, the same structure and a measured superconductor at 2.4 K ([Carnicom et al. 2019](https://oar.princeton.edu/bitstream/88435/pr19c6s16c/1/Importance%20of%20Specific%20Heat%20Characterization%20when%20Reporting%20New%20Superconductors-%20An%20Example%20of%20Superconductivity%20in%20LiGa%202%20Rh.pdf)), went through the same steps as a control.
+
+| | LiGa2Rh (control) | LiGa2Ru (candidate) |
+|---|---|---|
+| Coupling strength λ | 0.78 | 0.74 |
+| Tc, μ* = 0.10 | 5.7 K | 5.2 K |
+| Tc, μ* = 0.13 | 4.6 K | 4.0 K |
+| Tc after scaling λ so that the control is right | 2.4 K (by construction) | 2.0 K (1.7 to 2.2) |
+| Measured | 2.4 K | no record found |
+
+**The control failed as an absolute prediction: the method gives about twice the measured Tc.** So the 5 K for LiGa2Ru should not be believed as it stands. If the error is the same in both compounds, which is an assumption, LiGa2Ru becomes superconducting near 2 K, well below the published 7.2 K. No unstable vibration was found in either compound at the 8 wave vectors computed, so the cubic Heusler structure is at least locally stable. Other structures of LiGa2Ru were not compared.
+
+Method: Quantum ESPRESSO 7.5, PBE, norm-conserving PseudoDojo potentials, 76 Ry, Heusler cell relaxed to a = 6.014 Å (LiGa2Rh, 6.000 Å measured) and 6.023 Å (LiGa2Ru), k-grid 8×8×8 with 16×16×16 for the coupling, q-grid 4×4×4, no spin-orbit coupling. Values are for 0.020 Ry broadening; `results/simulation.json` has the range over 0.010 to 0.035 Ry. Inputs, dynamical matrices and spectral functions are in `simulation/`.
+
 ## Limits
 
 - Apart from the list of candidates, this does not propose superconductors. It improves the data used to look for them.
@@ -203,6 +220,7 @@ python src/supercon2.py && python src/supercon_corrections.py
 python src/stanev.py && python src/stanev_impact.py    # about 2 minutes
 python src/tdsc.py
 python src/candidates.py    # about 2 minutes
+python src/simulation.py    # Tc from the files in simulation/
 python src/check_nickelates.py    # downloads 64 papers, needs pdftotext
 python -m pytest tests    # needs only the published files
 ```
@@ -211,7 +229,7 @@ The copies used here came from public GitHub mirrors of the two datasets, becaus
 
 ## Licence and credit
 
-Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. The calculated Tc values derive from Cerqueira, T. F. T., Sanna, A. and Marques, M. A. L. (2023), [arXiv:2307.10728](https://arxiv.org/abs/2307.10728), CC BY 4.0, and from Choudhary, K. and Garrity, K. (2022), [arXiv:2205.00060](https://arxiv.org/abs/2205.00060), JARVIS-DFT. Stability and band gaps come from the Materials Project, CC BY 4.0. Code: MIT.
+Data: CC BY 4.0. It derives from Hamidieh, K. (2018), *Superconductivty Data*, UCI Machine Learning Repository, and from *MDR SuperCon Datasheet Ver.240322*, National Institute for Materials Science, both CC BY 4.0. The SuperCon2 audit derives from Foppiano, L. et al. (2023), [doi:10.1080/27660400.2022.2153633](https://doi.org/10.1080/27660400.2022.2153633). The 3DSC audit derives from Sommer, T. et al. (2023), [doi:10.1038/s41597-023-02721-y](https://doi.org/10.1038/s41597-023-02721-y), CC BY 4.0. The calculated Tc values derive from Cerqueira, T. F. T., Sanna, A. and Marques, M. A. L. (2023), [arXiv:2307.10728](https://arxiv.org/abs/2307.10728), CC BY 4.0, and from Choudhary, K. and Garrity, K. (2022), [arXiv:2205.00060](https://arxiv.org/abs/2205.00060), JARVIS-DFT. Stability and band gaps come from the Materials Project, CC BY 4.0. The simulation uses [PseudoDojo](https://www.pseudo-dojo.org) inputs, CC BY 4.0, turned into potentials with ONCVPSP, and [Quantum ESPRESSO](https://www.quantum-espresso.org). Code: MIT.
 
 The analysis was written and run by Claude (Anthropic) at the request of the repository owner. No domain expert has reviewed it. Corrections are welcome as issues.
 
@@ -230,3 +248,5 @@ The analysis was written and run by Claude (Anthropic) at the request of the rep
 SuperCon にほとんど入っていない2019年以降のニッケル酸化物は、論文64本から97件の測定を集め、`data/nickelates.csv` に出典付きでまとめました。
 
 `data/candidates.csv` は、公開済みの計算で Tc が 5 K 以上とされ、SuperCon と SuperCon2 に記録がない100物質の一覧です。超伝導が確認された物質ではなく、高温超伝導の候補でもありません。測定済みの物質で確かめると、計算で 5 K 以上とされた169物質のうち、実際に 5 K 以上だったのは71物質でした。15物質は、ほぼ同じ組成がすでに測定されていたため、区分 C に分けています。
+
+候補のうち LiGa2Ru は、電子と格子振動の結びつきを自分たちでも計算しました。ただし、答え合わせに使った LiGa2Rh(実測 2.4 K)の計算値は 4.6〜5.7 K で、実測の約2倍になりました。同じずれがあると仮定して補正すると、LiGa2Ru の Tc は約 2 K です。公開済みの計算値 7.2 K より、かなり低い見込みです。

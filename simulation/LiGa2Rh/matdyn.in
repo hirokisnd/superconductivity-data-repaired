@@ -1,0 +1,3 @@
+&input
+ asr='simple', flfrc='x.fc', flfrq='x.freq', la2F=.true., dos=.true., fldos='x.dos', nk1=16,nk2=16,nk3=16, ndos=400
+/

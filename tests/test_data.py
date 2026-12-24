@@ -147,3 +147,15 @@ def test_candidates():
     assert all(s["candidates"][k] == (c.tier == k).sum() for k in "ABC")
     known = {frozenset(parse(f).items()) for f in D.material}
     assert not [f for f in c.formula if frozenset(parse(f).items()) in known]
+
+
+def test_simulation():
+    from simulation import CONTROL_TC, allen_dynes, moments
+    s = json.loads((ROOT / "results" / "simulation.json").read_text())
+    for name, r in s["compounds"].items():
+        lam, wlog, w2 = moments(name, 4)
+        # the coupling integrated here must match the one Quantum ESPRESSO printed (fourth broadening)
+        printed = [x for x in (ROOT / "simulation" / name / "lambda").read_text().splitlines() if "Broadening" in x][3]
+        assert abs(lam - float(printed.split()[3])) < 0.01
+        assert abs(allen_dynes(lam, wlog, w2, 0.10) - r["tc_mu_0_10"]) < 0.06
+    assert abs(s["compounds"]["LiGa2Rh"]["tc_scaled_to_control"] - CONTROL_TC) < 0.05

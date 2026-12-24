@@ -1,0 +1,26 @@
+&control
+ calculation='scf', prefix='x', outdir='./out', pseudo_dir='./pseudo', tprnfor=.true., tstress=.true.
+/
+&system
+ ibrav=2, celldm(1)=11.36387, nat=4, ntyp=3, ecutwfc=76.0, occupations='smearing', smearing='mp', degauss=0.02, la2F=.true.
+/
+&electrons
+ conv_thr=1d-10
+/
+&ions
+/
+&cell
+ cell_dofree='ibrav', press_conv_thr=0.2
+/
+ATOMIC_SPECIES
+Li 6.94 Li.upf
+Rh 102.906 Rh.upf
+Ga 69.723 Ga.upf
+ATOMIC_POSITIONS alat
+Li 0 0 0
+Rh 0.5 0.5 0.5
+Ga 0.25 0.25 0.25
+Ga 0.75 0.75 0.75
+K_POINTS automatic
+16 16 16 0 0 0
+

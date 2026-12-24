@@ -14,6 +14,7 @@ Facts for use:
 - 3DSC: join data/3dsc_audit.csv on formula_sc (and subset). Drop findings no_result_recorded, no_matching_record, contradicted_* and superconducts_only_under_pressure.
 - Nickel oxide superconductors 2019-2026: data/nickelates.csv. Temperatures in K, pressure in GPa, 0 = ambient. Read the arxiv column as text. tc_onset_k definitions differ between papers.
 - Candidates: data/candidates.csv. tc_computed is a published calculation, not a measurement. Prefer tier A with dft_unreliable = 0. Tier C is already nearly measured: see nearest_record. No entry is confirmed, and existence of the compound must be checked.
+- Simulation: results/simulation.json. The control LiGa2Rh came out at about twice its measured Tc, so use tc_scaled_to_control for LiGa2Ru (about 2 K, an estimate), not tc_mu_0_10.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -28,5 +29,6 @@ Facts for use:
 - [data/nickelates.csv](data/nickelates.csv): 97 measurements from 64 papers
 - [data/candidates.csv](data/candidates.csv): 100 unmeasured compounds with a calculated Tc of 5 K or more
 - [results/candidates_check.json](results/candidates_check.json): how often such calculations were right on measured compounds
+- [results/simulation.json](results/simulation.json): electron-phonon results; raw output in simulation/
 - [results/impact.csv](results/impact.csv): effect on model error, per run
 - [README.md](README.md): evidence, method and limits
