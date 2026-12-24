@@ -1,0 +1,64 @@
+"""Checks on the published files. They need no raw download."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from common import copper_valence_ceiling, features, parse  # noqa: E402
+
+D = pd.read_csv(ROOT / "data" / "repaired.csv", keep_default_na=False)
+P = pd.read_csv(ROOT / "data" / "provenance.csv", keep_default_na=False, dtype=str)
+T = pd.read_csv(ROOT / "data" / "train_repaired.csv.gz")
+
+
+def test_row_numbers_line_up():
+    assert len(D) == len(P) == 21263
+    assert (D.row == np.arange(21263)).all()
+    assert (D.material == P.material).all()
+
+
+def test_every_flagged_row_has_an_action_and_only_those():
+    assert ((D.rule != "") == (D.action != "keep")).all()
+    assert (D[D.action == "drop"].repaired_material == "").all()
+
+
+def test_unknown_oxygen_is_impossible_as_read():
+    b = D[D.rule == "oxygen_unknown_read_as_1"]
+    v = b.material.map(lambda f: copper_valence_ceiling(parse(f))).dropna()
+    assert len(v) > 1800 and (v < 1).all()
+
+
+def test_estimated_formulas_are_possible():
+    b = D[D.action == "oxygen_estimated"]
+    v = b.repaired_material.map(lambda f: copper_valence_ceiling(parse(f))).dropna()
+    assert (v >= 1).all()
+
+
+def test_estimate_changes_only_oxygen():
+    for a, b in D[D.action == "oxygen_estimated"][["material", "repaired_material"]].to_numpy():
+        x, y = parse(a), parse(b)
+        assert {e: v for e, v in x.items() if e != "O"} == {e: v for e, v in y.items() if e != "O"}
+
+
+def test_original_database_has_a_letter_where_uci_has_1():
+    b = P[(D.rule == "oxygen_unknown_read_as_1") & (P.link != "none")]
+    assert b.oxygen_as_written.str.fullmatch("[xyzXYZ]").mean() > 0.99
+
+
+def test_feature_table_matches_repaired_formulas():
+    assert T.row.tolist() == D[D.action != "drop"].row.tolist()
+    props = pd.read_csv(ROOT / "data" / "element_properties.csv", index_col="element",
+                        keep_default_na=False).astype(float)
+    pick = T.sample(500, random_state=0)
+    comps = [parse(f) for f in D.repaired_material[pick.row]]
+    f = features(comps, props)
+    assert np.allclose(f, pick[f.columns], rtol=1e-5, atol=1e-5)
+
+
+def test_jsonl_holds_the_flagged_rows():
+    rows = [json.loads(x) for x in open(ROOT / "data" / "flags.jsonl")]
+    assert [r["row"] for r in rows] == D[D.rule != ""].row.tolist()

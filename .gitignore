@@ -1,0 +1,5 @@
+raw/
+__pycache__/
+.pytest_cache/
+*.log
+data/audit_all.csv

@@ -1,0 +1,13 @@
+{
+ "bare": 1927,
+ "linked": 1913,
+ "original_oxygen_is_just_a_letter": 1900,
+ "original_oxygen_other": {
+  "": 8,
+  "1-z": 5
+ },
+ "measured_oxygen_available": 0,
+ "all_rows": 21263,
+ "all_linked": 21194,
+ "with_year": 21151
+}

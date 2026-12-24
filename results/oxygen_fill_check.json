@@ -1,0 +1,6 @@
+{
+ "n": 1500,
+ "median_rel_error": 0.0,
+ "p90_rel_error": 0.04304794194999851,
+ "median_rel_error_if_O_is_1": 0.8567335243553009
+}

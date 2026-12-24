@@ -1,0 +1,56 @@
+{
+  "name": "superconductivity-data-repaired",
+  "title": "Repaired formulas for the UCI superconductivity dataset",
+  "version": "1.0.0",
+  "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/"}],
+  "sources": [
+    {"title": "Hamidieh, K. (2018). Superconductivty Data. UCI Machine Learning Repository", "path": "https://doi.org/10.24432/C53P47"},
+    {"title": "MDR SuperCon Datasheet Ver.240322, NIMS", "path": "https://doi.org/10.48505/nims.4487"}
+  ],
+  "resources": [
+    {
+      "name": "repaired", "path": "data/repaired.csv", "format": "csv",
+      "description": "One line per UCI row (21263), in the UCI order.",
+      "schema": {"primaryKey": "row", "fields": [
+        {"name": "row", "type": "integer", "description": "0-based data row in UCI train.csv and unique_m.csv"},
+        {"name": "material", "type": "string", "description": "Formula as shipped by UCI"},
+        {"name": "critical_temp", "type": "number", "unit": "K", "description": "Unchanged from UCI"},
+        {"name": "rule", "type": "string", "description": "Defect found; empty if none",
+         "constraints": {"enum": ["", "oxygen_unknown_read_as_1", "charge_impossible", "dopant_amount_unknown_read_as_1", "typo"]}},
+        {"name": "action", "type": "string", "constraints": {"enum": ["keep", "oxygen_estimated", "typo_corrected", "drop"]}},
+        {"name": "repaired_material", "type": "string", "description": "Formula to use; empty when action is drop"},
+        {"name": "repair_basis", "type": "string", "description": "exact_cations: oxygen from rows with the same other elements; similar_cations: from the 5 nearest formulas; typo_table: see src/audit.py; none: not repaired"},
+        {"name": "note", "type": "string"},
+        {"name": "cu_valence_ceiling", "type": "number", "description": "Highest average copper charge the UCI formula allows; under 1 is impossible. Empty if not a copper oxide"}
+      ]}
+    },
+    {
+      "name": "provenance", "path": "data/provenance.csv", "format": "csv",
+      "description": "Link from each UCI row to its NIMS SuperCon record.",
+      "schema": {"primaryKey": "row", "foreignKeys": [{"fields": "row", "reference": {"resource": "repaired", "fields": "row"}}], "fields": [
+        {"name": "row", "type": "integer"},
+        {"name": "material", "type": "string"},
+        {"name": "critical_temp", "type": "number", "unit": "K"},
+        {"name": "link", "type": "string", "description": "unique: one record has this formula and Tc; by_order: several do, position decides; by_order_ambiguous: position leaves more than one, first taken; unique_out_of_order: one record, but out of sequence; none: no match"},
+        {"name": "supercon_num", "type": "string", "description": "SuperCon data number (num)"},
+        {"name": "refno", "type": "string", "description": "SuperCon reference number"},
+        {"name": "year", "type": "string", "description": "Publication year of the reference"},
+        {"name": "original_formula", "type": "string", "description": "Formula as written in SuperCon"},
+        {"name": "oxygen_as_written", "type": "string", "description": "SuperCon field mo2, such as z or 7-z"},
+        {"name": "oxygen_measured", "type": "string", "description": "SuperCon field oz"}
+      ]}
+    },
+    {
+      "name": "flags", "path": "data/flags.jsonl", "format": "jsonl",
+      "description": "Only the rows with a defect, same fields as repaired.csv, null for empty."
+    },
+    {
+      "name": "train_repaired", "path": "data/train_repaired.csv.gz", "format": "csv", "compression": "gz",
+      "description": "Replacement for UCI train.csv: the same 81 features recomputed from repaired_material, plus row. Dropped rows are absent."
+    },
+    {
+      "name": "element_properties", "path": "data/element_properties.csv", "format": "csv",
+      "description": "The 8 properties of 77 elements behind the UCI features, recovered from train.csv."
+    }
+  ]
+}

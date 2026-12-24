@@ -1,0 +1,20 @@
+# Repaired formulas for the UCI superconductivity dataset
+
+> UCI dataset 464 (Hamidieh 2018, 21263 rows) has 1921 rows where unknown oxygen (YBa2Cu3Oz) was read as one atom (YBa2Cu3O). This repository flags and repairs them.
+
+Facts for use:
+- Join key everywhere: `row`, the 0-based data row in UCI train.csv and unique_m.csv.
+- To train on repaired data, load data/train_repaired.csv.gz. Target: critical_temp, in K. Drop `row` before fitting.
+- To filter an existing copy, keep rows where `rule` is empty in data/repaired.csv.
+- Do not score models on defective rows: their input formulas are wrong.
+- Filled oxygen is an estimate. `repair_basis` = exact_cations is stronger than similar_cations.
+- For splits by publication date, use `year` in data/provenance.csv.
+- Read CSV files with keep_default_na=False. Empty means not applicable.
+
+## Files
+- [datapackage.json](datapackage.json): every file and column, with types and allowed values
+- [data/repaired.csv](data/repaired.csv): one line per UCI row
+- [data/flags.jsonl](data/flags.jsonl): only defective rows
+- [data/provenance.csv](data/provenance.csv): link to NIMS SuperCon records
+- [results/impact.csv](results/impact.csv): effect on model error, per run
+- [README.md](README.md): evidence, method and limits
