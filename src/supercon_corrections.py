@@ -1,6 +1,6 @@
 """Corrections proposed for the NIMS SuperCon datasheet Ver.240322.
 
-Each entry was read by hand. `current` is asserted against the datasheet, so a stale or
+Each entry was checked one by one by an AI (Claude), not by a person. `current` is asserted against the datasheet, so a stale or
 mistyped entry fails. Writes data/supercon_corrections.csv.
 """
 import re

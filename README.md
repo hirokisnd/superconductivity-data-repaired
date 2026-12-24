@@ -126,7 +126,7 @@ The rules are signs of a problem, not proof. The papers were not opened, so chec
 
 ## Corrections to SuperCon itself
 
-`data/supercon_corrections.csv` lists 52 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). They were read by hand, and `basis` says how strong each one is:
+`data/supercon_corrections.csv` lists 52 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). An AI (Claude) checked them one by one, no person has, and `basis` says how strong each one is:
 
 - `paper` (2, in 1 record): the value was checked in the paper. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
 - `decimal_point_inferred` (7, in 4 records): the value contradicts the paper's abstract or the record's other fields, and moving the decimal point fixes it. The exact value is a guess. CsEuFe4As4 is listed with Tc 287 K and an onset of 33.5 K.
