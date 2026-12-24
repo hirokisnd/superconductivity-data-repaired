@@ -43,7 +43,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/element_properties.csv` | The element values behind the UCI features |
 | `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
 | `data/supercon2_audit.csv` | Every row of the cleaned SuperCon2 table: rules triggered, parent compound, repeats |
-| `data/supercon_corrections.csv` | 49 proposed corrections for the NIMS SuperCon datasheet itself |
+| `data/supercon_corrections.csv` | 52 proposed corrections for the NIMS SuperCon datasheet itself |
 | `datapackage.json` | Machine-readable description of every column |
 
 ## Defects
@@ -126,10 +126,10 @@ The rules are signs of a problem, not proof. The papers were not opened, so chec
 
 ## Corrections to SuperCon itself
 
-`data/supercon_corrections.csv` lists 49 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). They were read by hand, and `basis` says how strong each one is:
+`data/supercon_corrections.csv` lists 52 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). They were read by hand, and `basis` says how strong each one is:
 
-- `paper` (2): the value was checked in the paper. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
-- `decimal_point_inferred` (4): the value contradicts the paper's abstract or the record's other fields, and moving the decimal point fixes it. CsEuFe4As4 is listed with Tc 287 K and an onset of 33.5 K.
+- `paper` (2, in 1 record): the value was checked in the paper. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
+- `decimal_point_inferred` (7, in 4 records): the value contradicts the paper's abstract or the record's other fields, and moving the decimal point fixes it. The exact value is a guess. CsEuFe4As4 is listed with Tc 287 K and an onset of 33.5 K.
 - `record_itself` (43): the formula contradicts the record's own name or title. For example, the name says `Cu2 O6` and the formula says `Ca2O6`.
 
 These have not been confirmed by NIMS.

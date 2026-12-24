@@ -1,9 +1,12 @@
 num,field,current,proposed,basis,evidence,source,refno,name,title
 156315,tc,62,6.2,paper,"Paper: Tc of 5.8, 7.8, 8.0, 7.8 and 6.2 K for x = 0, 0.03, 0.05, 0.08 and 0.10",https://arxiv.org/abs/0910.1711,JPS078114712,"LaFeP(O,F)",Systematic Study on Fluorine-Doping Dependence of Superconducting and Normal State Properties in LaFePO1-xFx
-156315,tcsus,62,6.2,paper,Same,https://arxiv.org/abs/0910.1711,JPS078114712,"LaFeP(O,F)",Systematic Study on Fluorine-Doping Dependence of Superconducting and Normal State Properties in LaFePO1-xFx
+156315,tcsus,62,6.2,paper,Same as tc,https://arxiv.org/abs/0910.1711,JPS078114712,"LaFeP(O,F)",Systematic Study on Fluorine-Doping Dependence of Superconducting and Normal State Properties in LaFePO1-xFx
 158158,tc,287,28.7,decimal_point_inferred,"The record's own onset (t3) is 33.5 K; paper abstract: Tc about 35 K for (Rb,Cs)EuFe4As4",https://doi.org/10.1103/PhysRevB.98.014518,PRB098014518,CsEuFe4As4,Superconducting and magnetic phase diagram of RbEuFe4As4 and CsEuFe4As4 at high pressure
-158159,tc,287,28.7,decimal_point_inferred,Same,https://doi.org/10.1103/PhysRevB.98.014518,PRB098014518,CsEuFe4As4,Superconducting and magnetic phase diagram of RbEuFe4As4 and CsEuFe4As4 at high pressure
+158158,t2,287,28.7,decimal_point_inferred,Same as tc,https://doi.org/10.1103/PhysRevB.98.014518,PRB098014518,CsEuFe4As4,Superconducting and magnetic phase diagram of RbEuFe4As4 and CsEuFe4As4 at high pressure
+158159,tc,287,28.7,decimal_point_inferred,Same as 158158,https://doi.org/10.1103/PhysRevB.98.014518,PRB098014518,CsEuFe4As4,Superconducting and magnetic phase diagram of RbEuFe4As4 and CsEuFe4As4 at high pressure
+158159,t2,287,28.7,decimal_point_inferred,Same as 158158,https://doi.org/10.1103/PhysRevB.98.014518,PRB098014518,CsEuFe4As4,Superconducting and magnetic phase diagram of RbEuFe4As4 and CsEuFe4As4 at high pressure
 158771,tc,75,7.5,decimal_point_inferred,"Paper abstract: Tc slightly higher than Ca3Ir4Sn13, which is 6.8 K in record 158770",https://doi.org/10.1103/PhysRevB.93.134505,PRB093134505,Ca3(Ir0.91Co0.09)4Sn13,Strong-coupling phonon-mediated scenario of superconductivity in Ca3Ir4Sn13 and Ca3(Ir0.91Co0.09)4Sn13
+158771,t2,75,7.5,decimal_point_inferred,Same as tc,https://doi.org/10.1103/PhysRevB.93.134505,PRB093134505,Ca3(Ir0.91Co0.09)4Sn13,Strong-coupling phonon-mediated scenario of superconductivity in Ca3Ir4Sn13 and Ca3(Ir0.91Co0.09)4Sn13
 157106,t3,39,3.9,decimal_point_inferred,The record's own tc is 3.8 K,,CEM2520106,SnAs1-xSex,Selenium doping NaCl-type superconductor: SnAs1-xSex (x = 0-0.13)
 4999,element,Y1Ba2Cu285Ni0.15O7-z,Y1Ba2Cu2.85Ni0.15O7-z,record_itself,"The record's own name field is YBa2(cu,Ni)3O7",,PR05013744,"YBa2(cu,Ni)3O7",Dopant interactions in superconducting YBa2Cu3O7
 6884,element,Nd185Ce0.15Cu1O4-z,Nd1.85Ce0.15Cu1O4-z,record_itself,"The record's own name field is (Nd,Ce)2CuO4",,MPL0091027,"(Nd,Ce)2CuO4",THERMOELECTRIC POWER IN Nd1.85Ce0.15CuO4-y
