@@ -1,0 +1,233 @@
+id,formula,composition,elements,tc_k,pressure_gpa,route,text_zero_resistance,text_diamagnetism,text_heat_capacity,supercon_elements_first_year,supercon_tc_k,supercon_tc_year,supercon_tc_record,tested_before_to_k,tested_before_year,tested_before_record,note,arxiv,arxiv_version,doi,title
+new001,RbCa2Fe4As4F2,RbCa2Fe4As4F2,As-Ca-F-Fe-Rb,30.5,0,as_made,1,1,0,2017,30.5,2017,158237,,,,,1704.01051,1,10.1007/s40843-016-5150-x,"Crystal Structure and Superconductivity at about 30 K in $A$Ca$_2$Fe$_4$As$_4$F$_2$ ($A$ = Rb, Cs)"
+new002,CsCa2Fe4As4F2,CsCa2Fe4As4F2,As-Ca-Cs-F-Fe,28.2,0,as_made,1,1,0,2017,28.2,2017,158238,,,,,1704.01051,1,10.1007/s40843-016-5150-x,"Crystal Structure and Superconductivity at about 30 K in $A$Ca$_2$Fe$_4$As$_4$F$_2$ ($A$ = Rb, Cs)"
+new003,RbSm2Fe4As4O2,RbSm2Fe4As4O2,As-Fe-O-Rb-Sm,35.8,0,as_made,0,1,0,,,,,,,,,1704.01075,1,10.1021/acs.chemmater.6b05458,"Synthesis, crystal structure and superconductivity in Rb$Ln_2$Fe$_4$As$_4$O$_2$ ($Ln$ = Sm, Tb, Dy and Ho)"
+new004,RbTb2Fe4As4O2,RbTb2Fe4As4O2,As-Fe-O-Rb-Tb,34.7,0,as_made,0,1,0,,,,,,,,,1704.01075,1,10.1021/acs.chemmater.6b05458,"Synthesis, crystal structure and superconductivity in Rb$Ln_2$Fe$_4$As$_4$O$_2$ ($Ln$ = Sm, Tb, Dy and Ho)"
+new005,RbDy2Fe4As4O2,RbDy2Fe4As4O2,As-Dy-Fe-O-Rb,34.3,0,as_made,0,1,0,,,,,,,,,1704.01075,1,10.1021/acs.chemmater.6b05458,"Synthesis, crystal structure and superconductivity in Rb$Ln_2$Fe$_4$As$_4$O$_2$ ($Ln$ = Sm, Tb, Dy and Ho)"
+new006,RbHo2Fe4As4O2,RbHo2Fe4As4O2,As-Fe-Ho-O-Rb,33.8,0,as_made,0,1,0,,,,,,,,,1704.01075,1,10.1021/acs.chemmater.6b05458,"Synthesis, crystal structure and superconductivity in Rb$Ln_2$Fe$_4$As$_4$O$_2$ ($Ln$ = Sm, Tb, Dy and Ho)"
+new007,Bi4I4,Bi4I4,Bi-I,4.0,10,pressure,1,0,0,2017,4.2,2017,157573,,,,,1702.04794,1,10.1103/PhysRevB.95.235149,Pressure effect and Superconductivity in $\beta$-Bi$_4$I$_4$ Topological Insulator
+new008,KCr3As3,KCr3As3,As-Cr-K,5,0,as_made,1,1,1,2014,4.77,2017,158405,4.0,2015,158396,,1707.09711,1,10.1103/PhysRevB.96.140504,Superconductivity at 5 K in quasi-one-dimensional Cr-based KCr3As3 single crystals
+new009,RbCr3As3,RbCr3As3,As-Cr-Rb,7.3,0,as_made,0,1,0,2015,7.17,2019,158784,2.0,2015,158617,,1711.06133,1,10.1209/0295-5075/120/27006,Superconductivity at 7.3 K in the 133-type Cr-based RbCr3As3 single crystals
+new010,AuTe2Se4/3,AuTe2Se1.333,Au-Se-Te,2.85,0,as_made,0,1,0,,,,,,,,,1708.02445,1,10.1038/s41467-017-00947-0,Two-dimensional Superconductivity from Dimerization of Atomically Ordered AuTe2Se4/3 Cubes
+new011,Eu0.5Ce0.5FBiS1.4Se0.6,Eu0.5Ce0.5FBiS1.4Se0.6,Bi-Ce-Eu-F-S-Se,3.5,0,doped,1,1,0,2017,3.53,2017,157483,,,,,1708.03840,1,10.7566/JPSJ.86.104712,Bulk Superconductivity Induced by Se Substitution in BiCh2-Based Layered Compounds Eu0.5Ce0.5FBiS2-xSex
+new012,CeRhGe3,CeRhGe3,Ce-Ge-Rh,1.3,21.5,pressure,0,1,1,1998,1.33,2018,157724,0.5,1998,157875,,1708.05837,1,10.1103/PhysRevB.97.064514,Superconductivity in pressurized CeRhGe3 and related non-centrosymmetric compounds
+new013,La1-xCexOBiSSe,,Bi-Ce-La-O-S-Se,3.1,0,doped,1,1,1,,,,,,,,,1709.00892,2,10.1209/0295-5075/122/17004,Superconductivity in La1-xCexOBiSSe: carrier doping by mixed valence of Ce ions
+new014,NaSn2As2,NaSn2As2,As-Na-Sn,1.3,0,as_made,1,0,1,2017,1.2,2017,157639,,,,,1709.08899,2,10.7566/JPSJ.86.123701,SnAs-based layered superconductor NaSn2As2
+new015,MoP,MoP,Mo-P,3.7,95,pressure,1,0,0,1954,,,,1.03,1954,102412,,1710.00472,1,10.1038/s41535-018-0102-7,Pressure-induced Superconductivity in the Three-component Fermion Topological Semimetal Molybdenum Phosphide
+new016,Nb20.4Ru5.7Ge3.9,Nb20.4Ru5.7Ge3.9,Ge-Nb-Ru,2.2,0,as_made,1,1,1,,,,,,,,,1710.03347,1,10.1103/PhysRevMaterials.1.074802,Superconductivity in the Nb-Ru-Ge $\sigma$-Phase
+new017,ScZrCo1-δ,ScZrCo,Co-Sc-Zr,3.6,36.05,pressure,1,0,0,1972,,,,,,,,1710.04047,1,10.1088/1367-2630/aad213,Pressure Induced Superconductivity in the New Compound ScZrCo1-${\delta}$
+new018,ScRuSi,ScRuSi,Ru-Sc-Si,3.1,0,as_made,1,1,1,,,,,,,,,1711.05474,1,10.1088/1361-6668/30/2/025008,Superconductivity at 3.1 K in the orthorhombic ternary silicide ScRuSi
+new019,SrPt10P4,SrPt10P4,P-Pt-Sr,1.4,0,as_made,1,1,1,2012,,,,,,,,1712.02010,1,,Superconductivity in the ternary compound SrPt$_{10}$P$_4$ with complex new structure
+new020,Yb,Yb,Yb,4.6,179,pressure,1,1,0,1963,1.04,2018,158229,0.015,1970,102345,,1801.03630,1,10.1103/PhysRevLett.121.037004,Pressure-induced superconductivity in elemental ytterbium metal
+new021,Ta1.03Se2,Ta1.03Se2,Se-Ta,2.7,0,as_made,0,1,1,1967,2.95,2019,158868,1.1,1977,151532,New polytype (4Ha); other TaSe2 polytypes are known superconductors,1801.09371,1,10.1088/1361-648X/aaaa98,Superconductivity in tantalum self-intercalated 4$Ha$-Ta$_{1.03}$Se$_2$
+new022,LaTi2Al20,LaTi2Al20,Al-La-Ti,0.46,0,as_made,0,1,1,2012,0.3,2018,157894,0.03,2012,157872,,1802.06119,1,10.7566/JPSJ.87.033707,"Superconductivity in Cage Compounds La$Tr_{2}$Al$_{20}$ with $Tr$ = Ti, V, Nb, and Ta"
+new023,LaV2Al20,LaV2Al20,Al-La-V,0.15,0,as_made,0,1,1,2012,0.15,2018,157895,0.4,2012,153350,,1802.06119,1,10.7566/JPSJ.87.033707,"Superconductivity in Cage Compounds La$Tr_{2}$Al$_{20}$ with $Tr$ = Ti, V, Nb, and Ta"
+new024,LaNb2Al20,LaNb2Al20,Al-La-Nb,1.05,0,as_made,0,1,1,2018,1.15,2018,157896,,,,,1802.06119,1,10.7566/JPSJ.87.033707,"Superconductivity in Cage Compounds La$Tr_{2}$Al$_{20}$ with $Tr$ = Ti, V, Nb, and Ta"
+new025,LaTa2Al20,LaTa2Al20,Al-La-Ta,1.03,0,as_made,0,1,1,2018,1.1,2018,157897,,,,,1802.06119,1,10.7566/JPSJ.87.033707,"Superconductivity in Cage Compounds La$Tr_{2}$Al$_{20}$ with $Tr$ = Ti, V, Nb, and Ta"
+new026,Nb-Re-Hf-Zr-Ti (equimolar),NbReHfZrTi,Hf-Nb-Re-Ti-Zr,5.3,0,alloy,1,1,1,,,,,,,,,1804.10092,1,,Superconductivity in equimolar Nb-Re-Hf-Zr-Ti high entropy alloy
+new027,K2Mo3As3,K2Mo3As3,As-K-Mo,10.4,0,as_made,1,1,1,2018,10.25,2018,158256,,,,,1805.05257,1,10.1016/j.scib.2018.06.011,Superconductivity at 10.4 K in a novel quasi-one-dimensional ternary molybdenum pnictide K2Mo3As3
+new028,Na1-xSn2P2,,Na-P-Sn,2.0,0,as_made,1,1,1,2018,,,,,,,,1805.07847,2,,Na1-xSn2P2 as a new member of van der Waals-type layered tin pnictide superconductors
+new029,Rb2Mo3As3,Rb2Mo3As3,As-Mo-Rb,10.6,0,as_made,0,1,0,,,,,,,,,1805.11577,1,,Superconductivity in novel quasi-one-dimensional ternary molybdenum pnictides Rb2Mo3As3 and Cs2Mo3As3
+new030,Cs2Mo3As3,Cs2Mo3As3,As-Cs-Mo,11.5,0,as_made,0,1,0,,,,,,,,,1805.11577,1,,Superconductivity in novel quasi-one-dimensional ternary molybdenum pnictides Rb2Mo3As3 and Cs2Mo3As3
+new031,Lix(C2H8N2)yMoSe2,,C-H-Li-Mo-N-Se,4.2,0,intercalated,1,1,0,,,,,,,,,1805.11977,1,10.7566/JPSJ.87.054704,"New Lithium- and Diamine-Intercalated Superconductors Lix(CnH2n+4N2)yMoSe2 (n = 2, 6)"
+new032,Lix(C6H16N2)yMoSe2,,C-H-Li-Mo-N-Se,6.0,0,intercalated,1,1,0,,,,,,,,,1805.11977,1,10.7566/JPSJ.87.054704,"New Lithium- and Diamine-Intercalated Superconductors Lix(CnH2n+4N2)yMoSe2 (n = 2, 6)"
+new033,TbPdBi,TbPdBi,Bi-Pd-Tb,1.7,0,as_made,0,1,1,2018,1.64,2018,157960,,,,,1806.05314,1,10.1103/PhysRevB.97.224511,Superconductivity in half-Heusler compound TbPdBi
+new034,WB4.2,WB4.2,B-W,2.05,0,as_made,0,1,1,1952,2.1,2018,158862,,,,,1807.02561,1,10.1088/1361-6668/aade5a,Superconductivity in the Superhard Boride WB$_{4.2}$
+new035,La2O2Bi3AgS6,La2O2Bi3AgS6,Ag-Bi-La-O-S,0.5,0,as_made,0,0,0,2017,0.5,2018,158105,,,,,1807.04582,1,10.7566/JPSJ.87.083704,Superconductivity in layered Oxychalcogenide La2O2Bi3AgS6
+new036,(SnSe)1.16(NbSe2),Sn1.16Nb1Se3.16,Nb-Se-Sn,3.4,0,as_made,0,1,1,1972,3.09,1972,101862,,,,"SnNbSe3 at 3.1 K, probably the same misfit compound, was listed in 1972",1807.10410,1,10.1088/1361-648X/aad575,Superconductivity in a misfit layered compound (SnSe)$_{1.16}$(NbSe$_2$)
+new037,2M-WS2,WS2,S-W,8.8,0,as_made,1,1,0,1933,,,,1.25,1974,102644,New polytype,1808.05324,2,10.1002/adma.201901942,Coexistence of Intrinsic Superconductivity and Topological Insulator State in Monoclinic Phase WS2
+new038,PbBi2Te4,PbBi2Te4,Bi-Pb-Te,8.4,21.7,pressure,1,0,0,2018,7.9,2018,158885,,,,,1808.07973,1,10.1080/14686996.2018.1548885,Data-driven Exploration of New Pressure-induced Superconductivity in PbBi$_2$Te$_4$ with Two Transition Temperatures
+new039,Ba2CuO4-y,,Ba-Cu-O,73,0,as_made,0,1,0,1987,,,,,,,,1808.09425,2,10.1073/pnas.1900908116,Superconductivity in a unique type of copper oxide
+new040,BaPtAs (SrPtSb type),BaPtAs,As-Ba-Pt,2.8,0,as_made,1,1,1,2015,2.8,2018,157908,,,,,1809.00754,1,10.7566/JPSJ.87.073708,Superconductivity in Hexagonal BaPtAs: SrPtSb- and YPtAs-type Structures with Ordered Honeycomb Network
+new041,BaPtAs (YPtAs type),BaPtAs,As-Ba-Pt,3.0,0,as_made,1,1,1,2015,2.895,2018,157909,,,,,1809.00754,1,10.7566/JPSJ.87.073708,Superconductivity in Hexagonal BaPtAs: SrPtSb- and YPtAs-type Structures with Ordered Honeycomb Network
+new042,LaPd2Bi2,LaPd2Bi2,Bi-La-Pd,2.83,0,as_made,0,1,0,2013,,,,,,,,1809.04811,1,10.1007/s11433-018-9285-5,Superconductivity in LaPd2Bi2 with CaBe2Ge2-type structure
+new043,1T'-MoS2,MoS2,Mo-S,4.2,0,as_made,1,1,0,1968,9.4,2012,157612,1.25,1969,102407,New polytype; intercalated or electric-field-doped MoS2 was superconducting before,1809.09298,1,10.1103/PhysRevB.98.184513,Superconductivity in the metastable 1T' and 1T''' phases of MoS$_2$ crystals
+new044,1T'''-MoS2,MoS2,Mo-S,5.3,0,as_made,1,1,0,1968,9.4,2012,157612,1.25,1969,102407,New polytype; intercalated or electric-field-doped MoS2 was superconducting before,1809.09298,1,10.1103/PhysRevB.98.184513,Superconductivity in the metastable 1T' and 1T''' phases of MoS$_2$ crystals
+new045,La2O2Bi3Ag0.6Sn0.4S6,La2O2Bi3Ag0.6Sn0.4S6,Ag-Bi-La-O-S-Sn,2.3,0,doped,1,1,0,,,,,,,,,1810.08404,3,,Bulk superconductivity in La2O2M4S6-type layered oxychalcogenide La2O2Bi3Ag0.6Sn0.4S5.7Se0.3
+new046,TaIrTe4,TaIrTe4,Ir-Ta-Te,2.1,65.7,pressure,1,1,0,2019,1.752,2019,158420,,,,,1811.00402,1,10.1103/PhysRevB.99.020503,Observation of superconductivity in pressurized Weyl semimetal candidate TaIrTe4
+new047,Bi2Te2.1Se0.9,Bi2Te2.1Se0.9,Bi-Se-Te,6.6,2.4,pressure,1,0,0,2019,,,,,,,,1811.12847,3,,Pressure-induced electronic topological transition and superconductivity in topological insulator Bi2Te2.1Se0.9
+new048,Nb5Sn2Al,Nb5Sn2Al,Al-Nb-Sn,2.0,0,as_made,1,1,1,1964,2.0,2019,158872,,,,,1812.10009,2,10.1088/1361-6668/ab0453,Type-II superconductivity in W5Si3-type Nb5Sn2Al
+new049,WP,WP,P-W,0.84,0,as_made,0,1,0,1965,0.834,2019,158563,1.01,1965,102537,"An earlier test stopped at 1.01 K, above this Tc",1901.04662,1,10.1103/PhysRevB.99.184509,Superconductivity in the WP single crystal
+new050,SnS,SnS,S-Sn,5.8,47.8,pressure,0,0,0,1952,5.8,2019,158561,1.28,1952,102648,,1901.06875,1,10.1103/PhysRevB.99.184502,Pressure-induced Superconductivity in Tin Sulfide
+new051,AgIn5Se8,AgIn5Se8,Ag-In-Se,3.7,74.0,pressure,0,0,0,,,,,,,,,1902.09770,1,10.1021/acs.inorgchem.9b02295,Data-driven Exploration of Pressure-Induced Superconductivity in AgIn$_{5}$Se$_{8}$
+new052,UTe2,UTe2,Te-U,1.65,0,as_made,1,0,1,2019,1.65,2019,158517,,,,This is a study after the discovery report,1903.02410,1,10.7566/JPSJ.88.043702,Unconventional Superconductivity in Heavy Fermion UTe2
+new053,Bi3O2S2Cl,Bi3O2S2Cl,Bi-Cl-O-S,3.5,0,as_made,0,1,0,,,,,,,,,1903.02698,1,10.1021/jacs.8b13796,Superconductivity in Bi3O2S2Cl with Bi-Cl Planar Layers
+new054,NdO0.8F0.2Sb0.7Bi0.3Se2,NdO0.8F0.2Sb0.7Bi0.3Se2,Bi-F-Nd-O-Sb-Se,7.9,70.8,pressure,1,0,0,2019,,,,,,,Values are from the abstract,1903.07791,3,10.1103/PhysRevB.100.094528,Pressure-induced superconductivity in layered pnictogen diselenide NdO$_{0.8}$F$_{0.2}$Sb$_{1-x}$Bi$_x$Se$_2$ (x = 0.3 and 0.7)
+new055,Hf21Nb25Ti15V15Zr24,Hf21Nb25Ti15V15Zr24,Hf-Nb-Ti-V-Zr,5.3,0,alloy,1,1,0,,,,,,,,,1904.03291,1,,New high-entropy alloy superconductor Hf$_{21}$Nb$_{25}$Ti$_{15}$V$_{15}$Zr$_{24}$
+new056,Re0.56Nb0.11Ti0.11Zr0.11Hf0.11,Re0.56Nb0.11Ti0.11Zr0.11Hf0.11,Hf-Nb-Re-Ti-Zr,4.4,0,alloy,1,1,1,,,,,,,,,1904.06203,1,10.1103/PhysRevMaterials.3.060602,Superconductivity in a new hexagonal high entropy alloy
+new057,LaFe2As2 (uncollapsed),LaFe2As2,As-Fe-La,12.1,0,as_made,0,1,0,2000,12.2,2019,158749,,,,,1905.06524,1,10.1021/acs.jpclett.9b00321,Superconductivity in Uncollapsed Tetragonal LaFe2As2
+new058,Zr4Rh2O0.7,Zr4Rh2O0.7,O-Rh-Zr,2.8,0,as_made,0,1,1,1963,2.8,2019,158506,,,,Zr-Rh-O with a Tc of 11.8 K is in SuperCon at a slightly different composition (1963),1905.07402,1,10.1016/j.jallcom.2019.04.318,Superconductivity in the $\eta$-carbide-type oxides Zr4Rh2Ox
+new059,Zr4Rh2O,Zr4Rh2O,O-Rh-Zr,4.7,0,as_made,0,1,1,1963,4.7,2019,158507,,,,,1905.07402,1,10.1016/j.jallcom.2019.04.318,Superconductivity in the $\eta$-carbide-type oxides Zr4Rh2Ox
+new060,Re6Se8Cl2 (electron-doped),,Cl-Re-Se,9,0,doped,1,0,0,,,,,,,,,1906.10785,1,10.1021/acs.nanolett.9b04891,Doping-induced superconductivity in the van der Waals superatomic crystal Re$_6$Se$_8$Cl$_2$
+new061,SnSb2Te4,SnSb2Te4,Sb-Sn-Te,7.4,32.6,pressure,1,0,0,,,,,,,,,1907.02381,1,10.1088/1361-648X/ab76e2,Pressure-induced superconductivity in SnSb2Te4
+new062,BaTh2Fe4As4(N0.7O0.3)2,BaTh2Fe4As4N1.4O0.6,As-Ba-Fe-N-O-Th,22,0,as_made,1,1,1,,,,,,,,,1908.03992,1,10.1007/s40843-019-9438-7,BaTh$_2$Fe$_4$As$_4$(N$_{0.7}$O$_{0.3}$)$_2$: An Iron-Based Superconductor Stabilized by Inter-Block-Layer Charge Transfer
+new063,CuIr2Te4,CuIr2Te4,Cu-Ir-Te,2.5,0,as_made,0,1,1,2013,,,,,,,,1908.05438,1,,CuIr2Te4: A Quasi-Two-Dimensional Ternary Telluride Chalcogenide Superconductor
+new064,CuIr1.95Ru0.05Te4,CuIr1.95Ru0.05Te4,Cu-Ir-Ru-Te,2.79,0,doped,0,1,1,,,,,,,,,1908.09292,1,10.1103/PhysRevB.100.174504,Superconductivity in the Ru-Doped CuIr2Te4 Telluride Chalcogenide
+new065,PtSbS,PtSbS,Pt-S-Sb,0.15,0,as_made,1,1,0,2019,0.12,2019,158743,,,,,1908.11507,1,10.7566/JPSJ.88.093709,Superconductivity in PtSbS with a Noncentrosymmetric Cubic Crystal Structure
+new066,1T-VSe2,VSe2,Se-V,4,15,pressure,1,1,0,1966,,,,1.0,1966,102668,,1908.11678,1,10.1103/PhysRevB.101.014514,Pressure-induced suppression of charge density wave and emergence of Superconductivity in 1T-VSe2
+new067,Mg2-xRh3P,,Mg-P-Rh,3.9,0,doped,0,1,1,,,,,,,,,1910.06523,1,10.1103/PhysRevMaterials.3.124802,Superconductivity induced by Mg deficiency in non-centrosymmetric phosphide Mg$_2$Rh$_3$P
+new068,CaPtAs,CaPtAs,As-Ca-Pt,1.47,0,as_made,0,0,1,,,,,,,,,1912.01993,1,10.1007/s11433-019-1488-5,CaPtAs: a new noncentrosymmetric superconductor
+new069,Cr2Si2Te6,Cr2Si2Te6,Cr-Si-Te,4.5,30,pressure,1,1,0,,,,,,,,,1912.05166,1,10.1103/PhysRevB.102.144525,Pressure-induced superconductivity and structural transition in ferromagnetic Cr2Si2Te6
+new070,La2O2Bi2Pb2S5.5Se0.5,La2O2Bi2Pb2S5.5Se0.5,Bi-La-O-Pb-S-Se,1.15,0,doped,0,0,0,,,,,,,,,1912.11981,1,10.1209/0295-5075/129/67001,Superconductivity in Se-doped La2O2Bi2Pb2S6-xSex with a Bi2Pb2Ch4-type thick conducting layer
+new071,"V-Nb-Mo-Al-Ga (A15, x = 0.2)",,Al-Ga-Mo-Nb-V,10.2,0,alloy,1,1,1,,,,,,,,,2001.05193,1,10.1007/s40843-019-1237-5,Polymorphism and superconductivity in the V-Nb-Mo-Al-Ga high-entropy alloys
+new072,Nb-Mo-Ru-Rh-Pd (hexagonal),,Mo-Nb-Pd-Rh-Ru,6.19,0,alloy,1,1,1,,,,,,,,,2003.08020,1,,Superconductivity in hexagonal Nb-Mo-Ru-Rh-Pd high-entropy alloys
+new073,TlInTe2,TlInTe2,In-Te-Tl,3.8,5.7,pressure,0,0,0,,,,,,,,,2003.09804,2,,Origin of superconductivity and giant phonon softening in TlInTe$_2$ under pressure
+new074,NaYbSe2,NaYbSe2,Na-Se-Yb,5.8,20,pressure,1,1,0,,,,,,,,,2003.11479,1,,Pressure induced metallization and possible unconventional superconductivity in spin liquid $NaYbSe_{2}$
+new075,CaSb2,CaSb2,Ca-Sb,1.7,0,as_made,1,1,1,,,,,,,,,2003.12800,1,10.1103/PhysRevMaterials.4.041801,Superconductivity in the nonsymmorphic line-nodal compound CaSb$_2$
+new076,Mo6Ga31,Mo6Ga31,Ga-Mo,8.2,0,as_made,0,1,1,1957,9.7,1984,131470,,,,The related Mo8Ga41 was known before,2004.05425,1,10.1016/j.jallcom.2020.156400,Mo$_6$Ga$_{31}$ endohedral cluster superconductor
+new077,Sn0.4Sb0.6,Sn0.4Sb0.6,Sb-Sn,4,0,doped,1,1,0,1932,,,,,,,,2006.11722,1,10.1016/j.jallcom.2020.156140,Type-II Superconductivity below 4K in Sn0.4Sb0.6
+new078,Ta2Se,Ta2Se,Se-Ta,3.8,0,as_made,1,1,1,1967,,,,,,,,2006.11895,1,10.1021/acs.inorgchem.9b03656,Superconductivity in Metal-Rich Chalcogenide Ta2Se
+new079,ZrGeTe4,ZrGeTe4,Ge-Te-Zr,6.5,57,pressure,1,0,0,,,,,,,,,2006.16873,1,10.1021/acs.chemmater.1c00272,"Pressure-Induced Superconductivity in Layered Transition-metal Chalcogenides (Zr,Hf)GeTe$_{4}$ Explored by Data-driven Approach"
+new080,HfGeTe4,HfGeTe4,Ge-Hf-Te,6.6,60,pressure,1,0,0,,,,,,,,,2006.16873,1,10.1021/acs.chemmater.1c00272,"Pressure-Induced Superconductivity in Layered Transition-metal Chalcogenides (Zr,Hf)GeTe$_{4}$ Explored by Data-driven Approach"
+new081,"(Ca,Sr)Pd3P",,Ca-P-Pd-Sr,3.5,0,doped,1,1,0,,,,,,,,,2008.07755,1,,Structural phase transitions and superconductivity induced in antiperovskite phosphide CaPd$_3$P
+new082,CsFe4-xSe4,,Cs-Fe-Se,5.1,10.98,pressure,1,1,0,2011,,,,,,,,2008.12191,1,10.1103/PhysRevX.10.041008,Unconventional superconductivity induced by suppressing an iron-selenium based Mott insulator CsFe4-xSe4
+new083,Co0.2Ni0.1Cu0.1Rh0.3Ir0.3Zr2,Co0.2Ni0.1Cu0.1Rh0.3Ir0.3Zr2,Co-Cu-Ir-Ni-Rh-Zr,8.0,0,alloy,0,1,1,,,,,,,,,2009.07548,3,10.1080/21663831.2020.1860147,Superconductivity in CuAl2-type Co0.2Ni0.1Cu0.1Rh0.3Ir0.3Zr2 with a high-entropy-alloy transition metal site
+new084,Ni1-xRexTe2,,Ni-Re-Te,2.36,0,doped,0,1,0,,,,,,,,,2009.08690,1,10.1088/1361-648X/abd8f3,Emergent superconductivity by Re doping in type -II Weyl semimetal NiTe2
+new085,Mo3Re2Si3,Mo3Re2Si3,Mo-Re-Si,5.78,0,doped,1,1,1,,,,,,,,,2010.16007,1,10.1021/acs.chemmater.0c02831,Doping-induced superconductivity in the topological semimetal Mo5Si3
+new086,MnSe,MnSe,Mn-Se,5,12,pressure,1,1,0,,,,,,,,,2011.01510,1,10.1038/s41467-021-25721-1,Pressure induced superconductivity in MnSe
+new087,Ir1-xNixTe2,,Ir-Ni-Te,2.6,0,doped,0,1,1,,,,,,,,,2011.06720,1,,Discovery of the Superconductivity in 3d Element Ni doped IrTe$_2$
+new088,TlSb,TlSb,Sb-Tl,4.38,0,as_made,0,1,1,1930,,,,,,,,2012.03274,1,10.1007/s11433-020-1653-x,Bulk Superconductivity in the Dirac Semimetal TlSb
+new089,KV3Sb5,KV3Sb5,K-Sb-V,0.93,0,as_made,1,1,1,,,,,,,,,2012.09097,2,10.1103/PhysRevMaterials.5.034801,Superconductivity in the $\mathbb{Z}_2$ kagome metal KV$_3$Sb$_5$
+new090,RbV3Sb5,RbV3Sb5,Rb-Sb-V,0.92,0,as_made,0,1,1,,,,,,,,,2101.10193,1,10.1088/0256-307X/38/3/037403,Superconductivity and normal-state properties of kagome metal RbV3Sb5 single crystals
+new091,CsV3Sb5,CsV3Sb5,Cs-Sb-V,2.5,0,as_made,1,1,0,,,,,,,,The cited paper is a pressure study; it gives the ambient-pressure Tc,2102.09328,1,10.1103/PhysRevLett.126.247001,Double superconducting dome and triple enhancement of Tc in the kagome superconductor CsV3Sb5 under high pressure
+new092,ThMo2Si2C,ThMo2Si2C,C-Mo-Si-Th,2.2,0,as_made,0,1,1,,,,,,,,,2104.09822,1,10.1007/s11433-021-1698-3,Superconductivity in ThMo2Si2C with Mo2C Square Net
+new093,Ta2Pd3Te5 (Ti- or W-doped),,Pd-Ta-Te,4,0,doped,1,1,1,2014,,,,,,,,2105.01886,2,10.7566/JPSJ.90.063705,Superconductivity in Nb2Pd3Te5 and Chemically-Doped Ta2Pd3Te5
+new094,Nb2Pd3Te5,Nb2Pd3Te5,Nb-Pd-Te,3.3,0,as_made,1,1,1,,,,,,,,,2105.01886,2,10.7566/JPSJ.90.063705,Superconductivity in Nb2Pd3Te5 and Chemically-Doped Ta2Pd3Te5
+new095,GeH,GeH,Ge-H,5.41,8.39,pressure,1,0,0,,,,,,,,,2105.04092,2,,Superconductivity in Layered van der Waals Hydrogenated Germanene at High Pressure
+new096,TiGeTe6,TiGeTe6,Ge-Te-Ti,6,13,pressure,1,1,0,,,,,,,,,2105.04777,1,10.1016/j.ssc.2021.114363,Pressure-induced superconductivity in TiGeTe$_{6}$
+new097,YRe2SiC,YRe2SiC,C-Re-Si-Y,5.9,0,as_made,0,1,1,,,,,,,,,2105.07496,1,10.1088/1361-6668/abf7cf,Possible multiband superconductivity in the quaternary carbide YRe2SiC
+new098,Pb1/3TaS2,Pb0.333TaS2,Pb-S-Ta,2.8,0,as_made,0,1,0,1970,,,,,,,,2105.07757,1,10.1103/PhysRevB.104.035157,Anisotropic superconductivity in topological crystalline metal Pb$_{1/3}$TaS$_2$ with multiple Dirac fermions
+new099,MoB2,MoB2,B-Mo,32.4,109.7,pressure,1,0,0,1952,,,,0.42,1979,109303,,2105.13250,1,10.1093/nsr/nwad034,Pressure-induced Superconductivity at 32 K in MoB2
+new100,MgPd2Sb,MgPd2Sb,Mg-Pd-Sb,2.2,0,as_made,0,1,1,,,,,,,,,2106.01133,2,10.1103/PhysRevB.103.214501,MgPd$_2$Sb -- the first Mg-based Heusler-type superconductor
+new101,(Ca0.25Sr0.75)Pd3P,Ca0.25Sr0.75Pd3P1,Ca-P-Pd-Sr,0.32,0,doped,1,1,1,,,,,,,,,2106.06109,1,10.1016/j.jallcom.2021.160733,"Superconductivity of centrosymmetric and non-centrosymmetric phases in antiperovskite (Ca,Sr)Pd$_3$P"
+new102,Nb4Rh2C1-δ,Nb4Rh2C,C-Nb-Rh,9.75,0,as_made,1,1,1,,,,,,,,,2106.13063,1,10.1021/acsmaterialsau.1c00011,Superconductivity with High Upper Critical Field in the Cubic Centrosymmetric $\eta$-Carbide Nb$_4$Rh$_2$C$_{1-\delta}$
+new103,Ba0.35K0.65SbO3,Ba0.35K0.65SbO3,Ba-K-O-Sb,15,0,doped,0,1,1,,,,,,,,,2107.06596,1,10.1038/s41563-022-01203-7,"Discovery of Superconductivity in (Ba,K)SbO$_{3}$"
+new104,In-doped AgSnBiTe3,,Ag-Bi-In-Sn-Te,2.4,0,doped,1,1,1,,,,,,,,,2109.07167,2,,Superconductivity in In-doped AgSnBiTe3 with possible band inversion
+new105,CrB2,CrB2,B-Cr,7.3,110.4,pressure,1,0,0,1952,,,,0.42,1979,109302,,2109.15213,1,,Pressure-induced superconductivity in itinerant antiferromagnet CrB2
+new106,LaIr3Ga2,LaIr3Ga2,Ga-Ir-La,5.2,0,as_made,1,1,1,,,,,,,,,2111.01247,2,,LaIr3Ga2: A Superconductor based on a Kagome Lattice of Ir
+new107,LaAlSi,LaAlSi,Al-La-Si,2.5,78.5,pressure,1,0,0,2006,,,,,,,,2111.02882,1,,Pressure-induced Superconductivity in Noncentrosymmetric Weyl Semimetals LaAlX (X = Si and Ge)
+new108,LaAlGe,LaAlGe,Al-Ge-La,2.1,75.7,pressure,1,0,0,,,,,,,,,2111.02882,1,,Pressure-induced Superconductivity in Noncentrosymmetric Weyl Semimetals LaAlX (X = Si and Ge)
+new109,SnPS3,SnPS3,P-S-Sn,2.8,48.9,pressure,1,0,0,,,,,,,,,2111.07604,1,,Superconductivity in compressed SnPS3
+new110,LaPd3P,LaPd3P,La-P-Pd,0.28,0,as_made,1,0,1,2016,,,,,,,,2111.10045,1,10.1021/acs.inorgchem.1c02604,Antiperovskite superconductor LaPd$_{3}$P with noncentrosymmetric cubic structure
+new111,WB2,WB2,B-W,15,100,pressure,1,0,0,1952,,,,,,,,2111.11909,1,10.1007/s11433-022-1911-x,Pressure induced superconductivity in WB2 and ReB2 through modifying the B layers
+new112,Ba3Rh4Ge16,Ba3Rh4Ge16,Ba-Ge-Rh,7.0,0,as_made,0,1,1,,,,,,,,,2112.00644,1,10.1088/0256-307X/38/12/127402,Superconductivity in the layered cage compound Ba3Rh4Ge16
+new113,Ti,Ti,Ti,23.6,144.9,pressure,0,0,0,1961,0.49,2000,108162,0.06,2007,42125,Tc under pressure; the element is superconducting at 0.4 K at ambient pressure,2112.11047,1,10.1103/PhysRevB.105.224511,Record high $T_{\rm c}$ and robust superconductivity in transition metal $\delta$-Ti phase at megabar pressure
+new114,Mo0.11W0.11V0.11Re0.34B0.33,Mo0.11W0.11V0.11Re0.34B0.33,B-Mo-Re-V-W,4.0,0,alloy,0,1,1,,,,,,,,,2201.03300,1,10.1088/1361-6668/ac5bea,Boron based new high entropy alloy superconductor Mo0.11W0.11V0.11Re0.34B0.33
+new115,KMn6Bi5,KMn6Bi5,Bi-K-Mn,9.3,14.2,pressure,1,1,0,,,,,,,,,2201.06053,1,10.1103/PhysRevLett.128.187001,Pressure-induced superconductivity up to 9 K in the quasi-one-dimensional KMn6Bi5
+new116,MnSb4Te7,MnSb4Te7,Mn-Sb-Te,2.2,50.7,pressure,0,0,0,,,,,,,,,2201.07635,1,,Pressure-Induced Superconductivity and Structural Phase Transitions in Magnetic Topological Insulator Candidate MnSb4Te7
+new117,RbMn6Bi5,RbMn6Bi5,Bi-Mn-Rb,9.5,15,pressure,1,1,0,,,,,,,,,2201.13336,1,10.1088/0256-307X/39/6/067401,Emergence of superconductivity on the border of antiferromagnetic order in RbMn6Bi5 under high pressure: A new family of Mn-based superconductors
+new118,Bi2PdPt,Bi2PdPt,Bi-Pd-Pt,4.0,0,as_made,0,1,1,2022,3.98,2022,159074,,,,,2202.09658,2,10.1039/D2MA00324D,Superconductivity in Bi based Bi2PdPt
+new119,Pd3P2S8,Pd3P2S8,P-Pd-S,7.7,52,pressure,1,0,0,,,,,,,,,2203.16943,1,10.1103/PhysRevB.106.104512,Pressure-induced superconductivity in kagome single crystal Pd3P2S8
+new120,(AgSnPbBi)0.175In0.3Te,Ag0.175Sn0.175Pb0.175Bi0.175In0.3Te1,Ag-Bi-In-Pb-Sn-Te,3.0,0,alloy,1,1,0,,,,,,,,,2204.00407,1,10.1016/j.jallcom.2022.166013,Tuning of Carrier Concentration and Superconductivity in High-Entropy-Alloy-Type Metal Telluride (AgSnPbBi)(1-x)/4InxTe
+new121,La4RuAl,La4RuAl,Al-La-Ru,1.77,0,as_made,1,1,1,,,,,,,,,2204.04463,1,10.1007/s40843-022-2201-2,"A Family of Lanthanide Noncentrosymmetric Superconductors La$_4$$TX$ ($T$ = Ru, Rh, Ir; $X$ = Al, In)"
+new122,La4RhAl,La4RhAl,Al-La-Rh,3.05,0,as_made,1,1,1,2000,,,,,,,,2204.04463,1,10.1007/s40843-022-2201-2,"A Family of Lanthanide Noncentrosymmetric Superconductors La$_4$$TX$ ($T$ = Ru, Rh, Ir; $X$ = Al, In)"
+new123,La4IrAl,La4IrAl,Al-Ir-La,1.54,0,as_made,1,1,1,,,,,,,,,2204.04463,1,10.1007/s40843-022-2201-2,"A Family of Lanthanide Noncentrosymmetric Superconductors La$_4$$TX$ ($T$ = Ru, Rh, Ir; $X$ = Al, In)"
+new124,La4RuIn,La4RuIn,In-La-Ru,0.58,0,as_made,1,1,1,,,,,,,,,2204.04463,1,10.1007/s40843-022-2201-2,"A Family of Lanthanide Noncentrosymmetric Superconductors La$_4$$TX$ ($T$ = Ru, Rh, Ir; $X$ = Al, In)"
+new125,La4IrIn,La4IrIn,In-Ir-La,0.93,0,as_made,1,1,1,,,,,,,,,2204.04463,1,10.1007/s40843-022-2201-2,"A Family of Lanthanide Noncentrosymmetric Superconductors La$_4$$TX$ ($T$ = Ru, Rh, Ir; $X$ = Al, In)"
+new126,TlBi2,TlBi2,Bi-Tl,6.2,0,as_made,0,1,1,1929,,,,,,,,2204.04863,1,10.1103/PhysRevB.106.224501,Superconductivity in TlBi$_2$ with a large Kadowaki-Woods ratio
+new127,IrAs3 (As-filled),,As-Ir,4.4,90.1,pressure,1,0,0,1963,,,,,,,,2204.07522,1,10.1021/jacs.1c09244,"Caging-Pnictogen-Induced Superconductivity in Skutterudites IrX3 (X = As, P)"
+new128,IrP3 (P-filled),,Ir-P,4.8,98.7,pressure,1,0,0,1963,,,,,,,,2204.07522,1,10.1021/jacs.1c09244,"Caging-Pnictogen-Induced Superconductivity in Skutterudites IrX3 (X = As, P)"
+new129,LaRh2As2,LaRh2As2,As-La-Rh,0.28,0,as_made,0,1,1,2014,,,,,,,,2204.07740,1,10.1103/PhysRevB.106.014506,Conventional type-II superconductivity in locally non-centrosymmetric LaRh$_2$As$_2$ single crystals
+new130,La3Pt3Bi4,La3Pt3Bi4,Bi-La-Pt,1.1,0,as_made,0,1,1,2008,,,,,,,,2204.08658,1,10.1103/PhysRevResearch.4.L032004,Superconductivity in the nodal-line compound La$_3$Pt$_3$Bi$_4$
+new131,RbNi2Se2,RbNi2Se2,Ni-Rb-Se,1.20,0,as_made,0,1,1,,,,,,,,,2205.00116,1,10.1103/PhysRevB.106.094511,Single crystal growth and superconductivity in RbNi$_2$Se$_2$
+new132,BiSe,BiSe,Bi-Se,8,13,pressure,1,1,0,1933,,,,,,,,2205.06626,1,10.1103/PhysRevB.107.024506,Pressure-induced superconductivity in weak topological insulator BiSe
+new133,LaFeSiO1-δ,LaFeSiO,Fe-La-O-Si,10,0,as_made,1,1,0,,,,,,,,,2206.11690,1,,Superconductivity in the crystallogenide LaFeSiO$_{1-\delta}$ with squeezed FeSi layers
+new134,BaIr2,BaIr2,Ba-Ir,2.7,0,as_made,0,1,1,,,,,,,,,2206.12203,1,10.1016/j.intermet.2022.107643,High-pressure synthesis and superconductivity of the novel Laves phase BaIr2
+new135,"(Fe,Co,Ni,Cu,Ga)Zr2",Fe0.2Co0.2Ni0.2Cu0.2Ga0.2Zr2,Co-Cu-Fe-Ga-Ni-Zr,2.9,0,alloy,0,1,1,,,,,,,,,2207.06747,1,10.1088/2515-7639/ac8e34,"Superconductivity of high-entropy-alloy-type transition-metal zirconide (Fe,Co,Ni,Cu,Ga)Zr2"
+new136,Mo5Si1.5P1.5,Mo5Si1.5P1.5,Mo-P-Si,10.8,0,doped,0,1,1,,,,,,,,,2208.02392,1,10.1007/s40843-022-2102-8,Strong-Coupling Superconductivity with $T_c$ $\sim$ 10.8 K Induced by P Doping in the Topological Semimetal Mo$_5$Si$_3$
+new137,Nb4SiSb2,Nb4SiSb2,Nb-Sb-Si,1.6,0,as_made,1,0,1,,,,,,,,,2208.04834,1,10.1039/D2TC01510B,Discovery of Superconductivity in Nb$_4$SiSb$_2$ with a V$_4$SiSb$_2$-Type Structure and Implications of Interstitial Doping on its Physical Properties
+new138,Bi2TeI,Bi2TeI,Bi-I-Te,7,,pressure,1,0,0,2017,,,,,,,Pressure not given as one number: maximum near 11 to 14 GPa on decompression,2209.02688,1,,Pressure-induced superconductivity in the weak topological insulator Bi2TeI and the topological metal Bi3TeI
+new139,Bi3TeI,Bi3TeI,Bi-I-Te,7.5,,pressure,1,0,0,2017,,,,,,,The pressure of the maximum was not read,2209.02688,1,,Pressure-induced superconductivity in the weak topological insulator Bi2TeI and the topological metal Bi3TeI
+new140,CsTi3Bi5,CsTi3Bi5,Bi-Cs-Ti,4.8,0,as_made,0,1,0,,,,,,,,,2209.03840,1,,Titanium-based kagome superconductor CsTi_3Bi_5 and topological states
+new141,Ba5In4Bi5,Ba5In4Bi5,Ba-Bi-In,4.1,0,as_made,1,1,1,,,,,,,,,2210.04159,1,,Observation of superconductivity in the noncentrosymmetric nodal chain semimetal Ba5In4Bi5
+new142,LaAgSb2,LaAgSb2,Ag-La-Sb,1,3.2,pressure,1,1,1,1997,,,,2.0,1997,155360,,2210.07175,1,10.1103/PhysRevB.106.L161113,Observation of superconductivity and its enhancement at the charge density wave critical point in LaAgSb$_2$
+new143,ZrTe1.8,ZrTe1.8,Te-Zr,3.2,0,doped,0,1,0,1968,,,,,,,,2212.02358,2,10.1021/acs.jpcc.2c08836,Superconductivity in Te-deficient ZrTe$_2$
+new144,NiPSe3,NiPSe3,Ni-P-Se,4.8,8.0,pressure,0,0,0,,,,,,,,,2301.04329,1,,Coexistence of zigzag antiferromagnetic order and superconductivity in compressed NiPSe3
+new145,Ta2Ni3Te5,Ta2Ni3Te5,Ni-Ta-Te,0.4,21.3,pressure,1,0,0,,,,,,,,,2301.09641,1,10.1103/PhysRevB.107.L020503,Pressure-induced nontrivial $Z_2$ band topology and superconductivity in transition metal chalcogenide $\mathrm{Ta}_2 \mathrm{Ni}_3 \mathrm{Te}_5$
+new146,Sn0.06Cr3Te4,Sn0.06Cr3Te4,Cr-Sn-Te,3.5,0,doped,1,1,1,,,,,,,,,2302.05145,3,10.1016/j.apmt.2024.102328,Sn$_{0.06}$Cr$_3$Te$_4$: A Skyrmion Superconductor
+new147,Sc,Sc,Sc,36,260,pressure,0,0,0,1966,19.6,2008,150914,0.014,1974,102657,Tc under pressure; 8.2 K was reported in 2007,2302.14378,1,10.1103/PhysRevLett.130.256002,Record-high-Tc elemental superconductivity in scandium
+new148,Sc6FeTe2,Sc6FeTe2,Fe-Sc-Te,4.7,0,as_made,1,1,1,,,,,,,,,2304.01444,2,10.7566/JPSJ.92.103701,"Superconductivity in Ternary Scandium Telluride Sc6MTe2 with 3d, 4d, and 5d Transition Metals"
+new149,Mo4Ga20As,Mo4Ga20As,As-Ga-Mo,5.6,0,as_made,0,1,1,,,,,,,,,2305.02838,1,10.1088/1361-648X/acc3ec,Superconductivity in Mo$_4$Ga$_{20}$As with Endohedral Gallium Clusters
+new150,La2IOs2,La2IOs2,I-La-Os,12,0,as_made,1,1,0,,,,,,,,,2306.01239,1,10.1103/PhysRevMaterials.7.054804,Superconductivity at 12 K in La$_2$IOs$_2$: a 5d metal with osmium honeycomb layer
+new151,Ta2V3.1Si0.9,Ta2V3.1Si0.9,Si-Ta-V,7.5,0,as_made,0,1,1,,,,,,,,,2306.03370,2,,Vanadium-Based Superconductivity in a Breathing Kagome Compound Ta2V3.1Si0.9
+new152,In-doped AgPbBiTe3,,Ag-Bi-In-Pb-Te,2.8,0,doped,1,1,1,,,,,,,,,2306.08338,1,10.1016/j.physc.2023.1354308,Superconductivity in In-doped AgPbBiTe3 compounds synthesized by high-pressure synthesis
+new153,(Ti0.2Zr0.2Nb0.2Hf0.2Ta0.2)C,Ti0.2Zr0.2Nb0.2Hf0.2Ta0.2C1,C-Hf-Nb-Ta-Ti-Zr,2.35,0,alloy,1,1,1,,,,,,,,,2307.02020,1,,Discovery of the high-entropy carbide ceramic topological superconductor candidate (Ti0.2Zr0.2Nb0.2Hf0.2Ta0.2)C
+new154,P (violet),P,P,10,15,pressure,1,0,0,1968,9.5,2002,154451,,,,Allotrope; black phosphorus under pressure was known before,2307.02989,1,,Pressure-induced superconductivity in the van der Waals semiconductor violet phosphorus
+new155,Ta1.6Te (quasicrystal),Ta1.6Te,Ta-Te,1,0,as_made,0,1,1,1967,,,,,,,,2307.10679,1,10.1038/s41467-024-45952-2,Superconductivity in a van der Waals layered quasicrystal
+new156,(Mo0.2Nb0.2Ta0.2V0.2W0.2)C0.9,Mo0.2Nb0.2Ta0.2V0.2W0.2C0.9,C-Mo-Nb-Ta-V-W,3.4,0,alloy,1,1,0,,,,,,,,,2307.16438,1,,Coexistence of Superconductivity and ferromagnetism in high entropy carbide ceramics
+new157,Pb1-xInxBi2Te4,,Bi-In-Pb-Te,2.06,0,doped,0,1,1,,,,,,,,,2308.12414,1,,Superconductivity in electron doped PbBi2Te4
+new158,TiHfNbTa,TiHfNbTa,Hf-Nb-Ta-Ti,6.75,0,alloy,0,1,1,1967,,,,,,,,2308.14612,1,,Extremely strong coupling s-wave superconductivity in the medium-entropy alloy TiHfNbTa
+new159,TiVNbTa,TiVNbTa,Nb-Ta-Ti-V,4.65,0,alloy,1,1,1,,,,,,,,,2308.15869,1,,Superconductivity in the medium-entropy alloy TiVNbTa with a body-centered cubic structure
+new160,TiHfNbTaMo,TiHfNbTaMo,Hf-Mo-Nb-Ta-Ti,3.42,0,alloy,1,1,1,,,,,,,,,2309.09494,1,,Superconductivity in the bcc-type High-entropy Alloy TiHfNbTaMo
+new161,Na(Al1-xZnx)Ge,,Al-Ge-Na-Zn,2.8,0,doped,1,1,1,,,,,,,,,2310.04040,1,,Superconductivity induced by doping holes in the nodal-line semimetal NaAlGe
+new162,Na2CoSe2O,Na2CoSe2O,Co-Na-O-Se,6.3,0,as_made,1,1,0,,,,,,,,,2310.17464,2,10.1021/jacs.3c11968,Superconductivity in a layered cobalt oxychalcogenide Na$_{2}$CoSe$_{2}$O with a triangular lattice
+new163,CaFeAsF (annealed in air),CaFeAsF,As-Ca-F-Fe,30.7,0,doped,1,1,0,2008,29.0,2010,151797,2.0,2009,151727,29 K under pressure was known in 2010,2311.07943,2,10.1039/d4tc03994g,Superconductivity above 30 K due to the introduction of oxygen in CaFeAsF
+new164,Zr4Pd2O,Zr4Pd2O,O-Pd-Zr,2.73,0,as_made,1,1,1,1963,,,,,,,,2311.10338,1,,Observation of superconductivity and enhanced upper critical field of ${\eta}$-carbide-type oxide Zr${_\mathrm{4}}$Pd$_{\mathrm{2}}$O
+new165,LaRhGe3,LaRhGe3,Ge-La-Rh,0.39,0,as_made,0,1,1,2001,,,,,,,,2311.11402,2,,Discovery of Superconductivity and Electron-Phonon Drag in the Non-Centrosymmetric Weyl Semimetal LaRhGe$_3$
+new166,Th2Cu4As5,Th2Cu4As5,As-Cu-Th,4.2,0,as_made,1,1,1,,,,,,,,,2311.13308,1,,Superconductivity and Charge-density-wave-like Transition in Th2Cu4As5
+new167,ScPdGe,ScPdGe,Ge-Pd-Sc,0.9,0,as_made,1,0,1,,,,,,,,,2312.06045,1,10.7566/JPSJ.93.023701,Superconductivity in Ternary Germanide ScPdGe and Silicide ScPdSi
+new168,ScPdSi,ScPdSi,Pd-Sc-Si,1.7,0,as_made,1,0,1,,,,,,,,,2312.06045,1,10.7566/JPSJ.93.023701,Superconductivity in Ternary Germanide ScPdGe and Silicide ScPdSi
+new169,SrAuBi,SrAuBi,Au-Bi-Sr,2.4,0,as_made,1,1,1,,,,,,,,,2312.10354,2,,Superconductivity in a ferroelectric-like topological semimetal SrAuBi
+new170,Zr6FeTe2,Zr6FeTe2,Fe-Te-Zr,0.76,0,as_made,1,1,1,,,,,,,,,2401.04870,1,10.7566/JPSJ.93.023705,Superconductivity in Ternary Zirconium Telluride Zr6MTe2 with 3d Transition Metals
+new171,Sn2P2Se6,Sn2P2Se6,P-Se-Sn,5.4,41.8,pressure,1,0,0,,,,,,,,,2402.16427,1,,Electronic phase transitions and superconductivity in ferroelectric Sn$_2$P$_2$Se$_6$ under pressure
+new172,V4Ti2W,V4Ti2W,Ti-V-W,5.0,0,alloy,1,1,1,,,,,,,,,2403.05115,1,,Superconductivity of the New Medium-Entropy Alloy V4Ti2W with a Body-Centered Cubic Structure
+new173,Sc-V-Ti-Hf-Nb (equimolar),ScVTiHfNb,Hf-Nb-Sc-Ti-V,4.17,0,alloy,0,1,1,,,,,,,,,2404.17363,1,,Superconductivity with high upper critical field in an equiatomic high entropy alloy Sc-V-Ti-Hf-Nb
+new174,MnB4,MnB4,B-Mn,14.2,150,pressure,1,0,0,1972,,,,,,,,2407.06061,1,10.1002/adma.202416882,Superconductivity up to 14.2 K in MnB$_4$ under pressure
+new175,In3-xS4,,In-S,20,45,pressure,1,0,0,,,,,,,,,2409.03409,1,10.1021/acs.chemmater.4c03301,Emergence of Superconductivity at 20 K in Th$_3$P$_4$-type In$_{3-x}$S$_4$ Synthesized by Diamond Anvil Cell with Boron-doped Diamond Electrodes
+new176,IrBi0.8Te1.2,IrBi0.8Te1.2,Bi-Ir-Te,1.7,0,as_made,0,0,1,,,,,,,,,2409.05649,1,,Superconductivity in ternary pyrite-type compound IrBi$_{1-x}$Te$_{1+x}$ ($x \approx 0.2$) at ambient and high pressure
+new177,RhBi2,RhBi2,Bi-Rh,5.1,16.1,pressure,1,0,0,1948,2.2,1952,40295,1.3,1955,100673,"RhBi2 at 2.2 K was listed in 1952, later tests found nothing; the 5.1 K is under pressure",2409.06358,1,,Pressure-induced superconductivity in monoclinic RhBi$_2$
+new178,Zr6RuBi2,Zr6RuBi2,Bi-Ru-Zr,4.9,0,as_made,1,1,1,,,,,,,,,2410.16684,1,10.7566/JPSJ.94.013701,Superconductivity in Hexagonal Zr6CoAl2-Type Zr6RuBi2 and Zr6FeBi2
+new179,Zr6FeBi2,Zr6FeBi2,Bi-Fe-Zr,1.4,0,as_made,1,1,1,,,,,,,,,2410.16684,1,10.7566/JPSJ.94.013701,Superconductivity in Hexagonal Zr6CoAl2-Type Zr6RuBi2 and Zr6FeBi2
+new180,HgPSe3,HgPSe3,Hg-P-Se,11,43.5,pressure,1,0,0,,,,,,,,,2410.22823,1,,Coexistence of superconductivity and sliding polar metal state in HgPSe3
+new181,CuIr2S4,CuIr2S4,Cu-Ir-S,18.2,133.3,pressure,1,0,0,,,,,,,,,2411.04407,5,10.1103/rpc8-zb4l,Pressure Induced 18 K Superconductivity and Two Superconducting Phases in CuIr2S4
+new182,TaAlxGe2-x,,Al-Ge-Ta,2.2,0,doped,1,1,0,,,,,,,,,2411.14549,1,,Superconductivity in Ternary Germanite TaAl$_{x}$Ge$_{2-x}$ with a C40 chiral structure
+new183,Nb2TiW,Nb2TiW,Nb-Ti-W,4.86,0,alloy,1,1,1,1967,,,,,,,,2412.08361,1,,Superconductivity in the medium entropy alloys Nb2TiW and Nb2TiMo
+new184,Nb2TiMo,Nb2TiMo,Mo-Nb-Ti,3.22,0,alloy,1,1,1,1967,,,,,,,,2412.08361,1,,Superconductivity in the medium entropy alloys Nb2TiW and Nb2TiMo
+new185,"(Ru,Rh,Pd,Ir)0.8Pt0.2Sb",,Ir-Pd-Pt-Rh-Ru-Sb,2.15,0,alloy,1,1,1,,,,,,,,,2503.23692,1,10.1021/acs.inorgchem.3c01364,"Superconductivity in High-Entropy Antimonide M$_{1-x}$Pt$_x$Sb (M = equimolar Ru, Rh, Pd, and Ir)"
+new186,Ta4Rh2C1-δ,Ta4Rh2C,C-Rh-Ta,6.4,0,as_made,1,1,1,1975,,,,,,,,2506.02209,1,10.1103/PhysRevResearch.7.023147,Discovery of the Type-II Superconductor Ta$_4$Rh$_2$C$_{1-\delta}$ with a High Upper Critical Field
+new187,Zr6RuTe2,Zr6RuTe2,Ru-Te-Zr,1.1,0,as_made,1,1,0,,,,,,,,,2507.02228,1,10.7566/JPSJ.94.085001,Superconductivity in Ternary Zirconium Telluride Zr6RuTe2
+new188,La5Pb3O,La5Pb3O,La-O-Pb,10,8,pressure,1,0,1,,,,,,,,,2508.10080,1,10.1103/jhbz-8jt4,Structural transition and possible pressure-induced superconductivity in a suboxide La$_5$Pb$_3$O
+new189,W3Re2C,W3Re2C,C-Re-W,6.2,0,as_made,0,1,1,1971,,,,1.0,1971,100835,SuperCon lists a 1971 test down to 1.0 K without superconductivity,2509.15078,2,10.1021/jacs.5c16623,Superconductivity in W3Re2C with chiral structure
+new190,Na-intercalated graphite,,C-Na,22.3,7.1,intercalated,1,1,0,1987,,,,,,,,2509.23137,1,10.1002/adfm.77745,Superconductivity at 22.3 K in Compressed Sodium-intercalated Graphite
+new191,LaP2,LaP2,La-P,7.8,78,pressure,0,0,0,1977,,,,,,,,2511.13405,1,10.1103/t445-8hck,Pressure-induced superconductivity in LaP2 with graphenelike phosphorus layer
+new192,YRu3B2,YRu3B2,B-Ru-Y,0.7,0,as_made,0,1,0,1980,,,,1.2,1982,110168,"Earlier tests stopped at 1.2 K, above this Tc",2512.09314,1,10.1088/1402-4896/ae3c65,Bulk superconductivity in the kagome metal YRu3B2
+new193,Bi2Ta3S6,Bi2Ta3S6,Bi-S-Ta,0.84,0,as_made,1,1,0,1990,,,,,,,,2601.10195,1,10.1103/q44s-63jc,Growth and hydrostatic-pressure study of a type-II superconductor Bi$_2$Ta$_3$S$_6$ single crystal
+new194,Ge2Bi2Te5,Ge2Bi2Te5,Bi-Ge-Te,7.6,23,pressure,0,1,0,,,,,,,,,2601.16831,1,,Pressure-induced superconductivity in topological insulator Ge2Bi2Te5 and the evolution with Mn doping
+new195,LaO,LaO,La-O,6,0,as_made,0,1,1,1988,,,,,,,,2602.16783,1,,3D Unconventional Superconductivity in Bulk LaO
+new196,AgSbTe2,AgSbTe2,Ag-Sb-Te,6.9,31.9,pressure,1,0,0,,,,,,,,,2603.17846,1,,Pressure-induced Superconductivity in AgSbTe2
+new197,PtPb3Bi,PtPb3Bi,Bi-Pb-Pt,3.01,0,as_made,1,1,1,,,,,,,,,2604.04653,1,,Discovery of Quasi One Dimensional Superconductivity in PtPb3Bi
+new198,AuPb3Bi,AuPb3Bi,Au-Bi-Pb,4.9,0,as_made,1,1,1,,,,,,,,,2606.26258,1,10.1021/acs.chemmater.6c01826,New Superconductors in the PtPb$_3$Bi Structure Type
+new199,PdPb3Bi,PdPb3Bi,Bi-Pb-Pd,4.2,0,as_made,1,1,1,2015,,,,,,,,2606.26258,1,10.1021/acs.chemmater.6c01826,New Superconductors in the PtPb$_3$Bi Structure Type
+new200,RhPb3Bi,RhPb3Bi,Bi-Pb-Rh,3.4,0,as_made,1,1,1,,,,,,,,,2606.26258,1,10.1021/acs.chemmater.6c01826,New Superconductors in the PtPb$_3$Bi Structure Type
+new201,1T-SiTe2,SiTe2,Si-Te,5.5,30,pressure,1,1,0,,,,,,,,,2607.07569,1,,"Pressure-induced Structural Phase Transition, Metallization, and Superconductivity in layered metalloid dichalcogenide 1T-SiTe$_2$"
+new202,BaMg2Bi2,BaMg2Bi2,Ba-Bi-Mg,7.22,10.4,pressure,1,0,0,,,,,,,,,2608.02394,1,10.1002/aelm.202500806,Emergence of Double-Dome Superconductivity in the Pressurized Dirac Semimetal BaMg2Bi2
+new203,Mg3Sb2,Mg3Sb2,Mg-Sb,3.3,12.6,pressure,1,0,0,,,,,,,,,2608.03058,1,10.1021/jacs.6c06354,Pressure-induced Superconductivity in Thermoelectric Semiconductor Mg3Sb2
+new204,(Sr6TaS8)1+δ(TaS2)8,Sr6Ta9S24,S-Sr-Ta,2.5,0,as_made,1,1,1,1974,,,,,,,,2609.06622,2,,Superconductivity in a Bulk Moire Superlattice Material
+new205,TaRhTe4,TaRhTe4,Rh-Ta-Te,2.6,65.2,pressure,1,0,0,,,,,,,,,2609.25899,1,,Different reconstruction pathways toward superconductivity in TaRhTe4 and TaIrTe4 Weyl semimetals
+new206,ReO3,ReO3,O-Re,17.5,28,pressure,1,1,0,1969,,,,1.3,1969,152660,,2609.26628,1,10.1016/j.mtphys.2026.102206,The observation of bulk superconductivity in Rhombohedral ReO3 under pressure
+new207,Na2Cr3As3,Na2Cr3As3,As-Cr-Na,8.6,0,as_made,0,1,1,,,,,,,,,1801.01010,1,10.1103/PhysRevMaterials.2.034803,Ion-exchange synthesis and superconductivity at 8.6 K of Na2Cr3As3 with quasi-one-dimensional crystal structure
+new208,NbTe4,NbTe4,Nb-Te,2.2,69,pressure,1,0,0,1967,,,,0.025,1968,102480,,1804.07448,1,,Pressure induced superconductivity bordering a charge-density-wave state in NbTe4 with strong spinorbit coupling
+new209,SnBi2Se4,SnBi2Se4,Bi-Se-Sn,5.9,63.2,pressure,1,0,0,,,,,,,,,1806.09284,1,10.7567/APEX.11.093101,Two Pressure-induced Superconducting Transitions in SnBi$_2$Se$_4$ Explored by Data-driven Materials Search: New Approach to Develop Novel Functional Materials Including Thermoelectric and Superconducting Materials
+new210,BaPtSb,BaPtSb,Ba-Pt-Sb,1.64,0,as_made,0,0,1,2015,1.64,2018,157907,,,,,1809.00756,1,10.7566/JPSJ.87.063702,Superconductivity in BaPtSb with an Ordered Honeycomb Network
+new211,BiSbTe3,BiSbTe3,Bi-Sb-Te,3.3,14,pressure,1,0,0,,,,,,,,,1906.10336,1,,Pressure induced Superconductivity and location of Fermi energy at Dirac point in BiSbTe3
+new212,AgInSnPbBiTe5,AgInSnPbBiTe5,Ag-Bi-In-Pb-Sn-Te,2.6,0,alloy,0,1,0,,,,,,,,,1909.06505,2,10.7566/JPSJ.88.124708,Superconductivity in High-Entropy-Alloy Telluride AgInSnPbBiTe5
+new213,NiTe2,NiTe2,Ni-Te,6.4,52.8,pressure,1,0,0,1953,,,,1.2,1961,102489,6.4 K is from the current arXiv abstract; the PDF that was read (version 3) gives 7.5 K at the same pressure,1911.07173,3,,Pressure-induced superconductivity in topological type II Dirac semimetal NiTe2
+new214,La2Ni2In,La2Ni2In,In-La-Ni,0.9,0,as_made,0,1,1,2020,0.89,2020,158981,,,,,2008.06104,1,10.1103/PhysRevB.102.165125,Superconductivity in La$_2$Ni$_2$In
+new215,Pt2HgSe3,Pt2HgSe3,Hg-Pt-Se,4.4,88.8,pressure,0,0,0,,,,,,,,,2102.08801,1,,Pressure-induced Superconductivity in dual-topological semimetal Pt2HgSe3
+new216,(NbSe4)2I,Nb2Se8I1,I-Nb-Se,5.2,60.8,pressure,1,0,0,,,,,,,,,2105.13222,1,,Robust Weyl Semimetal and Pressure-induced Superconductivity in Quasi-One-Dimensional (NbSe4)2I
+new217,PdTeI,PdTeI,I-Pd-Te,3.10,44.5,pressure,1,0,0,,,,,,,,,2211.10294,1,,Pressure-induced superconductivity in PdTeI with quasi-one-dimensional PdTe chains
+new218,Mo3ReRuC,Mo3ReRuC,C-Mo-Re-Ru,7.7,0,as_made,1,1,1,,,,,,,,,2302.03944,1,10.1021/acs.inorgchem.2c02592,Mo$_{3}$ReRuC: A noncentrosymmetric superconductor formed in the MoReRu-Mo$_{2}$C system
+new219,Ta2Pd3Te5,Ta2Pd3Te5,Pd-Ta-Te,1.5,44.1,pressure,1,0,0,2014,,,,,,,,2310.05532,1,,Observation of Emergent Superconductivity in the Quantum Spin Hall Insulator Ta2Pd3Te5 via Pressure Manipulation
+new220,SrSn2As2,SrSn2As2,As-Sn-Sr,4.63,28.3,pressure,1,0,0,,,,,,,,,2310.12824,1,,Pressure-induced Superconductivity and Structure Phase Transition in SnAs-based Zintl Compound SrSn2As2
+new221,Mg4Pd7As6,Mg4Pd7As6,As-Mg-Pd,5.45,0,as_made,0,1,1,,,,,,,,,2408.06813,1,,Superconductivity in ternary Mg$_4$Pd$_7$As$_6$
+new222,YbBi2,YbBi2,Bi-Yb,0.9,0,as_made,1,1,1,,,,,,,,,2609.20093,1,,Type-I superconductivity in a quasi-2D topologically nontrivial YbBi$_2$
+new223,CeNi2As2 (CaBe2Ge2 type),CeNi2As2,As-Ce-Ni,0.4,0,as_made,0,1,0,,,,,,,,,2609.35004,1,,Unconventional superconductivity in locally non-centrosymmetric CeNi$_2$As$_2$
+new224,Nd0.8Ce0.2OBiS2,Nd0.8Ce0.2OBiS2,Bi-Ce-Nd-O-S,4.7,0,doped,1,1,0,,,,,,,,,1909.01710,1,10.7566/JPSJ.88.103703,Superconductivity of Electron-Doped NdOBiS2 by Substitution of Mixed-Valence Ce ions
+new225,Mo5Si3 (As-doped),,As-Mo-Si,7.7,0,doped,1,1,0,,,,,,,,,2209.15231,1,10.1021/acs.inorgchem.2c01647,Superconductivity Induced by Site-Selective Arsenic Doping in Mo$_5$Si$_3$
+new226,KxWTe2,,K-Te-W,2.6,0,intercalated,0,0,0,,,,,,,,,1903.00639,1,10.1021/acs.nanolett.8b03180,Superconductivity in Potassium-intercalated Td-WTe2
+new227,CsCr3Sb5,CsCr3Sb5,Cr-Cs-Sb,6.4,4.2,pressure,1,1,1,,,,,,,,,2309.13514,2,10.1038/s41586-024-07761-x,Superconductivity emerging from density-wave-like order in a correlated kagome metal
+new228,ZrTe2,ZrTe2,Te-Zr,5.6,19.4,pressure,1,0,0,1968,,,,,,,,2310.12850,1,10.1002/advs.202301332,Pressure-induced Superconductivity and Topological Quantum Phase Transitions in the Topological Semimetal ZrTe2
+new229,UAs2,UAs2,As-U,4,26.8,pressure,1,1,0,,,,,,,,,2408.14334,3,10.1126/sciadv.aed6248,Unconventional superconductivity emerging along with the strange-metal behavior in UAs2 under pressure
+new230,PtAs2,PtAs2,As-Pt,3.5,150,pressure,0,1,0,1963,,,,0.35,1963,100254,Onset of a resistance drop,2406.17050,1,10.3390/ma17143476,Pressure-induced exciton formation and superconductivity in platinum-based mineral Sperrylite
+new231,SrIn2As2,SrIn2As2,As-In-Sr,2.1,70.9,pressure,1,0,0,,,,,,,,,2307.15629,1,10.1103/PhysRevB.108.224510,Pressure-induced Superconductivity in Zintl Topological Insulator SrIn2As2
+new232,CeRh2As2,CeRh2As2,As-Ce-Rh,0.26,0,as_made,1,1,1,,,,,,,,,2101.09522,1,10.1126/science.abe7518,Field-induced transition from even to odd parity superconductivity in CeRh$_2$As$_2$

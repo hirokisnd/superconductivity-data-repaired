@@ -186,6 +186,25 @@ def test_hydrides():
     assert not set(h[h.doi != ""].doi.str.lower()) & set(retracted.doi.str.lower())
 
 
+def test_new_superconductors():
+    n = pd.read_csv(ROOT / "data" / "new_superconductors.csv", dtype=str, keep_default_na=False)
+    assert n.id.is_unique and len(n) == 232 and n.arxiv.nunique() == 206
+    assert not n.duplicated(["formula", "pressure_gpa"]).any()
+    assert n.tc_k.astype(float).between(0.05, 80).all()
+    p = pd.to_numeric(n.pressure_gpa)
+    assert ((p == 0) == ~n.route.eq("pressure")).sum() >= len(n) - 1  # sodium-graphite is made under pressure
+    assert (n[n.pressure_gpa == ""].note != "").all()
+    for r in n[n.composition != ""].itertuples():
+        assert set(parse(r.composition)) == set(r.elements.split("-")), r.formula
+    # nothing here was already listed before 2017 as an ambient-pressure superconductor with the same Tc, unless noted
+    old = n[(n.pressure_gpa == "0") & (pd.to_numeric(n.supercon_tc_year) < 2017)]
+    assert (old.note != "").all()
+    retracted = pd.read_csv(ROOT / "data" / "retracted_papers.csv", dtype=str, keep_default_na=False)
+    assert not set(n[n.doi != ""].doi.str.lower()) & set(retracted.doi.str.lower())
+    r = json.loads((ROOT / "results" / "new_superconductors.json").read_text())
+    assert r["rows"] == len(n) and r["earlier_test_without_superconductivity"] == (n.tested_before_to_k != "").sum()
+
+
 def test_time_split():
     t = pd.read_csv(ROOT / "data" / "time_split.csv")
     assert t.row.is_unique and (t.system_first_year <= t.year).all()

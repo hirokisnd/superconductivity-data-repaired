@@ -1,8 +1,8 @@
-"""Check every number in data/nickelates.csv and data/hydrides.csv against the text of its arXiv preprint.
+"""Check the numbers in nickelates.csv, hydrides.csv and new_superconductors.csv against the text of its arXiv preprint.
 
 A row passes when its Tc values and pressure all occur within WINDOW characters of
 each other in the text or the abstract. Downloads the PDFs from the public arXiv
-bucket; needs pdftotext. Writes results/nickelates_check.json and results/hydrides_check.json.
+bucket; needs pdftotext. Writes results/<table>_check.json.
 """
 import json
 import re
@@ -66,3 +66,4 @@ def check(name, tc):
 if __name__ == "__main__":
     check("nickelates", ["tc_onset_k", "tc_zero_k", "tc_other_k"])
     check("hydrides", ["tc_k"])
+    check("new_superconductors", ["tc_k"])

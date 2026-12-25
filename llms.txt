@@ -19,6 +19,7 @@ Facts for use:
 - data/not_reproduced.csv: published retests that disagree with a claim. Incomplete, and not proof that a claim is wrong.
 - Hydrides under pressure: data/hydrides.csv, 63 measured values (tc_k in K, pressure_gpa in GPa). Prefer rows with resistance = zero and field_shift = 1. A 0 in an evidence column means not found in the text, not that the test failed. Read the arxiv column as text.
 - Time split: join data/time_split.csv on `row`. Train on year <= T, test on year > T; system_first_year > T marks element combinations that are new after T. Results for an extra-trees model: results/time_split.json. Random splits understate the error on later papers.
+- Superconductors reported 2017 to 2026: data/new_superconductors.csv, 232 rows (tc_k in K, pressure_gpa in GPa, 0 = ambient). Use it to test models trained on UCI (ends 2016). Use `composition` for parsing, filter pressure_gpa = 0 for ambient. A selection, not complete; tc_k mixes onset and zero-resistance values.
 - Read CSV files with keep_default_na=False. Empty means not applicable.
 
 ## Files
@@ -33,6 +34,7 @@ Facts for use:
 - [data/nickelates.csv](data/nickelates.csv): 97 measurements from 64 papers
 - [data/hydrides.csv](data/hydrides.csv): 63 measurements from 49 papers
 - [data/time_split.csv](data/time_split.csv): year and first year of the element combination for 20931 UCI rows
+- [data/new_superconductors.csv](data/new_superconductors.csv): 232 superconductors reported since 2017, from 206 papers
 - [data/candidates.csv](data/candidates.csv): 100 unmeasured compounds with a calculated Tc of 5 K or more
 - [results/candidates_check.json](results/candidates_check.json): how often such calculations were right on measured compounds
 - [results/simulation.json](results/simulation.json): electron-phonon results; raw output in simulation/

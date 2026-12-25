@@ -1,7 +1,7 @@
 {
   "name": "superconductivity-data-repaired",
   "title": "Repaired superconductivity data",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -1028,6 +1028,130 @@
             "name": "doi",
             "type": "string",
             "description": "Journal DOI, when arXiv gives it"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title"
+          }
+        ]
+      }
+    },
+    {
+      "name": "new_superconductors",
+      "path": "data/new_superconductors.csv",
+      "format": "csv",
+      "description": "Superconductors reported from 2017 to 2026, from arXiv papers, compared with SuperCon.",
+      "schema": {
+        "primaryKey": "id",
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Row identifier"
+          },
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Material as named in the paper, with phase or treatment in brackets"
+          },
+          {
+            "name": "composition",
+            "type": "string",
+            "description": "Parsable formula; blank where the content is a variable"
+          },
+          {
+            "name": "elements",
+            "type": "string",
+            "description": "Elements, sorted"
+          },
+          {
+            "name": "tc_k",
+            "type": "number",
+            "description": "Reported Tc in K, highest value at the listed pressure (onset or zero resistance, as the paper states)"
+          },
+          {
+            "name": "pressure_gpa",
+            "type": "number",
+            "description": "Pressure in GPa; 0 is ambient, blank where no single value is given"
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "as_made, doped, alloy, intercalated or pressure"
+          },
+          {
+            "name": "text_zero_resistance",
+            "type": "integer",
+            "description": "1 if the paper mentions zero resistance (keyword search)"
+          },
+          {
+            "name": "text_diamagnetism",
+            "type": "integer",
+            "description": "1 if the paper mentions a diamagnetic signal (keyword search)"
+          },
+          {
+            "name": "text_heat_capacity",
+            "type": "integer",
+            "description": "1 if the paper mentions a heat-capacity anomaly (keyword search)"
+          },
+          {
+            "name": "supercon_elements_first_year",
+            "type": "integer",
+            "description": "First year in which SuperCon has this set of elements; blank if never"
+          },
+          {
+            "name": "supercon_tc_k",
+            "type": "number",
+            "description": "Closest Tc in SuperCon for the same composition, pressure not considered"
+          },
+          {
+            "name": "supercon_tc_year",
+            "type": "integer",
+            "description": "Year of that record"
+          },
+          {
+            "name": "supercon_tc_record",
+            "type": "string",
+            "description": "SuperCon record number"
+          },
+          {
+            "name": "tested_before_to_k",
+            "type": "number",
+            "description": "Lowest temperature of a SuperCon test before 2017 that found no superconductivity in the same composition"
+          },
+          {
+            "name": "tested_before_year",
+            "type": "integer",
+            "description": "Year of that test"
+          },
+          {
+            "name": "tested_before_record",
+            "type": "string",
+            "description": "SuperCon record number"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Remark"
+          },
+          {
+            "name": "arxiv",
+            "type": "string",
+            "description": "arXiv identifier"
+          },
+          {
+            "name": "arxiv_version",
+            "type": "integer",
+            "description": "Version that was read"
+          },
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "DOI of the published paper, if known"
           },
           {
             "name": "title",

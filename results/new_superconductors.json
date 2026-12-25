@@ -1,0 +1,120 @@
+{
+ "rows": 232,
+ "papers": 206,
+ "route": {
+  "as_made": 110,
+  "pressure": 72,
+  "doped": 26,
+  "alloy": 20,
+  "intercalated": 4
+ },
+ "element_set_not_in_supercon": 135,
+ "earlier_test_without_superconductivity": 27,
+ "same_compound_in_supercon_since_2017": {
+  "rows": 27,
+  "within_10_percent": 25
+ },
+ "prediction": {
+  "train_rows": 20931,
+  "train_to": 2016,
+  "all": {
+   "n": 132,
+   "mae": 3.4,
+   "mae_constant": 15.87,
+   "r2": 0.54,
+   "spearman": 0.42
+  },
+  "known_element_sets": {
+   "n": 34,
+   "mae": 2.12,
+   "mae_constant": 16.42,
+   "r2": 0.65,
+   "spearman": 0.36
+  },
+  "new_element_sets": {
+   "n": 98,
+   "mae": 3.85,
+   "mae_constant": 15.68,
+   "r2": 0.52,
+   "spearman": 0.43
+  },
+  "median_tc_in_training_without_copper_oxides": 5.7,
+  "mae_of_that_constant": 4.36,
+  "median_tc_measured": 3.2,
+  "median_tc_predicted": 5.2,
+  "largest_errors": [
+   {
+    "id": "new035",
+    "formula": "La2O2Bi3AgS6",
+    "tc_measured": 0.5,
+    "tc_predicted": 21.4
+   },
+   {
+    "id": "new045",
+    "formula": "La2O2Bi3Ag0.6Sn0.4S6",
+    "tc_measured": 2.3,
+    "tc_predicted": 21.4
+   },
+   {
+    "id": "new153",
+    "formula": "(Ti0.2Zr0.2Nb0.2Hf0.2Ta0.2)C",
+    "tc_measured": 2.35,
+    "tc_predicted": 14.1
+   },
+   {
+    "id": "new101",
+    "formula": "(Ca0.25Sr0.75)Pd3P",
+    "tc_measured": 0.32,
+    "tc_predicted": 11.9
+   },
+   {
+    "id": "new048",
+    "formula": "Nb5Sn2Al",
+    "tc_measured": 2.0,
+    "tc_predicted": 12.3
+   },
+   {
+    "id": "new005",
+    "formula": "RbDy2Fe4As4O2",
+    "tc_measured": 34.3,
+    "tc_predicted": 24.7
+   },
+   {
+    "id": "new004",
+    "formula": "RbTb2Fe4As4O2",
+    "tc_measured": 34.7,
+    "tc_predicted": 25.1
+   },
+   {
+    "id": "new003",
+    "formula": "RbSm2Fe4As4O2",
+    "tc_measured": 35.8,
+    "tc_predicted": 26.2
+   },
+   {
+    "id": "new006",
+    "formula": "RbHo2Fe4As4O2",
+    "tc_measured": 33.8,
+    "tc_predicted": 24.2
+   },
+   {
+    "id": "new212",
+    "formula": "AgInSnPbBiTe5",
+    "tc_measured": 2.6,
+    "tc_predicted": 12.1
+   },
+   {
+    "id": "new162",
+    "formula": "Na2CoSe2O",
+    "tc_measured": 6.3,
+    "tc_predicted": 15.5
+   },
+   {
+    "id": "new120",
+    "formula": "(AgSnPbBi)0.175In0.3Te",
+    "tc_measured": 3.0,
+    "tc_predicted": 11.8
+   }
+  ]
+ }
+}

@@ -52,6 +52,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | `data/retracted_rows.csv` | The rows of SuperCon, UCI, Stanev 2018, 3DSC and SuperCon2 that come from those papers |
 | `data/not_reproduced.csv` | 11 published retests that did not find the reported superconductivity |
 | `data/hydrides.csv` | 63 measurements of superconducting hydrogen compounds from 49 papers, mostly at 90 to 320 GPa |
+| `data/new_superconductors.csv` | 232 superconductors (or new phases, or the first superconductivity under pressure) reported from 2017 to 2026, from 206 papers |
 | `data/time_split.csv`, `results/time_split.json` | Year of each UCI row and of its element combination, for "train on the past, test on the future" |
 | `datapackage.json` | Machine-readable description of every column |
 
@@ -200,6 +201,22 @@ Hydrides hold the highest Tc values on record, but only at pressures near those 
 - The table is a selection: papers not on arXiv are missing, such as those on LaBeH8 and BiH4, and most papers give more pressure points than are listed.
 - Large tables of *calculated* hydrides already exist, such as [Zenodo 11502305](https://zenodo.org/records/11502305) and [14800413](https://zenodo.org/records/14800413). This one holds measurements only.
 
+## Superconductors reported since 2017
+
+The UCI table ends in 2016. `data/new_superconductors.csv` lists 232 materials that arXiv papers from 2017 to 2026 report as superconducting, one row each, with Tc and pressure. It is meant as fresh test data for models trained on the older tables.
+
+- `route` is `as_made` (110 rows), `doped` (26), `alloy` (20), `intercalated` (4) or `pressure` (72). `pressure_gpa` is 0 for ambient pressure and blank where the paper gives no single value.
+- `composition` is a formula that a program can parse, with small unknown deficits dropped. It is blank where the content is a variable.
+- `tested_before_to_k` shows an earlier test in SuperCon that found no superconductivity in the same composition down to that temperature. This holds for 27 rows. Usually the new report used pressure, another crystal form or a lower temperature. W3Re2C is different: 6.2 K now, nothing down to 1.0 K in 1971.
+- `supercon_tc_k` is the closest Tc in SuperCon for the same composition. SuperCon does not record pressure in these columns, so compare it only for ambient rows. The 135 rows with a blank `supercon_elements_first_year` have an element combination that SuperCon does not have at all.
+- `text_*` are keyword flags set by a program, 1 where the paper mentions zero resistance, a diamagnetic signal or a heat-capacity anomaly. They do not judge the evidence, and 0 does not mean that a test failed.
+
+**Checks.** The values were read by an AI (Claude). In 230 of 232 rows Tc and pressure lie within 300 characters of each other in the paper (`results/new_superconductors_check.json`); the other two carry a note. That check cannot tell an onset from a zero-resistance Tc, and the table mixes both. A separate check: SuperCon has its own records from 2017 or later for 27 of the ambient-pressure rows, and 25 of them agree within 10%. Compounds that SuperCon already listed with a similar Tc before 2017 were removed, and no DOI in the table is in the Retraction Watch list.
+
+**Limits.** This is a selection from titles and abstracts, not a complete list, and it does not prove that a report was the first. Hydrides and nickelates have their own tables. Disputed claims such as LK-99 are left out. Much larger tables extracted by language models exist, such as [AutoSuperCon](https://arxiv.org/abs/2611.15627) and [NEMAD](https://arxiv.org/abs/2512.10847); this one is small and only holds materials reported as new.
+
+**Would a model trained on data up to 2016 have predicted them?** Only roughly. The model of the next section, tested on 132 ambient-pressure materials, has a mean error of 3.4 K and a rank correlation of 0.42. Most of these Tc values are low (median 3.2 K), and always answering 5.7 K, the median of the older data without copper oxides, gives 4.36 K. The largest miss is La2O2Bi3AgS6, 0.5 K measured and 21 K predicted. All materials here do superconduct, so this says nothing about telling superconductors from other materials.
+
 ## Can past data predict later discoveries?
 
 Models for Tc are usually scored on a random part of the data, where near-copies of each test material are in the training set. `src/time_split.py` trains on rows published up to a year and tests on the five years after it.
@@ -288,8 +305,9 @@ python src/tdsc.py
 python src/candidates.py    # about 2 minutes
 python src/simulation.py    # Tc from the files in simulation/
 python src/retractions.py    # needs retraction_watch.csv in raw/
-python src/check_literature.py    # downloads 113 papers, needs pdftotext
+python src/check_literature.py    # downloads 319 papers, needs pdftotext
 python src/time_split.py    # about 2 minutes
+python src/new_superconductors.py
 python -m pytest tests    # needs only the published files
 ```
 
@@ -322,5 +340,7 @@ SuperCon にほとんど入っていない2019年以降のニッケル酸化物�
 撤回された論文の値が、公開データに残っていることも確かめました。該当する行は SuperCon に15件、UCI に12件、Stanev 2018 に7件、3DSC に5件あり、`data/retracted_rows.csv` にまとめています。C-S-H の 287.7 K や、C60 の 52 K などです。
 
 水素を多く含む高圧の超伝導体は、論文49本から63件の測定を集め、`data/hydrides.csv` にまとめました。Tc と圧力のほかに、電気抵抗がゼロになったか、磁場や同位体、磁気の測定でも確かめられたかを分けて記録しています。撤回された論文の値は入れていません。
+
+2017年以降に報告された超伝導体も、論文206本から232件集め、`data/new_superconductors.csv` にまとめました。よく使われる UCI のデータは2016年までなので、それで学習した予測モデルを新しい問題で試すのに使えます。Tc と圧力は、230件で論文の本文と一致しました。SuperCon に2017年以降の記録がある27件と比べると、25件が 10% 以内で一致しています。27件は、昔の測定では超伝導が見つからなかった組成です。題名と要旨から選んだもので、すべてを網羅してはいません。
 
 「過去のデータで後の発見を当てられるか」も試しました。ある年までのデータで学習し、その後の5年間の材料を予測すると、1990年以降の誤差は、ふつうの無作為な分け方の約1.6〜3.4倍になりました。銅酸化物、MgB2、鉄系の登場は、どれも事前には予測できていません。一方、すでに知られた系統の中での順位づけは得意でした。年ごとの分け方は `data/time_split.csv` にあります。
