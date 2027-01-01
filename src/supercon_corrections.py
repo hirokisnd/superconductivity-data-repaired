@@ -43,6 +43,22 @@ E = [
     ("6150", "element", "Bi2Sr2Ca2Oz", "Bi2Sr2Ca2Cu3Oz", "record_itself", NAME + " is (Bi,Pb)2Sr2Ca2Cu3O10", ""),
     ("7287", "element", "Bi1.6Pb0.4Sr2Ca3.6Oz", "Bi1.6Pb0.4Sr2Ca2Cu3.6Oz", "record_itself", "Title has Bi1.6Pb0.4Sr2Ca2Cu2+xOy", ""),
     ("7311", "element", "Bi1.95Sr1.45La0.6Ca1O6+z", "Bi1.95Sr1.45La0.6Cu1O6+z", "record_itself", NAME + " is Bi2(Sr,La)2CuO6", ""),
+    # wrong element, reported by liss-zy00 in issue 1 and checked again here
+    ("102920", "element", "Co0.44Mo0.56", "C0.44Mo0.56", "other_source",
+     "Roberts (1976) p. 627 lists C0.44Mo0.56 at 13.0 K; so does record 40727", "https://doi.org/10.1063/1.555540"),
+    ("103851", "element", "Bi0.3Zn0.7", "Bi0.3Zr0.7", "other_source",
+     "Roberts (1976) p. 625 lists Bi0.3Zr0.7 at 1.51 K; so does record 100730", "https://doi.org/10.1063/1.555540"),
+    ("100894", "element", "C1.45Y0.9Zn0.1", "C1.45Y0.9Zr0.1", "other_source",
+     "US patent 3586641, Table II: (Y0.9Zr0.1)C1.45 at 13.0 K, and other rows equal those of this reference; "
+     "NBS Technical Note 724 also has Zr for this reference, but Roberts (1976) p. 633 prints Zn",
+     "https://patents.google.com/patent/US3586641A"),
+    ("109951", "element", "Mg1Co1Ni3", "Mg1C1Ni3", "paper", "Paper: MgCNi3 with Tc of about 7.6 K",
+     "https://arxiv.org/abs/cond-mat/0105280"),
+    ("111030", "element", "Mg1Cu1Ni3", "Mg1C1Ni3", "paper", "Preprint of the paper: MgCNi3 with Tc of about 7.2 K",
+     "https://arxiv.org/abs/cond-mat/0108397"),
+    ("111029", "element", "Y2Cu2I2", "Y2C2I2", "record_itself", "Name field and title have Y2C2I2", ""),
+    ("109222", "element", "Nb1C0.5Ni0.5", "Nb1C0.5N0.5", "record_itself",
+     "Name field and title have NbC/NbN; the record says that the C:N ratio is not given, so 0.5 is not a measured amount", ""),
     ("158882", "element", "Bi2Sr2Cu1O8+d", "Bi2Sr2Ca1Cu2O8+d", "record_itself", "Title has Bi2Sr2CaCu2O8+delta; Tc is 91 K", ""),
 ]
 MS = " is YBa2(Cu,Fe)3(O,S)7"

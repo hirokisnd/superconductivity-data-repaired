@@ -394,6 +394,7 @@
             "constraints": {
               "enum": [
                 "paper",
+                "other_source",
                 "decimal_point_inferred",
                 "record_itself"
               ]
