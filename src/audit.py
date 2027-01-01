@@ -19,6 +19,14 @@ TYPOS = {
     "B1Sr2Ca2Cu3O5": ("B1Sr2Ca2Cu3O9", "SuperCon has O2N+3 with n = 3"),
     "B1Sr2Ca3Cu4O5": ("B1Sr2Ca3Cu4O11", "SuperCon has O2N+3 with n = 4"),
     "B1Sr2Ca4Cu5O5": ("B1Sr2Ca4Cu5O13", "SuperCon has O2N+3 with n = 5"),
+    # wrong element in SuperCon itself, reported by liss-zy00 in issue 1; evidence in data/supercon_corrections.csv
+    "Co0.44Mo0.56": ("C0.44Mo0.56", "carbon written as Co"),
+    "Mg1Co1Ni3": ("Mg1C1Ni3", "carbon written as Co"),
+    "Mg1Cu1Ni3": ("Mg1C1Ni3", "carbon written as Cu"),
+    "Y2Cu2I2": ("Y2C2I2", "carbon written as Cu"),
+    "Nb1C0.5Ni0.5": ("Nb1C0.5N0.5", "nitrogen written as Ni; the C:N ratio is not given in the record"),
+    "Bi0.3Zn0.7": ("Bi0.3Zr0.7", "zirconium written as Zn"),
+    "C1.45Y0.9Zn0.1": ("C1.45Y0.9Zr0.1", "zirconium written as Zn"),
 }
 # A dopant written with no amount (HgBa2CuFO4). It became 1; the real amount is unknown.
 NO_AMOUNT = re.compile(r"(?<![A-Z][a-z])[FH]O\d|Cu3FeO7|Cu1FeO4|CaBa2Cu3NiO")

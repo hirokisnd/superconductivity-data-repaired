@@ -10,7 +10,7 @@ The rows affected are mostly the copper oxides, the family with the highest Tc a
 | Copper oxides | 10,532 | 1,901 (18%) |
 | Tc of 77 K or more | 3,952 | 967 (24%) |
 
-This repository flags those rows and 104 others, offers repaired formulas and features, and links UCI rows to their original records.
+This repository flags those rows and 111 others, offers repaired formulas and features, and links UCI rows to their original records.
 
 It also audits a second common table, [Stanev et al. (2018)](#second-table-stanev-et-al-2018), where 1,122 of the 3,966 materials listed with Tc = 0 have no record showing that they fail to superconduct.
 
@@ -37,13 +37,13 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 | File | Content |
 |---|---|
 | `data/repaired.csv` | Every UCI row: defect, action taken, repaired formula |
-| `data/flags.jsonl` | Only the 2,025 defective rows |
+| `data/flags.jsonl` | Only the 2,032 defective rows |
 | `data/train_repaired.csv.gz` | The 81 features, recomputed for 21,034 rows |
 | `data/provenance.csv` | UCI row to SuperCon record number, reference, year and original formula |
 | `data/element_properties.csv` | The element values behind the UCI features |
 | `data/stanev_audit.csv` | Every row of the 2018 table: formula defects and the basis for each Tc = 0 |
 | `data/supercon2_audit.csv` | Every row of the cleaned SuperCon2 table: rules triggered, parent compound, repeats |
-| `data/supercon_corrections.csv` | 52 proposed corrections for the NIMS SuperCon datasheet itself |
+| `data/supercon_corrections.csv` | 59 proposed corrections for the NIMS SuperCon datasheet itself |
 | `data/3dsc_audit.csv` | Compositions in 3DSC with an unsupported Tc = 0, or a Tc that exists only under pressure |
 | `data/nickelates.csv` | 97 measurements on nickel oxides from 64 papers, 2019 to 2026, which SuperCon does not cover |
 | `data/candidates.csv` | 100 compounds that published calculations expect to superconduct at 5 K or above and that these databases have no record of |
@@ -62,7 +62,7 @@ train = pd.read_csv("train.csv")[(flags.rule == "").to_numpy()]
 |---|---|---|
 | `oxygen_unknown_read_as_1` | 1,921 | Oxygen was a letter or absent in the source |
 | `charge_impossible` | 71 | Oxygen is stated, but too low for the metals present. Many of these are already wrong or incomplete in the source |
-| `typo` | 17 | Lost decimal point or element, such as `Pr185Ce0.15Cu1O4` |
+| `typo` | 24 | Lost decimal point, lost element or wrong element, such as `Pr185Ce0.15Cu1O4`, or `Mg1Co1Ni3` for MgCNi3 |
 | `dopant_amount_unknown_read_as_1` | 16 | Such as `HgBa2CuFO4`, where the source gives no fluorine amount |
 
 ## Evidence
@@ -91,6 +91,8 @@ Mean absolute error in K, on the same defect-free test rows each time. Average o
 | Unseen formulas, all | Boosting | 5.31 | 5.25 | 5.29 |
 
 The repair helps when a model must predict element combinations it has not seen, which is the case that matters in a search. For close variants of known materials it makes almost no difference. In the Tc ≥ 77 K test, boosting improved in two of three runs and was 0.9% worse in the third. Per-run numbers, and a control that removes the same number of sound rows, are in `results/impact.csv`.
+
+These model results, and those for the time split and the candidates below, were computed before seven element corrections were added (listed under [Corrections to SuperCon itself](#corrections-to-supercon-itself)). Repeating this table and the time split with them changed no conclusion: the averages above moved by at most 0.36 K (13.89 became 14.25), which is mostly the effect of retraining with a different random order. The repaired data still gave the lowest error in the four rows with unseen element combinations.
 
 ## Second table: Stanev et al. (2018)
 
@@ -136,13 +138,16 @@ The rules are signs of a problem, not proof. The papers were not opened, so chec
 
 ## Corrections to SuperCon itself
 
-`data/supercon_corrections.csv` lists 52 proposed corrections in 48 records of the NIMS datasheet (Ver.240322). An AI (Claude) checked them one by one, no person has, and `basis` says how strong each one is:
+`data/supercon_corrections.csv` lists 59 proposed corrections in 55 records of the NIMS datasheet (Ver.240322). An AI (Claude) checked them one by one, no person has, and `basis` says how strong each one is:
 
-- `paper` (2, in 1 record): the value was checked in the paper. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
+- `paper` (4, in 3 records): the value was checked in the paper or its preprint. LaFePO0.9F0.1 is listed at 62 K, and the paper says 6.2 K.
+- `other_source` (3): the original paper was not read, but a printed survey or a patent by the same authors has the other element at the same Tc. `Co0.44Mo0.56` at 13 K is the carbide `C0.44Mo0.56`.
 - `decimal_point_inferred` (7, in 4 records): the value contradicts the paper's abstract or the record's other fields, and moving the decimal point fixes it. The exact value is a guess. CsEuFe4As4 is listed with Tc 287 K and an onset of 33.5 K.
-- `record_itself` (43): the formula contradicts the record's own name or title. For example, the name says `Cu2 O6` and the formula says `Ca2O6`.
+- `record_itself` (45): the formula contradicts the record's own name or title. For example, the name says `Cu2 O6` and the formula says `Ca2O6`.
 
 These have not been confirmed by NIMS.
+
+Seven of them, where one element was written for another (Co or Cu for C, Ni for N, Zn for Zr), were reported by [liss-zy00 in issue 1](https://github.com/hirokisnd/superconductivity-data-repaired/issues/1). They are also corrected in `data/repaired.csv` and `data/train_repaired.csv.gz`. Two more from the same report look likely but could not be confirmed, so the data still have the old values: record 101537, `Ir1.5O0.5Y1`, may be `Ir1.5Os0.5Y1`, and record 103856, `C0.44Mo0.56` at 1.3 K, may be 13 K.
 
 ## 3DSC, the dataset with crystal structures
 
