@@ -211,7 +211,10 @@ def test_time_split():
     assert set(t.row) <= set(D[D.action != "drop"].row)
     assert (t.year.to_numpy() == pd.to_numeric(P.year[t.row]).to_numpy()).all()
     r = json.loads((ROOT / "results" / "time_split.json").read_text())
-    assert r["rows"] == len(t)
+    # the published results were computed before row 13118 (1973) was dropped for its wrong Tc
+    assert D.action[13118] == "drop" and P.year[13118] == "1973"
+    years = pd.concat([t.year, pd.Series([1973])])
+    assert r["rows"] == len(years)
     for c in r["cutoffs"]:
-        assert c["train_rows"] == (t.year <= c["train_to"]).sum()
+        assert c["train_rows"] == (years <= c["train_to"]).sum()
         assert c["random_split"]["mae"] < c["later_all"]["mae"]

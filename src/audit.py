@@ -27,6 +27,11 @@ TYPOS = {
     "Nb1C0.5Ni0.5": ("Nb1C0.5N0.5", "nitrogen written as Ni; the C:N ratio is not given in the record"),
     "Bi0.3Zn0.7": ("Bi0.3Zr0.7", "zirconium written as Zn"),
     "C1.45Y0.9Zn0.1": ("C1.45Y0.9Zr0.1", "zirconium written as Zn"),
+    "Ir1.5O0.5Y1": ("Ir1.5Os0.5Y1", "osmium written as O"),
+}
+# The formula is right but Tc is wrong. Dropped, since critical_temp is never changed here.
+TC_WRONG = {
+    ("C0.44Mo0.56", 1.3): "Tc 13.0 K became 1.3 K, see data/supercon_corrections.csv; row 10499 has this formula at 13 K",
 }
 # A dopant written with no amount (HgBa2CuFO4). It became 1; the real amount is unknown.
 NO_AMOUNT = re.compile(r"(?<![A-Z][a-z])[FH]O\d|Cu3FeO7|Cu1FeO4|CaBa2Cu3NiO")
@@ -55,6 +60,8 @@ def main():
         # O(1-z) really is close to 1 (iron arsenides), so those rows stay
         elif re.search(r"O$", f) and not prov.oxygen_as_written[i].startswith("1-"):
             rule, note = "oxygen_unknown_read_as_1", "formula ends in a bare O"
+        elif (f, tc) in TC_WRONG:
+            rule, note = "typo", TC_WRONG[f, tc]
         elif typo:
             rule, (fixed, note) = "typo", typo
         elif NO_AMOUNT.search(f):
