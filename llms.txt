@@ -33,7 +33,7 @@ Facts for use:
 - [data/3dsc_audit.csv](data/3dsc_audit.csv): one line per affected 3DSC composition
 - [data/nickelates.csv](data/nickelates.csv): 97 measurements from 64 papers
 - [data/hydrides.csv](data/hydrides.csv): 63 measurements from 49 papers
-- [data/time_split.csv](data/time_split.csv): year and first year of the element combination for 20931 UCI rows
+- [data/time_split.csv](data/time_split.csv): year and first year of the element combination for 20930 UCI rows
 - [data/new_superconductors.csv](data/new_superconductors.csv): 232 superconductors reported since 2017, from 206 papers
 - [data/candidates.csv](data/candidates.csv): 100 unmeasured compounds with a calculated Tc of 5 K or more
 - [results/candidates_check.json](results/candidates_check.json): how often such calculations were right on measured compounds

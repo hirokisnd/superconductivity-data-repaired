@@ -52,6 +52,15 @@ E = [
      "US patent 3586641, Table II: (Y0.9Zr0.1)C1.45 at 13.0 K, and other rows equal those of this reference; "
      "NBS Technical Note 724 also has Zr for this reference, but Roberts (1976) p. 633 prints Zn",
      "https://patents.google.com/patent/US3586641A"),
+    ("101537", "element", "Ir1.5O0.5Y1", "Ir1.5Os0.5Y1", "other_source",
+     "CRC Handbook, Properties of Superconductors, lists Ir1.5Os0.5 at 2.4 K next to IrOsY at 2.6 K (it omits Y); "
+     "record 103230 has Y1Ir1.5Os0.5 at 2.4 K; Roberts (1976) prints O. The 1959 paper was not read",
+     "https://stuart.wimbush.eu/publications/non-doi/978-1-03-212171-0.pdf"),
+    ("103856", "tc", "1.3", "13.0", "paper",
+     "Laboratory version of the paper (UCRL-11533 Rev., 1964), abstract: 13.0 K for cubic molybdenum carbide; "
+     "so do records 40727 and 100783. NBS Technical Note 482 prints 1.30 K for this paper",
+     "https://escholarship.org/uc/item/1030h97r"),
+    ("103856", "t2", "1.3", "13.0", "paper", "Same as tc", "https://escholarship.org/uc/item/1030h97r"),
     ("109951", "element", "Mg1Co1Ni3", "Mg1C1Ni3", "paper", "Paper: MgCNi3 with Tc of about 7.6 K",
      "https://arxiv.org/abs/cond-mat/0105280"),
     ("111030", "element", "Mg1Cu1Ni3", "Mg1C1Ni3", "paper", "Preprint of the paper: MgCNi3 with Tc of about 7.2 K",
